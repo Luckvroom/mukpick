@@ -33,3 +33,16 @@ export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
   await clearGuestData();
 }
+
+export async function renameProfile(userId: string, nickname: string): Promise<void> {
+  const { error } = await supabase.from('profiles').update({ nickname }).eq('id', userId);
+  if (error) throw error;
+}
+
+/** 계정 삭제(서버 함수) → 기기 데이터 비우기 → 로그아웃 */
+export async function deleteAccount(): Promise<void> {
+  const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
+  if (error) throw error;
+  await clearGuestData();
+  await supabase.auth.signOut({ scope: 'local' });
+}
