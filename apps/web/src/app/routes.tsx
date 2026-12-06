@@ -1,4 +1,6 @@
 import type { RouteObject } from 'react-router-dom';
+import { AuthCallback } from '../features/account/AuthCallback';
+import { LoginPage } from '../features/account/LoginPage';
 import { DishPage } from '../features/dish/DishPage';
 import { FridgePage } from '../features/fridge/FridgePage';
 import { ResultsPage } from '../features/search/ResultsPage';
@@ -16,6 +18,8 @@ export const routes: RouteObject[] = [
       { path: 'results', element: <ResultsPage /> },
       { path: 'dish/:slug', element: <DishPage /> },
       { path: 'week', element: <WeekPage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'auth/callback', element: <AuthCallback /> },
     ],
   },
 ];
