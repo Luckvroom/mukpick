@@ -100,10 +100,10 @@ export function toSeedSql(c: Catalog): string {
   sql += upsert('dishes', ['id', 'slug', 'name', 'category_id', 'kcal_per_serving', 'kcal_note', 'steps', 'is_active'],
     c.dishes.map((d) => [q(d.id), q(d.slug), q(d.name), q(d.categoryId), d.kcalPerServing, q(d.kcalNote),
       d.steps ? `${q(JSON.stringify(d.steps))}::jsonb` : 'null', q(d.isActive)]), ['id']);
-  sql += upsert('dish_ingredients', ['dish_id', 'ingredient_id', 'is_key'],
+  sql += upsert('dish_ingredients', ['dish_id', 'ingredient_id', 'is_key', 'sort'],
     c.dishes.flatMap((d) => [
-      ...d.keyIngredientIds.map((id) => [q(d.id), q(id), 'true']),
-      ...d.optionalIngredientIds.map((id) => [q(d.id), q(id), 'false']),
+      ...d.keyIngredientIds.map((id, i) => [q(d.id), q(id), 'true', i]),
+      ...d.optionalIngredientIds.map((id, i) => [q(d.id), q(id), 'false', d.keyIngredientIds.length + i]),
     ]), ['dish_id', 'ingredient_id']);
   sql += upsert('day_themes', ['weekday', 'name', 'theme', 'category_ids', 'max_kcal'],
     c.dayThemes.map((t) => [t.weekday, q(t.name), q(t.theme), arr(t.categoryIds), q(t.maxKcal)]), ['weekday']);

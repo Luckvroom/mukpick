@@ -81,14 +81,14 @@ export type Database = {
                   ]
                 },"dish_ingredients": {
                   Row: {
-                    "dish_id": string,"ingredient_id": string,"is_key": boolean
+                    "dish_id": string,"ingredient_id": string,"is_key": boolean,"sort": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "dish_id": string,"ingredient_id": string,"is_key"?: boolean
+                    "dish_id": string,"ingredient_id": string,"is_key"?: boolean,"sort"?: number
                   }
                   Update: {
-                    "dish_id"?: string,"ingredient_id"?: string,"is_key"?: boolean
+                    "dish_id"?: string,"ingredient_id"?: string,"is_key"?: boolean,"sort"?: number
                   }
                   Relationships: [
                     {
@@ -279,8 +279,29 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "is_admin":
+            "dish_ratio":
+{ Args: { "ingredient_ids": (string)[],"p_dish_id": string }; Returns: {
+              "hit_ids": (string)[],"miss_ids": (string)[],"ratio": number
+            }[]
+                           },
+"fnv1a32":
+{ Args: { "s": string }; Returns: number
+                           },
+"get_catalog":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"match_dishes":
+{ Args: { "category_ids": (string)[],"ingredient_ids": (string)[],"lim"?: number,"off"?: number }; Returns: {
+              "dish_id": string,"hit_ids": (string)[],"miss_ids": (string)[],"ratio": number,"total": number
+            }[]
+                           },
+"weekly_plan":
+{ Args: { "ingredient_ids": (string)[],"picks"?: Json,"seed": string,"week_start": string }; Returns: {
+              "candidate_ids": (string)[],"dish_id": string,"hit_ids": (string)[],"miss_ids": (string)[],"weekday": number
+            }[]
                            }
           }
           Enums: {

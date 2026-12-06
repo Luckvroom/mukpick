@@ -1,0 +1,22 @@
+[
+  { "ingredients": [], "categories": ["korean", "western", "japanese", "diet", "snack"], "seed": "empty" },
+  { "ingredients": ["달걀"], "categories": ["korean", "western", "japanese", "diet", "snack"], "seed": "egg" },
+  { "ingredients": ["김치"], "categories": ["korean"], "seed": "k1" },
+  { "ingredients": ["감자"], "categories": ["snack", "korean"], "seed": "potato" },
+  { "ingredients": ["김치", "돼지고기", "두부", "대파", "양파", "달걀", "당근"], "categories": ["korean"], "seed": "s" },
+  { "ingredients": ["김치", "돼지고기", "두부", "대파", "양파", "달걀", "당근"], "categories": ["korean", "western", "japanese", "diet", "snack"], "seed": "s2" },
+  { "ingredients": ["파스타면", "베이컨", "달걀", "치즈", "마늘", "고추", "토마토", "양파"], "categories": ["western"], "seed": "w" },
+  { "ingredients": ["밥", "닭고기", "달걀", "양파", "대파", "소고기"], "categories": ["japanese"], "seed": "j" },
+  { "ingredients": ["연어", "밥", "아보카도", "오이", "양파", "김"], "categories": ["diet", "japanese"], "seed": "salmon" },
+  { "ingredients": ["떡", "어묵", "고추장", "대파", "양배추", "라면"], "categories": ["snack"], "seed": "tteok" },
+  { "ingredients": ["식빵", "달걀", "우유", "버터", "햄", "치즈"], "categories": ["snack", "western"], "seed": "bread" },
+  { "ingredients": ["바나나", "딸기", "요거트", "견과류", "초콜릿"], "categories": ["diet", "snack"], "seed": "fruit" },
+  { "ingredients": ["두부", "된장", "대파", "애호박", "감자", "양파"], "categories": ["korean", "japanese"], "seed": "doenjang" },
+  { "ingredients": ["고등어", "무", "양파", "대파", "소고기", "마늘"], "categories": ["korean"], "seed": "fish" },
+  { "ingredients": ["브로콜리", "달걀", "마늘", "닭고기", "버터"], "categories": ["diet", "western"], "seed": "broc" },
+  { "ingredients": ["양배추", "밀가루", "달걀", "돼지고기", "대파", "우동면", "당근", "양파"], "categories": ["japanese"], "seed": "okono" },
+  { "ingredients": ["새우", "마늘", "고추", "밥", "밀가루", "달걀"], "categories": ["western", "japanese"], "seed": "shrimp" },
+  { "ingredients": ["오트밀", "달걀", "대파", "고구마", "요거트"], "categories": ["diet"], "seed": "oat" },
+  { "ingredients": ["사과", "바나나", "우유", "딸기"], "categories": ["snack"], "seed": "sweet" },
+  { "ingredients": ["양파", "대파", "마늘", "당근", "감자", "고추", "콩나물", "시금치", "버섯", "애호박", "오이", "토마토"], "categories": ["korean", "western", "japanese", "diet", "snack"], "seed": "veg" }
+]

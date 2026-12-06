@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --exclude '**/*.int.test.ts' --exclude 'tests/**'",
-    "test:int": "vitest run --dir ../.. --include '**/*.int.test.ts'",
+    "test:int": "vitest run --config vitest.int.config.ts",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b --noEmit"
   },

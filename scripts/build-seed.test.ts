@@ -52,4 +52,5 @@ test('seed sql upserts every table', () => {
   for (const t of ['ingredient_groups', 'ingredients', 'ingredient_aliases', 'categories', 'dishes', 'dish_ingredients', 'day_themes'])
     expect(sql).toContain(`insert into ${t}`);
   expect(sql).toContain("'김치찌개'");
+  expect(sql).toContain('insert into dish_ingredients (dish_id, ingredient_id, is_key, sort)');
 });
