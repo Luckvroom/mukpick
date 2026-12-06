@@ -1,5 +1,6 @@
 import { useSession } from '../../data/session';
 import { CategoryPicker } from '../search/CategoryPicker';
+import { WeekSection } from '../week/WeekPage';
 import { Fridge } from './Fridge';
 import styles from './fridge.module.css';
 import { Pantry } from './Pantry';
@@ -14,6 +15,7 @@ function FridgeScreen() {
         <Pantry fridge={fridge} />
       </section>
       <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
+      <WeekSection />
     </>
   );
 }
