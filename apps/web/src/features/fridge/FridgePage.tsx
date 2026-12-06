@@ -1,4 +1,5 @@
 import { useSession } from '../../data/session';
+import { CategoryPicker } from '../search/CategoryPicker';
 import { Fridge } from './Fridge';
 import styles from './fridge.module.css';
 import { Pantry } from './Pantry';
@@ -7,10 +8,13 @@ import { useFridge } from './useFridge';
 function FridgeScreen() {
   const fridge = useFridge();
   return (
-    <section className={styles.kitchen} aria-label="냉장고와 재료 고르기">
-      <Fridge fridge={fridge} />
-      <Pantry fridge={fridge} />
-    </section>
+    <>
+      <section className={styles.kitchen} aria-label="냉장고와 재료 고르기">
+        <Fridge fridge={fridge} />
+        <Pantry fridge={fridge} />
+      </section>
+      <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
+    </>
   );
 }
 

@@ -1,0 +1,56 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { localRepos } from '../../data/localRepos';
+import { byName } from '../../test/catalog';
+import { renderApp } from '../../test/render';
+import { ResultsPage } from './ResultsPage';
+
+async function stock(...names: string[]) {
+  const r = localRepos();
+  for (const n of names) await r.fridge.add({ kind: 'known', ingredientId: byName(n).id, name: n, addedAt: '' });
+}
+
+test('shows ready verdict and missing chips', async () => {
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(within(rows[0]).getByRole('heading', { name: /김치찌개/ })).toBeInTheDocument();
+  expect(within(rows[0]).getByText('약 350kcal')).toBeInTheDocument();
+  expect(within(rows[0]).getByText('지금 있는 재료로 만들 수 있어요')).toBeInTheDocument();
+  expect(within(rows[0]).getByText('한식, 1인분 기준')).toBeInTheDocument();
+  const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
+  expect(within(jeyuk).getByText('1가지만 더 있으면 돼요')).toBeInTheDocument();
+  expect(within(jeyuk).getByText('고추장 없음')).toBeInTheDocument();
+  expect(screen.getByText(/한식에서 \d+개, 지금 바로 만들 수 있는 메뉴 2개/)).toBeInTheDocument();
+});
+
+test('more button loads next page', async () => {
+  const user = userEvent.setup();
+  await stock('양파', '대파', '마늘', '달걀', '감자');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean,western,japanese,diet,snack' });
+  expect(await screen.findAllByRole('listitem', { name: /메뉴$/ })).toHaveLength(8);
+  await user.click(screen.getByRole('button', { name: /메뉴 \d+개 더 보기/ }));
+  expect((await screen.findAllByRole('listitem', { name: /메뉴$/ })).length).toBeGreaterThan(8);
+});
+
+test('links open in new tab with noopener', async () => {
+  await stock('달걀');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  const [row] = await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  const link = within(row).getByRole('link', { name: '만개의레시피에서 보기' });
+  expect(link).toHaveAttribute('target', '_blank');
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.10000recipe\.com\/recipe\/list\.html\?q=/);
+});
+
+test('no match shows guidance', async () => {
+  await stock('초콜릿');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  expect(await screen.findByText('넣은 재료로 만들 수 있는 한식 메뉴를 찾지 못했어요. 구분을 더 고르거나 재료를 더 넣어 보세요.')).toBeInTheDocument();
+});
+
+test('empty fridge sends back to fridge', async () => {
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  expect(await screen.findByText('냉장고에 재료를 하나 이상 넣어 주세요.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
+});
