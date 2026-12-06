@@ -27,10 +27,10 @@ export const supabaseAuthClient: AuthClient = {
   },
 };
 
-interface SessionState { session: Session | null; profile: Profile | null; loading: boolean; reloadProfile(): Promise<void> }
+interface SessionState { session: Session | null; profile: Profile | null; loading: boolean; reloadProfile(): Promise<void>; remote: (userId: string) => Repos }
 const Ctx = createContext<SessionState | null>(null);
 
-export function SessionProvider({ children, client = supabaseAuthClient }: { children: ReactNode; client?: AuthClient }) {
+export function SessionProvider({ children, client = supabaseAuthClient, remote = remoteRepos }: { children: ReactNode; client?: AuthClient; remote?: (userId: string) => Repos }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +51,8 @@ export function SessionProvider({ children, client = supabaseAuthClient }: { chi
   const value = useMemo<SessionState>(() => ({
     session, profile, loading,
     reloadProfile: async () => { if (session) setProfile(await client.loadProfile(session.user.id)); },
-  }), [session, profile, loading, client]);
+    remote,
+  }), [session, profile, loading, client, remote]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -62,7 +63,7 @@ export function useSession(): SessionState {
 }
 
 export function useRepos(): Repos {
-  const { session } = useSession();
+  const { session, remote } = useSession();
   const userId = session?.user.id ?? null;
-  return useMemo(() => (userId ? remoteRepos(userId) : localRepos()), [userId]);
+  return useMemo(() => (userId ? remote(userId) : localRepos()), [userId, remote]);
 }

@@ -6,10 +6,11 @@ import { recipeLinks } from '../../domain/links';
 import { share } from '../../platform';
 import { Shape } from '../../shapes/Shape';
 import { useFridge } from '../fridge/useFridge';
-import type { FavoriteProps } from '../search/DishRow';
+import { useFavorites } from '../favorites/useFavorites';
 import styles from './dish.module.css';
 
-function DishScreen({ favoriteFor }: { favoriteFor?: (dishId: string) => FavoriteProps | undefined }) {
+function DishScreen() {
+  const { favoriteFor } = useFavorites();
   const { slug = '' } = useParams();
   const { catalog } = useCatalog();
   const fridge = useFridge();
@@ -29,7 +30,7 @@ function DishScreen({ favoriteFor }: { favoriteFor?: (dishId: string) => Favorit
   const have = new Set(fridge.ingredientIds);
   const ing = new Map(catalog.ingredients.map((i) => [i.id, i]));
   const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
-  const fav = favoriteFor?.(dish.id);
+  const fav = favoriteFor(dish.id);
   const onShare = async () => {
     const r = await share({ title: `${dish.name} | 먹픽`, url: window.location.href });
     setShareMsg(r === 'copied' ? '주소를 복사했어요' : r === 'failed' ? '공유하지 못했어요. 주소창의 주소를 복사해 주세요.' : '');
@@ -69,7 +70,7 @@ function DishScreen({ favoriteFor }: { favoriteFor?: (dishId: string) => Favorit
       </div>
 
       <div className={styles.actions}>
-        {fav && (
+        {(
           <button type="button" aria-pressed={fav.isFavorite} onClick={fav.onToggleFavorite}>
             <Shape kind="heart" color={fav.isFavorite ? '#E63946' : '#FFFFFF'} size={22} />{fav.isFavorite ? '저장됨' : '저장'}
           </button>
@@ -81,7 +82,7 @@ function DishScreen({ favoriteFor }: { favoriteFor?: (dishId: string) => Favorit
   );
 }
 
-export function DishPage({ favoriteFor }: { favoriteFor?: (dishId: string) => FavoriteProps | undefined }) {
+export function DishPage() {
   const { loading } = useSession();
-  return loading ? <p>불러오는 중</p> : <DishScreen favoriteFor={favoriteFor} />;
+  return loading ? <p>불러오는 중</p> : <DishScreen />;
 }

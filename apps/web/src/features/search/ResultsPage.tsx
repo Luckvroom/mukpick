@@ -6,13 +6,13 @@ import { useSession } from '../../data/session';
 import { matchDishes } from '../../domain/match';
 import type { CategoryId } from '../../domain/types';
 import { useFridge } from '../fridge/useFridge';
-import { DishRow, type FavoriteProps } from './DishRow';
+import { useFavorites } from '../favorites/useFavorites';
+import { DishRow } from './DishRow';
 import styles from './search.module.css';
 import { useSearch } from './useSearch';
 
-export type FavoriteFor = (dishId: string) => FavoriteProps | undefined;
-
-function Results({ ids, cats, favoriteFor }: { ids: string[]; cats: CategoryId[]; favoriteFor?: FavoriteFor }) {
+function Results({ ids, cats }: { ids: string[]; cats: CategoryId[] }) {
+  const { favoriteFor } = useFavorites();
   const { catalog } = useCatalog();
   const q = useSearch(ids, cats);
   const items = q.data.pages.flatMap((p) => p.items);
@@ -30,7 +30,7 @@ function Results({ ids, cats, favoriteFor }: { ids: string[]; cats: CategoryId[]
       </div>
       {total === 0
         ? <p className={styles.noResult}>넣은 재료로 만들 수 있는 {catNames} 메뉴를 찾지 못했어요. 구분을 더 고르거나 재료를 더 넣어 보세요.</p>
-        : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={favoriteFor?.(m.dish.id)} />)}</ol>}
+        : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={favoriteFor(m.dish.id)} />)}</ol>}
       {q.hasNextPage && (
         <button className={styles.moreBtn} type="button" disabled={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>
           메뉴 {Math.min(left, 8)}개 더 보기
@@ -40,7 +40,7 @@ function Results({ ids, cats, favoriteFor }: { ids: string[]; cats: CategoryId[]
   );
 }
 
-function ResultsScreen({ favoriteFor }: { favoriteFor?: FavoriteFor }) {
+function ResultsScreen() {
   const [params] = useSearchParams();
   const cats = parseCats(params.get('cats'));
   const fridge = useFridge();
@@ -52,10 +52,10 @@ function ResultsScreen({ favoriteFor }: { favoriteFor?: FavoriteFor }) {
       </section>
     );
   }
-  return <Results ids={fridge.ingredientIds} cats={cats} favoriteFor={favoriteFor} />;
+  return <Results ids={fridge.ingredientIds} cats={cats} />;
 }
 
-export function ResultsPage({ favoriteFor }: { favoriteFor?: FavoriteFor }) {
+export function ResultsPage() {
   const { loading } = useSession();
-  return loading ? <p>불러오는 중</p> : <ResultsScreen favoriteFor={favoriteFor} />;
+  return loading ? <p>불러오는 중</p> : <ResultsScreen />;
 }
