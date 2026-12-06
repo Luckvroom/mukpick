@@ -1,0 +1,16 @@
+import { Link, Outlet } from 'react-router-dom';
+import styles from './AppShell.module.css';
+
+export function AppShell() {
+  return (
+    <>
+      <header className={styles.top}>
+        <Link className={styles.logo} to="/">먹픽</Link>
+        <p className={styles.tagline}>냉장고에 있는 걸로 뭐 해 먹지?</p>
+      </header>
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+    </>
+  );
+}

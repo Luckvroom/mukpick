@@ -1,0 +1,4 @@
+/* OFL 글꼴, npm 패키지에서 직접 호스팅 (외부 CDN 호출 없음) */
+@import 'pretendard/dist/web/static/pretendard-dynamic-subset.css';
+@import '@fontsource/black-han-sans/korean-400.css';
+@import '@fontsource/black-han-sans/latin-400.css';

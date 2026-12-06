@@ -1,0 +1,16 @@
+:root {
+  --frost: #E6EFED;
+  --frost-deep: #D3E2DF;
+  --ink: #18223A;
+  --muted: #56627A;
+  --glass: #C3D9D4;
+  --inside: #F7FBFA;
+  --yolk: #FFC23C;
+  --yolk-deep: #E9A800;
+  --tomato: #D93A30;
+  --herb: #2F7D4A;
+  --radius-body: 30px;
+  --display: "Black Han Sans", "Pretendard Variable", "Pretendard", sans-serif;
+  --body: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --content: 1180px;
+}
