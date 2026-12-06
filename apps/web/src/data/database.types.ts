@@ -279,7 +279,15 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "bump_custom_ingredient":
+            "admin_save_dish":
+{ Args: { "p_active": boolean,"p_category": string,"p_id"?: string,"p_kcal": number,"p_kcal_note"?: string,"p_key": (string)[],"p_name": string,"p_optional": (string)[],"p_slug": string }; Returns: string
+                           },
+"admin_usage":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "db_bytes": number,"monthly_active_users": number
+            }[]
+                           },
+"bump_custom_ingredient":
 { Args: { "name": string }; Returns: undefined
                            },
 "dish_ratio":

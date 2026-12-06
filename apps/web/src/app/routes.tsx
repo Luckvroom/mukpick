@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import type { RouteObject } from 'react-router-dom';
 import { AuthCallback } from '../features/account/AuthCallback';
 import { LoginPage } from '../features/account/LoginPage';
@@ -9,6 +10,14 @@ import { ResultsPage } from '../features/search/ResultsPage';
 import { WeekPage } from '../features/week/WeekPage';
 import { AppShell } from './AppShell';
 import { ErrorBoundary } from './ErrorBoundary';
+
+const admin = () => import('../features/admin/module');
+const AdminLayout = lazy(() => admin().then((m) => ({ default: m.AdminLayout })));
+const IngredientsAdmin = lazy(() => admin().then((m) => ({ default: m.IngredientsAdmin })));
+const AliasesAdmin = lazy(() => admin().then((m) => ({ default: m.AliasesAdmin })));
+const DishesAdmin = lazy(() => admin().then((m) => ({ default: m.DishesAdmin })));
+const DayThemesAdmin = lazy(() => admin().then((m) => ({ default: m.DayThemesAdmin })));
+const CustomStatsAdmin = lazy(() => admin().then((m) => ({ default: m.CustomStatsAdmin })));
 
 export const routes: RouteObject[] = [
   {
@@ -22,6 +31,15 @@ export const routes: RouteObject[] = [
       { path: 'week', element: <WeekPage /> },
       { path: 'favorites', element: <FavoritesPage /> },
       { path: 'me', element: <MePage /> },
+      {
+        path: 'admin', element: <AdminLayout />, children: [
+          { index: true, element: <IngredientsAdmin /> },
+          { path: 'aliases', element: <AliasesAdmin /> },
+          { path: 'dishes', element: <DishesAdmin /> },
+          { path: 'themes', element: <DayThemesAdmin /> },
+          { path: 'custom', element: <CustomStatsAdmin /> },
+        ],
+      },
       { path: 'login', element: <LoginPage /> },
       { path: 'auth/callback', element: <AuthCallback /> },
     ],
