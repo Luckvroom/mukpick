@@ -34,7 +34,8 @@
    - 카탈로그 넣기: SQL 편집기에서 `supabase/seed.sql` 내용을 실행한다.
    - 계정 삭제 함수: `npx supabase functions deploy delete-account`.
    - Authentication → URL Configuration: Site URL `https://mukpick.pages.dev`,
-     Redirect URLs 에 `https://mukpick.pages.dev/auth/callback`, `https://main.mukpick.pages.dev/auth/callback` 추가.
+     Redirect URLs 에 `https://mukpick.pages.dev/auth/callback**`, `https://main.mukpick.pages.dev/auth/callback**` 추가.
+     끝의 `**` 를 꼭 붙인다(돌아오는 주소에 `?next=...` 가 붙어서, 없으면 허용 목록과 맞지 않는다).
 2. **카카오 로그인**: 카카오 개발자 → 내 애플리케이션 → 카카오 로그인 켜기.
    Redirect URI 는 `https://<프로젝트>.supabase.co/auth/v1/callback`. 동의 항목은 **닉네임만** 켠다(이메일 요청 안 함).
    REST API 키와 Client Secret 을 Supabase → Authentication → Providers → Kakao 에 넣는다.

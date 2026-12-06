@@ -10,4 +10,7 @@ const url = env.VITE_SUPABASE_URL || (env.PROD ? '' : LOCAL_URL);
 const key = env.VITE_SUPABASE_ANON_KEY || (env.PROD ? '' : LOCAL_ANON_KEY);
 if (!url || !key) throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY 가 설정되지 않았습니다.');
 
-export const supabase: SupabaseClient<Database> = createClient<Database>(url, key);
+export const supabase: SupabaseClient<Database> = createClient<Database>(url, key, {
+  // 로그인 후 주소에 토큰 대신 한 번만 쓰는 code 가 붙는다(주소가 기록·오류 보고에 남아도 토큰이 새지 않음)
+  auth: { flowType: 'pkce' },
+});

@@ -1,11 +1,11 @@
 import { Suspense } from 'react';
 import { Link, Outlet } from 'react-router-dom';
-import { useGuestMerge } from '../data/useGuestMerge';
+import { useAfterLogin } from '../data/useAfterLogin';
 import { BottomTabs } from './BottomTabs';
 import styles from './AppShell.module.css';
 
 export function AppShell() {
-  useGuestMerge();
+  useAfterLogin();
   return (
     <>
       <header className={styles.top}>

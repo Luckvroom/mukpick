@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { recordAgeConfirmation, safeNext } from '../../data/auth';
+import { safeNext } from '../../data/auth';
 import { useSession } from '../../data/session';
 import styles from './account.module.css';
 
-/** 카카오·구글에서 돌아오는 곳. 세션이 잡히면 14세 확인을 저장하고 원래 보던 화면으로 간다. */
+/** 카카오·구글에서 돌아오는 곳. 세션이 잡히면 원래 보던 화면으로 간다(14세 확인 저장·합치기는 useAfterLogin). */
 export function AuthCallback() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export function AuthCallback() {
 
   useEffect(() => {
     if (!session) return;
-    void recordAgeConfirmation(session.user.id).finally(() => navigate(next, { replace: true }));
+    navigate(next, { replace: true });
   }, [session, next, navigate]);
 
   useEffect(() => {
