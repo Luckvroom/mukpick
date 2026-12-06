@@ -279,7 +279,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "dish_ratio":
+            "bump_custom_ingredient":
+{ Args: { "name": string }; Returns: undefined
+                           },
+"dish_ratio":
 { Args: { "ingredient_ids": (string)[],"p_dish_id": string }; Returns: {
               "hit_ids": (string)[],"miss_ids": (string)[],"ratio": number
             }[]

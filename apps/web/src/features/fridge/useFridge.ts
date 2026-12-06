@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useCatalog } from '../../data/catalog';
 import { keyOf, sameItem, type FridgeKey } from '../../data/repos';
 import { useRepos, useSession } from '../../data/session';
+import { bumpCustomIngredient } from '../../data/stats';
 import { resolveIngredient, type Resolved } from '../../domain/aliases';
 import { itemKey, searchableIds, toDisplayItems, type FridgeItem } from '../../domain/fridge';
 
@@ -64,6 +65,7 @@ export function useFridge() {
       const exists = items.some((i) => (r.kind === 'known' ? sameItem(i, { ingredientId: r.ingredientId }) : sameItem(i, { customName: r.name })));
       if (exists) return { kind: 'duplicate', name: r.name };
       add(r.kind === 'known' ? { kind: 'known', ingredientId: r.ingredientId, name: r.name, addedAt: now() } : { kind: 'custom', name: r.name, addedAt: now() });
+      if (r.kind === 'custom') bumpCustomIngredient(r.name);
       return r;
     },
     clear: () => mutation.mutate({ type: 'clear' }),

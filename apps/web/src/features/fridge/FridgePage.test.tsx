@@ -70,3 +70,16 @@ test('fridge persists across reload for guest', async () => {
   renderApp(<FridgePage />);
   expect(await within(await screen.findByRole('region', { name: '채소' })).findByRole('button', { name: '양파 빼기' })).toBeInTheDocument();
 });
+
+test('custom input is counted once anonymously, known input is not', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  const rpcCalls = () => vi.mocked(fetch).mock.calls.filter(([u]) => String(u).includes('/rpc/bump_custom_ingredient'));
+  await user.type(await screen.findByLabelText('재료 이름'), '계란{enter}');
+  await user.type(screen.getByLabelText('재료 이름'), '당면{enter}');
+  await within(shelf('직접 넣은 재료')).findByRole('button', { name: '당면 빼기' });
+  await vi.waitFor(() => expect(rpcCalls()).toHaveLength(1));
+  expect(JSON.parse(String(rpcCalls()[0][1]?.body))).toEqual({ name: '당면' });
+  // 서버 호출이 실패해도(오프라인 대역) 사용자에게 오류를 보이지 않는다
+  expect(screen.queryByRole('alert')).toBeNull();
+});
