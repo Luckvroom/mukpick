@@ -1,0 +1,9 @@
+.doc { max-width: 760px; line-height: 1.7; }
+.doc h1 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 6px 0 4px; }
+.doc h2 { font-size: 1.15rem; margin: 26px 0 6px; }
+.doc ul { padding-left: 1.2em; }
+.date { color: var(--muted); font-size: .9rem; }
+.tableWrap { overflow-x: auto; border: 2px solid var(--ink); border-radius: 12px; background: #fff; margin-top: 12px; }
+.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table th, .table td { padding: 7px 10px; border-bottom: 1px solid var(--glass); text-align: left; }
+.table th { background: var(--frost); }

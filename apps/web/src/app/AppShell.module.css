@@ -5,4 +5,9 @@
 .logo { font-family: var(--display); font-size: 2.1rem; color: var(--ink); text-decoration: none; }
 .tagline { margin: 0; color: var(--muted); font-size: 1.05rem; }
 .main { max-width: var(--content); margin: 0 auto; padding: 12px 20px 40px; }
-@media (max-width: 920px) { .main { padding-bottom: 96px; } }
+.foot {
+  max-width: var(--content); margin: 0 auto; padding: 18px 20px 28px; border-top: 2px solid var(--glass);
+  display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem;
+}
+.foot a { color: var(--muted); }
+@media (max-width: 920px) { .foot { padding-bottom: 96px; } }

@@ -7,6 +7,9 @@ import { DishPage } from '../features/dish/DishPage';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { FridgePage } from '../features/fridge/FridgePage';
 import { ResultsPage } from '../features/search/ResultsPage';
+import { PrivacyPage } from '../features/legal/PrivacyPage';
+import { SourcesPage } from '../features/legal/SourcesPage';
+import { TermsPage } from '../features/legal/TermsPage';
 import { WeekPage } from '../features/week/WeekPage';
 import { AppShell } from './AppShell';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -40,6 +43,9 @@ export const routes: RouteObject[] = [
           { path: 'custom', element: <CustomStatsAdmin /> },
         ],
       },
+      { path: 'terms', element: <TermsPage /> },
+      { path: 'privacy', element: <PrivacyPage /> },
+      { path: 'sources', element: <SourcesPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'auth/callback', element: <AuthCallback /> },
     ],

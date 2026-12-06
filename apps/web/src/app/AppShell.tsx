@@ -17,6 +17,11 @@ export function AppShell() {
           <Outlet />
         </Suspense>
       </main>
+      <footer className={styles.foot}>
+        <Link to="/terms">이용약관</Link>
+        <Link to="/privacy">개인정보 처리방침</Link>
+        <Link to="/sources">정보 출처</Link>
+      </footer>
       <BottomTabs />
     </>
   );
