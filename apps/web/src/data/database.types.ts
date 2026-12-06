@@ -1,0 +1,410 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "catalog_meta": {
+                  Row: {
+                    "id": number,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"version"?: number
+                  }
+                  Update: {
+                    "id"?: number,"version"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"categories": {
+                  Row: {
+                    "id": string,"name": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id": string,"name": string,"sort"?: number
+                  }
+                  Update: {
+                    "id"?: string,"name"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"custom_ingredient_stats": {
+                  Row: {
+                    "count": number,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"name": string
+                  }
+                  Update: {
+                    "count"?: number,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"day_themes": {
+                  Row: {
+                    "category_ids": (string)[],"max_kcal": number | null,"name": string,"theme": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_ids": (string)[],"max_kcal"?: number | null,"name": string,"theme": string,"weekday": number
+                  }
+                  Update: {
+                    "category_ids"?: (string)[],"max_kcal"?: number | null,"name"?: string,"theme"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"dish_ingredients": {
+                  Row: {
+                    "dish_id": string,"ingredient_id": string,"is_key": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dish_id": string,"ingredient_id": string,"is_key"?: boolean
+                  }
+                  Update: {
+                    "dish_id"?: string,"ingredient_id"?: string,"is_key"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dish_ingredients_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dish_ingredients_ingredient_id_fkey"
+      columns: ["ingredient_id"]
+isOneToOne: false
+      referencedRelation: "ingredients"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dish_links": {
+                  Row: {
+                    "dish_id": string,"id": string,"provider": string,"sort": number,"url": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dish_id": string,"id"?: string,"provider": string,"sort"?: number,"url"?: string | null
+                  }
+                  Update: {
+                    "dish_id"?: string,"id"?: string,"provider"?: string,"sort"?: number,"url"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dish_links_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "dishes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dishes": {
+                  Row: {
+                    "category_id": string,"id": string,"is_active": boolean,"kcal_note": string | null,"kcal_per_serving": number,"name": string,"slug": string,"steps": Json | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id": string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving": number,"name": string,"slug": string,"steps"?: Json | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "category_id"?: string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving"?: number,"name"?: string,"slug"?: string,"steps"?: Json | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dishes_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"favorites": {
+                  Row: {
+                    "created_at": string,"dish_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dish_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"dish_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "favorites_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "dishes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fridge_items": {
+                  Row: {
+                    "added_at": string,"custom_name": string | null,"expires_on": string | null,"id": string,"ingredient_id": string | null,"name_snapshot": string,"quantity": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"custom_name"?: string | null,"expires_on"?: string | null,"id"?: string,"ingredient_id"?: string | null,"name_snapshot": string,"quantity"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"custom_name"?: string | null,"expires_on"?: string | null,"id"?: string,"ingredient_id"?: string | null,"name_snapshot"?: string,"quantity"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fridge_items_ingredient_id_fkey"
+      columns: ["ingredient_id"]
+isOneToOne: false
+      referencedRelation: "ingredients"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ingredient_aliases": {
+                  Row: {
+                    "alias": string,"ingredient_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alias": string,"ingredient_id": string
+                  }
+                  Update: {
+                    "alias"?: string,"ingredient_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ingredient_aliases_ingredient_id_fkey"
+      columns: ["ingredient_id"]
+isOneToOne: false
+      referencedRelation: "ingredients"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ingredient_groups": {
+                  Row: {
+                    "id": string,"name": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id": string,"name": string,"sort"?: number
+                  }
+                  Update: {
+                    "id"?: string,"name"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ingredients": {
+                  Row: {
+                    "color": string,"group_id": string,"id": string,"is_active": boolean,"is_staple": boolean,"kcal_per_100g": number | null,"name": string,"nutrition_source": string,"shape": string,"sort": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "color": string,"group_id": string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name": string,"nutrition_source"?: string,"shape": string,"sort"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "color"?: string,"group_id"?: string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name"?: string,"nutrition_source"?: string,"shape"?: string,"sort"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ingredients_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "ingredient_groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "age_confirmed_at": string | null,"created_at": string,"id": string,"nickname": string,"role": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "age_confirmed_at"?: string | null,"created_at"?: string,"id": string,"nickname"?: string,"role"?: string
+                  }
+                  Update: {
+                    "age_confirmed_at"?: string | null,"created_at"?: string,"id"?: string,"nickname"?: string,"role"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"weekly_picks": {
+                  Row: {
+                    "dish_id": string,"user_id": string,"week_start": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dish_id": string,"user_id": string,"week_start": string,"weekday": number
+                  }
+                  Update: {
+                    "dish_id"?: string,"user_id"?: string,"week_start"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "weekly_picks_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "dishes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "is_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            
+          }
+        }
+} as const
