@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { BottomTabs } from './BottomTabs';
 import styles from './AppShell.module.css';
 
 export function AppShell() {
@@ -9,8 +11,11 @@ export function AppShell() {
         <p className={styles.tagline}>냉장고에 있는 걸로 뭐 해 먹지?</p>
       </header>
       <main className={styles.main}>
-        <Outlet />
+        <Suspense fallback={<p>불러오는 중</p>}>
+          <Outlet />
+        </Suspense>
       </main>
+      <BottomTabs />
     </>
   );
 }

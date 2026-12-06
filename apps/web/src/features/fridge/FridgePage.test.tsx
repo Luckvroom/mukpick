@@ -1,0 +1,72 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { renderApp } from '../../test/render';
+import { FridgePage } from './FridgePage';
+
+const shelf = (name: string) => screen.getByRole('region', { name });
+
+test('tile adds to fridge shelf', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.click(await screen.findByRole('button', { name: /^양파, 100g당 40kcal/ }));
+  expect(await within(shelf('채소')).findByRole('button', { name: '양파 빼기' })).toBeInTheDocument();
+  expect(screen.getByText('1가지')).toBeInTheDocument();
+});
+
+test('clicking fridge item removes it', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.click(await screen.findByRole('button', { name: /^양파, 100g당/ }));
+  await user.click(await within(shelf('채소')).findByRole('button', { name: '양파 빼기' }));
+  expect(within(shelf('채소')).queryByRole('button', { name: '양파 빼기' })).toBeNull();
+});
+
+test('alias input adds canonical', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.type(await screen.findByLabelText('재료 이름'), '계란{enter}');
+  expect(await within(shelf('달걀·유제품')).findByRole('button', { name: '달걀 빼기' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('달걀을(를) 넣었어요. 100g당 약 143kcal예요.');
+});
+
+test('custom input shows box on etc shelf', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.type(await screen.findByLabelText('재료 이름'), '당면{enter}');
+  expect(await within(shelf('직접 넣은 재료')).findByRole('button', { name: '당면 빼기' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('목록에 없는 재료라 반찬통 모양으로 보이고 칼로리 정보는 없어요.');
+});
+
+test('too long input shows message', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.type(await screen.findByLabelText('재료 이름'), `${'가'.repeat(13)}{enter}`);
+  expect(screen.getByRole('status')).toHaveTextContent('재료 이름은 12자까지 쓸 수 있어요.');
+});
+
+test('duplicate input shows message', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  const input = await screen.findByLabelText('재료 이름');
+  await user.type(input, '두부{enter}');
+  await user.type(input, '두부{enter}');
+  expect(screen.getByRole('status')).toHaveTextContent('두부은(는) 이미 냉장고에 있어요.');
+});
+
+test('clear empties fridge', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await user.click(await screen.findByRole('button', { name: /^양파, 100g당/ }));
+  await user.click(await screen.findByRole('button', { name: '비우기' }));
+  expect(await screen.findByText('0가지')).toBeInTheDocument();
+});
+
+test('fridge persists across reload for guest', async () => {
+  const user = userEvent.setup();
+  const first = renderApp(<FridgePage />);
+  await user.click(await screen.findByRole('button', { name: /^양파, 100g당/ }));
+  await within(shelf('채소')).findByRole('button', { name: '양파 빼기' });
+  first.unmount();
+  renderApp(<FridgePage />);
+  expect(await within(await screen.findByRole('region', { name: '채소' })).findByRole('button', { name: '양파 빼기' })).toBeInTheDocument();
+});

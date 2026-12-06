@@ -1,0 +1,10 @@
+.tabs { display: none; }
+@media (max-width: 920px) {
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--ink); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabs a { color: #C9D2E3; text-decoration: none; text-align: center; font-weight: 700; font-size: .9rem; padding: 10px 4px; border-radius: 10px; }
+  .tabs a.active { background: #fff; color: var(--ink); }
+  .tabs a:focus-visible { outline-color: var(--yolk); }
+}
