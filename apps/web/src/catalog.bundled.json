@@ -1,0 +1,2097 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "veg",
+      "name": "채소",
+      "sort": 0
+    },
+    {
+      "id": "meat",
+      "name": "고기·해산물",
+      "sort": 1
+    },
+    {
+      "id": "dairy",
+      "name": "달걀·유제품",
+      "sort": 2
+    },
+    {
+      "id": "grain",
+      "name": "밥·면·빵",
+      "sort": 3
+    },
+    {
+      "id": "sauce",
+      "name": "장·양념",
+      "sort": 4
+    },
+    {
+      "id": "fruit",
+      "name": "과일·간식",
+      "sort": 5
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+      "name": "양파",
+      "groupId": "veg",
+      "shape": "circle",
+      "color": "#EBCB9B",
+      "kcalPer100g": 40,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 0
+    },
+    {
+      "id": "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+      "name": "대파",
+      "groupId": "veg",
+      "shape": "bar",
+      "color": "#7FB069",
+      "kcalPer100g": 27,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 1
+    },
+    {
+      "id": "6b45ea48-654f-50ac-b133-14579d683e48",
+      "name": "마늘",
+      "groupId": "veg",
+      "shape": "drop",
+      "color": "#F3EEDF",
+      "kcalPer100g": 149,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 2
+    },
+    {
+      "id": "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+      "name": "감자",
+      "groupId": "veg",
+      "shape": "ovalw",
+      "color": "#C9A66B",
+      "kcalPer100g": 77,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 3
+    },
+    {
+      "id": "dc9d3b03-5305-5339-95e8-5dcdf37a459f",
+      "name": "고구마",
+      "groupId": "veg",
+      "shape": "ovalw",
+      "color": "#9A4C73",
+      "kcalPer100g": 128,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 4
+    },
+    {
+      "id": "bf1b093d-4bd3-58a0-907a-1ce745579930",
+      "name": "당근",
+      "groupId": "veg",
+      "shape": "triangle",
+      "color": "#F08A24",
+      "kcalPer100g": 34,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 5
+    },
+    {
+      "id": "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+      "name": "애호박",
+      "groupId": "veg",
+      "shape": "bar",
+      "color": "#A8CF4A",
+      "kcalPer100g": 17,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 6
+    },
+    {
+      "id": "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+      "name": "오이",
+      "groupId": "veg",
+      "shape": "bar",
+      "color": "#3F7D3A",
+      "kcalPer100g": 15,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 7
+    },
+    {
+      "id": "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+      "name": "양배추",
+      "groupId": "veg",
+      "shape": "circle",
+      "color": "#BFE0A6",
+      "kcalPer100g": 25,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 8
+    },
+    {
+      "id": "8a61ed92-8f00-5636-9812-e95c7b9669e1",
+      "name": "배추",
+      "groupId": "veg",
+      "shape": "leaf",
+      "color": "#D3EBAE",
+      "kcalPer100g": 13,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 9
+    },
+    {
+      "id": "f6d2e544-bc1a-5979-b94b-a645efd3916e",
+      "name": "상추",
+      "groupId": "veg",
+      "shape": "leaf",
+      "color": "#8BC34A",
+      "kcalPer100g": 15,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 10
+    },
+    {
+      "id": "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
+      "name": "시금치",
+      "groupId": "veg",
+      "shape": "leaf",
+      "color": "#2F6F3E",
+      "kcalPer100g": 23,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 11
+    },
+    {
+      "id": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+      "name": "버섯",
+      "groupId": "veg",
+      "shape": "mushroom",
+      "color": "#B08968",
+      "kcalPer100g": 25,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 12
+    },
+    {
+      "id": "c500add5-3b7a-53a5-8920-2e5a79287870",
+      "name": "토마토",
+      "groupId": "veg",
+      "shape": "circle",
+      "color": "#E63946",
+      "kcalPer100g": 18,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 13
+    },
+    {
+      "id": "0efba682-3ca9-586d-8872-338ee2093d32",
+      "name": "고추",
+      "groupId": "veg",
+      "shape": "chili",
+      "color": "#D62828",
+      "kcalPer100g": 29,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 14
+    },
+    {
+      "id": "45062bc9-d4a7-58d7-9ad7-892d12cc7fcc",
+      "name": "콩나물",
+      "groupId": "veg",
+      "shape": "sprout",
+      "color": "#F3E3A1",
+      "kcalPer100g": 30,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 15
+    },
+    {
+      "id": "fb799396-96d6-5d1b-a513-b114bbb9e653",
+      "name": "무",
+      "groupId": "veg",
+      "shape": "oval",
+      "color": "#F6F6EE",
+      "kcalPer100g": 18,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 16
+    },
+    {
+      "id": "5eeeaeaa-dac3-5727-8fb8-c7cde87a329a",
+      "name": "브로콜리",
+      "groupId": "veg",
+      "shape": "cloud",
+      "color": "#3E8E41",
+      "kcalPer100g": 34,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 17
+    },
+    {
+      "id": "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3",
+      "name": "파프리카",
+      "groupId": "veg",
+      "shape": "roundsq",
+      "color": "#F4A259",
+      "kcalPer100g": 28,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 18
+    },
+    {
+      "id": "53287991-9663-5ec4-8af4-084628a42edf",
+      "name": "돼지고기",
+      "groupId": "meat",
+      "shape": "roundsq",
+      "color": "#F4A6A6",
+      "kcalPer100g": 240,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 19
+    },
+    {
+      "id": "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+      "name": "소고기",
+      "groupId": "meat",
+      "shape": "roundsq",
+      "color": "#B23A48",
+      "kcalPer100g": 220,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 20
+    },
+    {
+      "id": "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+      "name": "닭고기",
+      "groupId": "meat",
+      "shape": "drop",
+      "color": "#F2C79A",
+      "kcalPer100g": 140,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 21
+    },
+    {
+      "id": "848fe41b-d3bd-58a6-9ff2-53bee6429032",
+      "name": "베이컨",
+      "groupId": "meat",
+      "shape": "wave",
+      "color": "#D9776B",
+      "kcalPer100g": 420,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 22
+    },
+    {
+      "id": "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+      "name": "햄",
+      "groupId": "meat",
+      "shape": "rect",
+      "color": "#F5A3B5",
+      "kcalPer100g": 230,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 23
+    },
+    {
+      "id": "e86412da-3e1f-5b61-bedf-31c739bfa318",
+      "name": "새우",
+      "groupId": "meat",
+      "shape": "crescent",
+      "color": "#FF8C69",
+      "kcalPer100g": 95,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 24
+    },
+    {
+      "id": "22855fb3-a49f-588c-9b81-688cc28d1047",
+      "name": "오징어",
+      "groupId": "meat",
+      "shape": "triangle",
+      "color": "#F7D6C9",
+      "kcalPer100g": 90,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 25
+    },
+    {
+      "id": "baaed565-7c33-50f4-b65a-6b844252c90c",
+      "name": "연어",
+      "groupId": "meat",
+      "shape": "rect",
+      "color": "#FA8072",
+      "kcalPer100g": 200,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 26
+    },
+    {
+      "id": "9efc23fc-1fd4-5f46-a1db-036871148b30",
+      "name": "고등어",
+      "groupId": "meat",
+      "shape": "ovalw",
+      "color": "#6C8EAD",
+      "kcalPer100g": 200,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 27
+    },
+    {
+      "id": "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+      "name": "참치캔",
+      "groupId": "meat",
+      "shape": "can",
+      "color": "#9FB4C7",
+      "kcalPer100g": 200,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 28
+    },
+    {
+      "id": "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
+      "name": "어묵",
+      "groupId": "meat",
+      "shape": "rect",
+      "color": "#E9C46A",
+      "kcalPer100g": 140,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 29
+    },
+    {
+      "id": "0b13104f-2b68-5da1-9316-39cb0b223caf",
+      "name": "달걀",
+      "groupId": "dairy",
+      "shape": "oval",
+      "color": "#FFF6E0",
+      "kcalPer100g": 143,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 30
+    },
+    {
+      "id": "bb56339e-588c-5ab1-ae05-961917121d7b",
+      "name": "우유",
+      "groupId": "dairy",
+      "shape": "carton",
+      "color": "#FFFFFF",
+      "kcalPer100g": 65,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 31
+    },
+    {
+      "id": "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+      "name": "치즈",
+      "groupId": "dairy",
+      "shape": "triangle",
+      "color": "#FFC93C",
+      "kcalPer100g": 310,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 32
+    },
+    {
+      "id": "5c3f064c-c066-5825-bfb7-8456ce55938b",
+      "name": "버터",
+      "groupId": "dairy",
+      "shape": "rect",
+      "color": "#FFE58A",
+      "kcalPer100g": 717,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 33
+    },
+    {
+      "id": "1899f53c-47de-5714-9f4f-3166f45f6b34",
+      "name": "생크림",
+      "groupId": "dairy",
+      "shape": "drop",
+      "color": "#FFFDF5",
+      "kcalPer100g": 340,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 34
+    },
+    {
+      "id": "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+      "name": "요거트",
+      "groupId": "dairy",
+      "shape": "cup",
+      "color": "#F4F4FF",
+      "kcalPer100g": 80,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 35
+    },
+    {
+      "id": "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+      "name": "두부",
+      "groupId": "dairy",
+      "shape": "square",
+      "color": "#FBFBF2",
+      "kcalPer100g": 84,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 36
+    },
+    {
+      "id": "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+      "name": "밥",
+      "groupId": "grain",
+      "shape": "semicircle",
+      "color": "#FBFBFB",
+      "kcalPer100g": 145,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 37
+    },
+    {
+      "id": "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+      "name": "파스타면",
+      "groupId": "grain",
+      "shape": "bar",
+      "color": "#F1D58A",
+      "kcalPer100g": 360,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 38
+    },
+    {
+      "id": "29f1cea2-6d87-5a3c-a718-63531d056fc0",
+      "name": "라면",
+      "groupId": "grain",
+      "shape": "wave",
+      "color": "#E9B949",
+      "kcalPer100g": 440,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 39
+    },
+    {
+      "id": "1899bc89-0914-5466-b80b-4b439b99640e",
+      "name": "우동면",
+      "groupId": "grain",
+      "shape": "wave",
+      "color": "#F6EBC8",
+      "kcalPer100g": 140,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 40
+    },
+    {
+      "id": "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+      "name": "식빵",
+      "groupId": "grain",
+      "shape": "bread",
+      "color": "#E3B778",
+      "kcalPer100g": 265,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 41
+    },
+    {
+      "id": "c3ab815d-168c-530e-b205-5f450226a793",
+      "name": "또띠아",
+      "groupId": "grain",
+      "shape": "circle",
+      "color": "#EED9A4",
+      "kcalPer100g": 300,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 42
+    },
+    {
+      "id": "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+      "name": "떡",
+      "groupId": "grain",
+      "shape": "bar",
+      "color": "#F7F3E8",
+      "kcalPer100g": 230,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 43
+    },
+    {
+      "id": "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+      "name": "밀가루",
+      "groupId": "grain",
+      "shape": "drop",
+      "color": "#FAF7F0",
+      "kcalPer100g": 360,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 44
+    },
+    {
+      "id": "08100800-3716-5cc8-98b1-4ddbcee99942",
+      "name": "오트밀",
+      "groupId": "grain",
+      "shape": "cup",
+      "color": "#E8D5A8",
+      "kcalPer100g": 380,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 45
+    },
+    {
+      "id": "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
+      "name": "김",
+      "groupId": "grain",
+      "shape": "square",
+      "color": "#1E3A2B",
+      "kcalPer100g": 300,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 46
+    },
+    {
+      "id": "ff839de4-6fe1-521d-a904-4374b3ce7804",
+      "name": "김치",
+      "groupId": "sauce",
+      "shape": "leaf",
+      "color": "#E4572E",
+      "kcalPer100g": 20,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 47
+    },
+    {
+      "id": "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
+      "name": "고추장",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#B22222",
+      "kcalPer100g": 220,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 48
+    },
+    {
+      "id": "23f0631c-02dc-5f2a-abba-d2ccfc1a35a6",
+      "name": "된장",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#8B5A2B",
+      "kcalPer100g": 180,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 49
+    },
+    {
+      "id": "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
+      "name": "카레가루",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#E1A100",
+      "kcalPer100g": 400,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 50
+    },
+    {
+      "id": "c86eccee-07f1-54aa-9657-6bc254694af5",
+      "name": "사과",
+      "groupId": "fruit",
+      "shape": "circle",
+      "color": "#D7263D",
+      "kcalPer100g": 52,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 51
+    },
+    {
+      "id": "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b",
+      "name": "바나나",
+      "groupId": "fruit",
+      "shape": "crescent",
+      "color": "#FFE135",
+      "kcalPer100g": 89,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 52
+    },
+    {
+      "id": "dfeb74de-becb-59d0-b926-ce2e5dd690c6",
+      "name": "딸기",
+      "groupId": "fruit",
+      "shape": "heart",
+      "color": "#E63946",
+      "kcalPer100g": 32,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 53
+    },
+    {
+      "id": "dba916fb-a008-504b-b3fe-e387a97426af",
+      "name": "아보카도",
+      "groupId": "fruit",
+      "shape": "oval",
+      "color": "#5B8C2A",
+      "kcalPer100g": 160,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 54
+    },
+    {
+      "id": "239c48a5-2fb5-5ded-b2a9-dce6f4e3fcd4",
+      "name": "레몬",
+      "groupId": "fruit",
+      "shape": "ovalw",
+      "color": "#FFF04F",
+      "kcalPer100g": 29,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 55
+    },
+    {
+      "id": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1",
+      "name": "견과류",
+      "groupId": "fruit",
+      "shape": "circle",
+      "color": "#A0522D",
+      "kcalPer100g": 600,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 56
+    },
+    {
+      "id": "929fb576-069f-5ea7-b993-ed739a2e7776",
+      "name": "초콜릿",
+      "groupId": "fruit",
+      "shape": "square",
+      "color": "#5D3A1A",
+      "kcalPer100g": 550,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 57
+    }
+  ],
+  "aliases": {
+    "계란": "0b13104f-2b68-5da1-9316-39cb0b223caf",
+    "달걀물": "0b13104f-2b68-5da1-9316-39cb0b223caf",
+    "쪽파": "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+    "파": "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+    "실파": "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+    "양파즙": "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+    "적양파": "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+    "다진마늘": "6b45ea48-654f-50ac-b133-14579d683e48",
+    "다진 마늘": "6b45ea48-654f-50ac-b133-14579d683e48",
+    "통마늘": "6b45ea48-654f-50ac-b133-14579d683e48",
+    "알감자": "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+    "밤고구마": "dc9d3b03-5305-5339-95e8-5dcdf37a459f",
+    "호박고구마": "dc9d3b03-5305-5339-95e8-5dcdf37a459f",
+    "주키니": "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+    "호박": "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+    "청오이": "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+    "적상추": "f6d2e544-bc1a-5979-b94b-a645efd3916e",
+    "알배추": "8a61ed92-8f00-5636-9812-e95c7b9669e1",
+    "새송이": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+    "새송이버섯": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+    "표고버섯": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+    "팽이버섯": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+    "느타리버섯": "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+    "방울토마토": "c500add5-3b7a-53a5-8920-2e5a79287870",
+    "청양고추": "0efba682-3ca9-586d-8872-338ee2093d32",
+    "풋고추": "0efba682-3ca9-586d-8872-338ee2093d32",
+    "숙주": "45062bc9-d4a7-58d7-9ad7-892d12cc7fcc",
+    "피망": "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3",
+    "돼지 목살": "53287991-9663-5ec4-8af4-084628a42edf",
+    "목살": "53287991-9663-5ec4-8af4-084628a42edf",
+    "삼겹살": "53287991-9663-5ec4-8af4-084628a42edf",
+    "앞다리살": "53287991-9663-5ec4-8af4-084628a42edf",
+    "다진 돼지고기": "53287991-9663-5ec4-8af4-084628a42edf",
+    "소불고기": "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+    "쇠고기": "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+    "다진 소고기": "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+    "닭가슴살": "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+    "닭다리살": "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+    "닭": "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+    "스팸": "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+    "소시지": "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+    "냉동새우": "e86412da-3e1f-5b61-bedf-31c739bfa318",
+    "참치": "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+    "참치통조림": "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+    "오뎅": "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
+    "슬라이스치즈": "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+    "모짜렐라": "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+    "모짜렐라치즈": "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+    "휘핑크림": "1899f53c-47de-5714-9f4f-3166f45f6b34",
+    "그릭요거트": "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+    "요구르트": "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+    "햇반": "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+    "흰쌀밥": "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+    "스파게티면": "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+    "스파게티": "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+    "라면사리": "29f1cea2-6d87-5a3c-a718-63531d056fc0",
+    "우동사리": "1899bc89-0914-5466-b80b-4b439b99640e",
+    "떡볶이떡": "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+    "가래떡": "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+    "부침가루": "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+    "김밥김": "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
+    "배추김치": "ff839de4-6fe1-521d-a904-4374b3ce7804",
+    "카레": "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
+    "아몬드": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1",
+    "호두": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+  },
+  "categories": [
+    {
+      "id": "western",
+      "name": "양식",
+      "sort": 0
+    },
+    {
+      "id": "japanese",
+      "name": "일식",
+      "sort": 1
+    },
+    {
+      "id": "korean",
+      "name": "한식",
+      "sort": 2
+    },
+    {
+      "id": "diet",
+      "name": "다이어트식",
+      "sort": 3
+    },
+    {
+      "id": "snack",
+      "name": "군것질",
+      "sort": 4
+    }
+  ],
+  "dishes": [
+    {
+      "id": "7e11e025-3082-5d0f-a1a1-9ab06413df6c",
+      "slug": "김치찌개",
+      "name": "김치찌개",
+      "categoryId": "korean",
+      "kcalPerServing": 350,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "ac209221-1f4b-58db-8d88-7519c3f63f04",
+      "slug": "참치김치찌개",
+      "name": "참치김치찌개",
+      "categoryId": "korean",
+      "kcalPerServing": 330,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "7e8d23e6-f730-5a88-a36f-58b3d27810f0",
+      "slug": "된장찌개",
+      "name": "된장찌개",
+      "categoryId": "korean",
+      "kcalPerServing": 180,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "23f0631c-02dc-5f2a-abba-d2ccfc1a35a6",
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "641788ef-7fba-5e8d-b296-69fb5e3e662c",
+      "slug": "제육볶음",
+      "name": "제육볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 550,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "0cbea63e-8488-5fba-8cfa-b661069b1216",
+      "slug": "김치볶음밥",
+      "name": "김치볶음밥",
+      "categoryId": "korean",
+      "kcalPerServing": 600,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "d4ad4166-7b6e-5453-8ea5-8e66dea44c77",
+      "slug": "계란말이",
+      "name": "계란말이",
+      "categoryId": "korean",
+      "kcalPerServing": 250,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "0c6ab64f-1114-52a9-9ab9-6b98fbbf5ace",
+      "slug": "감자조림",
+      "name": "감자조림",
+      "categoryId": "korean",
+      "kcalPerServing": 200,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "d41e7969-467b-571c-9a7e-6a7577971024",
+      "slug": "불고기",
+      "name": "불고기",
+      "categoryId": "korean",
+      "kcalPerServing": 450,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "6e4f636f-0580-50a6-b3e7-8761dd7b387d",
+      "slug": "비빔밥",
+      "name": "비빔밥",
+      "categoryId": "korean",
+      "kcalPerServing": 600,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
+        "45062bc9-d4a7-58d7-9ad7-892d12cc7fcc",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "5cb9a6e3-4020-5b0c-a9fa-45e084ab21a0",
+      "slug": "콩나물국",
+      "name": "콩나물국",
+      "categoryId": "korean",
+      "kcalPerServing": 50,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "45062bc9-d4a7-58d7-9ad7-892d12cc7fcc",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "8e0867b0-4cfe-54c0-9672-684a54ad7509",
+      "slug": "김밥",
+      "name": "김밥",
+      "categoryId": "korean",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "bd33ea52-f0dd-5e0c-8885-148fb0e475be",
+      "slug": "닭볶음탕",
+      "name": "닭볶음탕",
+      "categoryId": "korean",
+      "kcalPerServing": 550,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "598d6fbd-3893-57c2-a9a0-80bfef7a64d1",
+      "slug": "오징어볶음",
+      "name": "오징어볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 380,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "22855fb3-a49f-588c-9b81-688cc28d1047",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "08c228f1-9efa-55f5-aa59-833604e46a7d",
+      "slug": "부대찌개",
+      "name": "부대찌개",
+      "categoryId": "korean",
+      "kcalPerServing": 650,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "29f1cea2-6d87-5a3c-a718-63531d056fc0",
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "ba6afd70-3e40-5ae4-b980-3f6a1e0126ea",
+      "slug": "고등어조림",
+      "name": "고등어조림",
+      "categoryId": "korean",
+      "kcalPerServing": 400,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "9efc23fc-1fd4-5f46-a1db-036871148b30",
+        "fb799396-96d6-5d1b-a513-b114bbb9e653",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "effca42c-889c-5186-8989-dbaea69a4b28",
+      "slug": "소고기무국",
+      "name": "소고기무국",
+      "categoryId": "korean",
+      "kcalPerServing": 200,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "fb799396-96d6-5d1b-a513-b114bbb9e653",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "2facbc42-078a-57d5-a82c-f7d6c2d4f32f",
+      "slug": "잡채",
+      "name": "잡채",
+      "categoryId": "korean",
+      "kcalPerServing": 400,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "fe7afb36-6b62-5af4-8a7e-305d8bfdc571",
+      "slug": "김치전",
+      "name": "김치전",
+      "categoryId": "korean",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "cfeabd84-c963-50aa-aefe-09bfec26f193",
+      "slug": "어묵볶음",
+      "name": "어묵볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 220,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "a08aed28-29bd-538a-8a63-912808cf54c9",
+      "slug": "배추된장국",
+      "name": "배추된장국",
+      "categoryId": "korean",
+      "kcalPerServing": 90,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "8a61ed92-8f00-5636-9812-e95c7b9669e1",
+        "23f0631c-02dc-5f2a-abba-d2ccfc1a35a6",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "b664e628-d93e-5ace-965d-e85b314c065d",
+      "slug": "애호박전",
+      "name": "애호박전",
+      "categoryId": "korean",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "71be9689-0c53-553b-875b-6305f84c969d",
+      "slug": "토마토-파스타",
+      "name": "토마토 파스타",
+      "categoryId": "western",
+      "kcalPerServing": 600,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "efa3a4ba-459a-566f-aae8-b198e0f2a799",
+      "slug": "까르보나라",
+      "name": "까르보나라",
+      "categoryId": "western",
+      "kcalPerServing": 800,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "848fe41b-d3bd-58a6-9ff2-53bee6429032",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "8c1c84aa-dd61-5595-94c2-0cfca0b37a92",
+      "slug": "크림-파스타",
+      "name": "크림 파스타",
+      "categoryId": "western",
+      "kcalPerServing": 850,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "1899f53c-47de-5714-9f4f-3166f45f6b34",
+        "848fe41b-d3bd-58a6-9ff2-53bee6429032",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "2bb89a49-413d-5cfa-b83a-12463e64aa1d",
+      "slug": "알리오-올리오",
+      "name": "알리오 올리오",
+      "categoryId": "western",
+      "kcalPerServing": 550,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "0efba682-3ca9-586d-8872-338ee2093d32"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "184c6d3b-c0a3-5644-a770-6f546f63fd8c",
+      "slug": "오믈렛",
+      "name": "오믈렛",
+      "categoryId": "western",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "b8262968-8201-5ab6-b26d-9af4c747d3f8",
+      "slug": "감바스-알-아히요",
+      "name": "감바스 알 아히요",
+      "categoryId": "western",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e86412da-3e1f-5b61-bedf-31c739bfa318",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "0efba682-3ca9-586d-8872-338ee2093d32"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "ad6dd2d9-cf2e-51bb-9752-60f6adb7a65e",
+      "slug": "소고기-스테이크",
+      "name": "소고기 스테이크",
+      "categoryId": "western",
+      "kcalPerServing": 650,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "6c5d9e6e-6d82-56d2-9001-75559cece75a",
+      "slug": "버섯-리조또",
+      "name": "버섯 리조또",
+      "categoryId": "western",
+      "kcalPerServing": 550,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "3b0e73c6-c63d-5a3a-b360-bcb7da809b80",
+      "slug": "햄치즈-샌드위치",
+      "name": "햄치즈 샌드위치",
+      "categoryId": "western",
+      "kcalPerServing": 480,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "f6d2e544-bc1a-5979-b94b-a645efd3916e",
+        "c500add5-3b7a-53a5-8920-2e5a79287870"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "97d5703c-0881-5524-b6ca-c36b8c016c15",
+      "slug": "감자-수프",
+      "name": "감자 수프",
+      "categoryId": "western",
+      "kcalPerServing": 300,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "c9372423-e831-5d98-9e1a-cb060965f405",
+      "slug": "연어-스테이크",
+      "name": "연어 스테이크",
+      "categoryId": "western",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "baaed565-7c33-50f4-b65a-6b844252c90c",
+        "239c48a5-2fb5-5ded-b2a9-dce6f4e3fcd4",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b",
+        "5eeeaeaa-dac3-5727-8fb8-c7cde87a329a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "82026038-b2d3-5ceb-bb8e-e70ef0832b8d",
+      "slug": "치킨-스테이크",
+      "name": "치킨 스테이크",
+      "categoryId": "western",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b",
+        "5eeeaeaa-dac3-5727-8fb8-c7cde87a329a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "2332f12c-dbd0-5086-82c8-6e71d61e710a",
+      "slug": "퀘사디아",
+      "name": "퀘사디아",
+      "categoryId": "western",
+      "kcalPerServing": 600,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c3ab815d-168c-530e-b205-5f450226a793",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "69f99997-a98d-5f3b-a20a-7a87f30b2666",
+      "slug": "오야코동",
+      "name": "오야코동",
+      "categoryId": "japanese",
+      "kcalPerServing": 650,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "123c8a18-16c2-5ede-9c8a-d29df068cb47",
+      "slug": "규동",
+      "name": "규동",
+      "categoryId": "japanese",
+      "kcalPerServing": 750,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "471a82b6-20e1-5615-8938-fe81465ba8e1",
+      "slug": "가츠동",
+      "name": "가츠동",
+      "categoryId": "japanese",
+      "kcalPerServing": 900,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "a816c744-7f27-5f13-8f26-d3dbf0e8e238",
+      "slug": "일본식-카레",
+      "name": "일본식 카레",
+      "categoryId": "japanese",
+      "kcalPerServing": 700,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "e9b5b7d0-a6b3-5fb2-b394-d527f13c7cad",
+      "slug": "사케동",
+      "name": "사케동",
+      "categoryId": "japanese",
+      "kcalPerServing": 550,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "baaed565-7c33-50f4-b65a-6b844252c90c",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "c675f662-6282-5716-ac7a-40171e127fac",
+      "slug": "야키우동",
+      "name": "야키우동",
+      "categoryId": "japanese",
+      "kcalPerServing": 600,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1899bc89-0914-5466-b80b-4b439b99640e",
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "0185b365-5ef5-5c4d-8038-bbbc2a5fef8c",
+      "slug": "오코노미야키",
+      "name": "오코노미야키",
+      "categoryId": "japanese",
+      "kcalPerServing": 550,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "62565587-a55d-5590-ab54-686e1a67ce36",
+      "slug": "미소시루",
+      "name": "미소시루",
+      "categoryId": "japanese",
+      "kcalPerServing": 50,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "23f0631c-02dc-5f2a-abba-d2ccfc1a35a6",
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "e1ed19f1-75a2-5d64-a8bb-8abd67903113",
+      "slug": "에비동",
+      "name": "에비동",
+      "categoryId": "japanese",
+      "kcalPerServing": 750,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "e86412da-3e1f-5b61-bedf-31c739bfa318",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "56ef0a9e-2d20-5612-8687-48e91607e2cb",
+      "slug": "니쿠자가",
+      "name": "니쿠자가",
+      "categoryId": "japanese",
+      "kcalPerServing": 380,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "32ec5dd4-56dc-5e69-8c9f-65720dc81962",
+      "slug": "타마고산도",
+      "name": "타마고산도",
+      "categoryId": "japanese",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "ca651902-0eae-5831-94d5-d917f6e679f4",
+      "slug": "참치마요-오니기리",
+      "name": "참치마요 오니기리",
+      "categoryId": "japanese",
+      "kcalPerServing": 250,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "a3f3ce95-3cef-5c55-aeda-63b95bb6932a",
+      "slug": "연어-오니기리",
+      "name": "연어 오니기리",
+      "categoryId": "japanese",
+      "kcalPerServing": 220,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "baaed565-7c33-50f4-b65a-6b844252c90c",
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "c85285e9-0681-59a4-88a3-d8b1c33bb79c",
+      "slug": "닭가슴살-샐러드",
+      "name": "닭가슴살 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "f6d2e544-bc1a-5979-b94b-a645efd3916e",
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "6c2983bb-e90c-5a55-950e-c500f80f609e",
+      "slug": "두부-스테이크",
+      "name": "두부 스테이크",
+      "categoryId": "diet",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+        "5eeeaeaa-dac3-5727-8fb8-c7cde87a329a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "09e0e385-c27d-5529-a173-9b26120b4957",
+      "slug": "연어-포케",
+      "name": "연어 포케",
+      "categoryId": "diet",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "baaed565-7c33-50f4-b65a-6b844252c90c",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "dba916fb-a008-504b-b3fe-e387a97426af",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "72850caf-16ea-5837-bb51-b569fbf5e0da",
+      "slug": "오트밀-계란죽",
+      "name": "오트밀 계란죽",
+      "categoryId": "diet",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "08100800-3716-5cc8-98b1-4ddbcee99942",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "1f780777-2191-5a97-8fe2-84a8c2fb95cb",
+      "slug": "브로콜리-달걀볶음",
+      "name": "브로콜리 달걀볶음",
+      "categoryId": "diet",
+      "kcalPerServing": 220,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "5eeeaeaa-dac3-5727-8fb8-c7cde87a329a",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "16a56216-6ad9-50d5-bd29-056faae9c9d0",
+      "slug": "그릭요거트-볼",
+      "name": "그릭요거트 볼",
+      "categoryId": "diet",
+      "kcalPerServing": 320,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b",
+        "dfeb74de-becb-59d0-b926-ce2e5dd690c6",
+        "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "eede4e01-aa70-5d30-bc3d-a4a4724da71a",
+      "slug": "양배추-참치덮밥",
+      "name": "양배추 참치덮밥",
+      "categoryId": "diet",
+      "kcalPerServing": 480,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "80c2d45f-8a1c-5775-ac26-870527fb2d15",
+      "slug": "고구마-샐러드",
+      "name": "고구마 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 300,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "dc9d3b03-5305-5339-95e8-5dcdf37a459f",
+        "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+        "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "0ceca4b4-6de3-59d2-91e4-0cc74f968f67",
+      "slug": "아보카도-토스트",
+      "name": "아보카도 토스트",
+      "categoryId": "diet",
+      "kcalPerServing": 380,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "dba916fb-a008-504b-b3fe-e387a97426af",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "c500add5-3b7a-53a5-8920-2e5a79287870"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "329db369-7969-50d7-b17b-884898ed79c5",
+      "slug": "오이무침",
+      "name": "오이무침",
+      "categoryId": "diet",
+      "kcalPerServing": 60,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "0efba682-3ca9-586d-8872-338ee2093d32"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "9108a649-50cb-529e-9bd4-c878e43217c6",
+      "slug": "토마토-달걀볶음",
+      "name": "토마토 달걀볶음",
+      "categoryId": "diet",
+      "kcalPerServing": 220,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "bd5fc32e-d79a-5b3a-9699-e8782f1bbe32",
+      "slug": "떡볶이",
+      "name": "떡볶이",
+      "categoryId": "snack",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "f2c1e0bd-b75d-55cd-bb0f-d7f16a3427ec",
+      "slug": "라볶이",
+      "name": "라볶이",
+      "categoryId": "snack",
+      "kcalPerServing": 650,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "29f1cea2-6d87-5a3c-a718-63531d056fc0",
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "64e4c552-296e-5485-b0e4-be2127ec4c09",
+      "slug": "프렌치토스트",
+      "name": "프렌치토스트",
+      "categoryId": "snack",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "7cfb1b9d-915b-59a2-90cf-46c28e207971",
+      "slug": "감자튀김",
+      "name": "감자튀김",
+      "categoryId": "snack",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "51df24b2-d46d-52bb-9ae1-ce8ada9283f6",
+      "slug": "고구마-맛탕",
+      "name": "고구마 맛탕",
+      "categoryId": "snack",
+      "kcalPerServing": 380,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "dc9d3b03-5305-5339-95e8-5dcdf37a459f"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "606af733-a511-5e0b-8db2-e38ea30fb2a2",
+      "slug": "바나나-팬케이크",
+      "name": "바나나 팬케이크",
+      "categoryId": "snack",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "bb56339e-588c-5ab1-ae05-961917121d7b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "4482ac70-45ba-5fc3-b272-b584f116b70f",
+      "slug": "핫케이크",
+      "name": "핫케이크",
+      "categoryId": "snack",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "545cb8b0-d433-56b1-81d3-1278b7afe6ef",
+      "slug": "떡꼬치",
+      "name": "떡꼬치",
+      "categoryId": "snack",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "f3f31a1c-798d-5341-9546-efe323952867",
+      "slug": "딸기우유",
+      "name": "딸기우유",
+      "categoryId": "snack",
+      "kcalPerServing": 200,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "dfeb74de-becb-59d0-b926-ce2e5dd690c6",
+        "bb56339e-588c-5ab1-ae05-961917121d7b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "4b53eaf0-dc7e-55bb-9670-7c501130b722",
+      "slug": "초코-바나나",
+      "name": "초코 바나나",
+      "categoryId": "snack",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "929fb576-069f-5ea7-b993-ed739a2e7776",
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "cb859775-c042-59f6-bedd-a9479e308d70",
+      "slug": "길거리-토스트",
+      "name": "길거리 토스트",
+      "categoryId": "snack",
+      "kcalPerServing": 550,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "eb97ef95-227c-58d7-bdc1-b5dc8326bd64",
+      "slug": "사과칩",
+      "name": "사과칩",
+      "categoryId": "snack",
+      "kcalPerServing": 150,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c86eccee-07f1-54aa-9657-6bc254694af5"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    },
+    {
+      "id": "23364fa6-1284-5c54-87aa-531eb9bb653d",
+      "slug": "감자전",
+      "name": "감자전",
+      "categoryId": "snack",
+      "kcalPerServing": 300,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": null,
+      "isActive": true
+    }
+  ],
+  "dayThemes": [
+    {
+      "weekday": 1,
+      "name": "월",
+      "theme": "가볍게 시작",
+      "categoryIds": [
+        "diet"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 2,
+      "name": "화",
+      "theme": "든든한 집밥",
+      "categoryIds": [
+        "korean"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 3,
+      "name": "수",
+      "theme": "한 그릇 일식",
+      "categoryIds": [
+        "japanese"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 4,
+      "name": "목",
+      "theme": "냉장고 털기",
+      "categoryIds": [
+        "korean",
+        "western",
+        "japanese",
+        "diet",
+        "snack"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 5,
+      "name": "금",
+      "theme": "기분 내는 양식",
+      "categoryIds": [
+        "western"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 6,
+      "name": "토",
+      "theme": "느긋한 간식",
+      "categoryIds": [
+        "snack"
+      ],
+      "maxKcal": null
+    },
+    {
+      "weekday": 0,
+      "name": "일",
+      "theme": "가벼운 마무리",
+      "categoryIds": [
+        "korean",
+        "diet"
+      ],
+      "maxKcal": 400
+    }
+  ]
+}

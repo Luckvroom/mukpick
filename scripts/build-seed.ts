@@ -113,6 +113,7 @@ export function toSeedSql(c: Catalog): string {
 export function writeOutputs(c: Catalog) {
   const json = JSON.stringify(c, null, 2) + '\n';
   writeFileSync('shared/fixtures/catalog.json', json);
+  writeFileSync('apps/web/src/catalog.bundled.json', json); // 오프라인 첫 실행용
   writeFileSync('supabase/seed.sql', toSeedSql(c));
 }
 
