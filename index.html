@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>먹픽 — 냉장고 재료로 메뉴 찾기</title>
+  <meta name="description" content="냉장고에 있는 재료를 넣으면 만들 수 있는 음식과 레시피 링크를 찾아 줍니다." />
+  <meta name="theme-color" content="#18223A" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">먹픽</a>
+    <p class="tagline">냉장고에 있는 걸로 뭐 해 먹지?</p>
+  </header>
+
+  <main>
+    <section class="kitchen" aria-label="냉장고와 재료 고르기">
+      <!-- 냉장고 -->
+      <div class="fridge-wrap">
+        <div class="fridge" id="fridge">
+          <div class="fridge-head">
+            <h1>내 냉장고</h1>
+            <span class="count" id="count" aria-live="polite">0가지</span>
+            <button class="text-btn" id="clearBtn" type="button">비우기</button>
+          </div>
+          <div class="shelves" id="shelves"></div>
+          <p class="empty-note" id="emptyNote">오른쪽에서 재료를 눌러 냉장고에 넣어 주세요.<br />넣은 재료를 다시 누르면 빠집니다.</p>
+        </div>
+        <div class="fridge-feet" aria-hidden="true"><span></span><span></span></div>
+      </div>
+
+      <!-- 재료 고르기 -->
+      <div class="pantry">
+        <h2>재료 넣기</h2>
+        <form class="add-form" id="addForm" autocomplete="off">
+          <label for="addInput" class="sr-only">재료 이름</label>
+          <input id="addInput" list="ingredientList" placeholder="재료 이름 입력 (예: 두부)" />
+          <datalist id="ingredientList"></datalist>
+          <button type="submit">넣기</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+
+        <div class="group-tabs" role="tablist" id="groupTabs"></div>
+        <div class="tiles" id="tiles" role="tabpanel"></div>
+        <p class="kcal-note">재료 아래 숫자는 100g당 칼로리예요.</p>
+      </div>
+    </section>
+
+    <!-- 검색 -->
+    <section class="search" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">어떤 음식이 당기세요?</h2>
+      <div class="cats" id="cats" role="group" aria-label="음식 구분"></div>
+      <button class="search-btn" id="searchBtn" type="button">메뉴 찾기</button>
+      <p class="form-msg" id="searchMsg" role="status"></p>
+    </section>
+
+    <!-- 요일별 추천 -->
+    <section class="week" aria-labelledby="weekTitle">
+      <div class="week-head">
+        <h2 id="weekTitle">이번 주 요일별 추천</h2>
+        <p id="weekSub">요일마다 정한 음식 종류 안에서, 냉장고 재료가 가장 많이 맞는 메뉴를 골랐어요.</p>
+      </div>
+      <ol class="week-list" id="weekList"></ol>
+    </section>
+
+    <!-- 결과 -->
+    <section class="results" id="results" aria-live="polite" hidden>
+      <div class="results-head">
+        <h2 id="resultsTitle">찾은 메뉴</h2>
+        <p id="resultsSub"></p>
+      </div>
+      <ol class="dish-list" id="dishList"></ol>
+      <button class="more-btn" id="moreBtn" type="button" hidden>메뉴 더 보기</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    레시피 링크는 만개의레시피, 유튜브, 네이버 검색 결과로 연결됩니다. 소금·간장·식용유 같은 기본 양념은 있다고 보고 계산합니다. 칼로리는 일반적인 영양 자료를 바탕으로 한 대략값이라 양과 조리법에 따라 달라집니다.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

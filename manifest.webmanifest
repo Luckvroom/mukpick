@@ -1,0 +1,10 @@
+{
+  "name": "먹픽 - 냉장고 재료로 메뉴 찾기",
+  "short_name": "먹픽",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E6EFED",
+  "theme_color": "#18223A",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
