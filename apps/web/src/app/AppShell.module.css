@@ -4,7 +4,8 @@
 }
 .logo { font-family: var(--display); font-size: 2.1rem; color: var(--ink); text-decoration: none; }
 .tagline { margin: 0; color: var(--muted); font-size: 1.05rem; }
-.main { max-width: var(--content); margin: 0 auto; padding: 12px 20px 40px; }
+.main { max-width: var(--content); margin: 0 auto; padding: 12px 20px 40px; min-height: calc(100vh - 90px); }
+/* 내용이 늦게 그려져도 바닥글이 위에서 밀려 내려가지 않게 한 화면 높이를 잡아 둔다 */
 .foot {
   max-width: var(--content); margin: 0 auto; padding: 18px 20px 28px; border-top: 2px solid var(--glass);
   display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem;

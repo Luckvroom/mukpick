@@ -5,8 +5,11 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/global.css';
+import { initMonitoring } from './app/monitoring';
 import { routes } from './app/routes';
 import { SessionProvider } from './data/session';
+
+void initMonitoring();
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 const router = createBrowserRouter(routes);

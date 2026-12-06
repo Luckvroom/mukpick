@@ -58,6 +58,7 @@
 }
 .fav[aria-pressed="true"] { background: #FDE3E5; }
 .moreBtn { display: block; margin: 24px auto 0; padding: 12px 28px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-weight: 700; }
+.offline { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
 .noResult { padding: 30px 0; color: var(--muted); }
 
 @media (max-width: 920px) {

@@ -1,0 +1,89 @@
+# 먹픽 운영 안내
+
+## 운영 원칙: 무료로만 운영한다
+
+- 어떤 서비스에도 **결제 수단을 등록하지 않고, 유료 플랜으로 바꾸지 않는다.** 자동 충전, 사용량 과금(pay-as-you-go)도 켜지 않는다.
+- 무료 한도에 가까워지면 관리자 화면 맨 위에 경고가 뜬다(DB 400MB/500MB, 최근 30일 활성 사용자 40,000명/50,000명).
+  경고가 뜨면 돈을 내는 대신 데이터 정리나 기능 축소로 대응한다.
+- 도메인을 사지 않는다. 주소는 `https://mukpick.pages.dev`.
+- 앱스토어·플레이스토어 등록(등록비 있음)은 보류한다. 휴대폰에서는 웹 페이지를 홈 화면에 추가해서 쓴다(PWA).
+
+## 무료 계정 목록
+
+| 서비스 | 쓰는 곳 | 무료 구간에서 확인할 것 |
+|---|---|---|
+| Supabase | DB, 로그인, 계정 삭제 함수 | Free 플랜, Billing 에 결제 수단 없음, Spend cap 켜짐 |
+| Cloudflare Pages | 웹사이트 배포, 방문 통계(Web Analytics) | Free 플랜, 결제 수단 없음 |
+| Sentry | 오류 기록(선택) | Developer(무료) 플랜, 성능 추적 끔 |
+| 카카오 개발자 | 카카오 로그인 | 앱 만들기만, 비즈 앱 전환 안 함 |
+| Google Cloud | 구글 로그인(OAuth 동의 화면) | 결제 계정 연결하지 않음 |
+| GitHub | 코드, 자동 테스트·배포(Actions) | 공개 저장소면 Actions 무료, 비공개면 월 무료 시간 안에서 |
+
+## GitHub 저장소 비밀값(Settings → Secrets and variables → Actions)
+
+| 이름 | 값 | 쓰는 곳 |
+|---|---|---|
+| `PROD_DB_URL` | Supabase 프로젝트 → Connect → 직접 연결 문자열(비밀번호 포함) | `deploy.yml` 의 DB 마이그레이션 |
+| `PROD_SUPABASE_URL` | `https://<프로젝트>.supabase.co` | `keepalive.yml` |
+| `PROD_SUPABASE_ANON_KEY` | Supabase 프로젝트의 anon(공개) 키 | `keepalive.yml` |
+
+## 처음 설정 순서
+
+1. **Supabase 프로젝트 만들기**(Free). 지역은 서울(ap-northeast-2).
+   - 로컬에서 `npx supabase link --project-ref <프로젝트>` 후 `npx supabase db push` 로 표와 함수를 만든다.
+   - 카탈로그 넣기: SQL 편집기에서 `supabase/seed.sql` 내용을 실행한다.
+   - 계정 삭제 함수: `npx supabase functions deploy delete-account`.
+   - Authentication → URL Configuration: Site URL `https://mukpick.pages.dev`,
+     Redirect URLs 에 `https://mukpick.pages.dev/auth/callback`, `https://main.mukpick.pages.dev/auth/callback` 추가.
+2. **카카오 로그인**: 카카오 개발자 → 내 애플리케이션 → 카카오 로그인 켜기.
+   Redirect URI 는 `https://<프로젝트>.supabase.co/auth/v1/callback`. 동의 항목은 **닉네임만** 켠다(이메일 요청 안 함).
+   REST API 키와 Client Secret 을 Supabase → Authentication → Providers → Kakao 에 넣는다.
+3. **구글 로그인**: Google Cloud → API 및 서비스 → OAuth 동의 화면(외부) → 사용자 인증 정보 → OAuth 클라이언트 ID(웹).
+   승인된 리디렉션 URI 는 `https://<프로젝트>.supabase.co/auth/v1/callback`. 클라이언트 ID·비밀번호를 Supabase → Providers → Google 에 넣는다.
+4. **Cloudflare Pages**: Workers & Pages → 만들기 → Pages → GitHub 저장소 연결.
+   - 프로젝트 이름 `mukpick`, 프로덕션 브랜치 `production`.
+   - 빌드 명령 `npm ci && npm run build`, 출력 폴더 `apps/web/dist`, 환경 변수 `NODE_VERSION=22`.
+   - 환경 변수(프로덕션·미리보기 모두): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, 선택으로 `VITE_SENTRY_DSN`.
+   - Web Analytics 는 Pages 프로젝트 → Metrics 에서 켠다(코드 수정 없음).
+5. **Sentry(선택)**: 프로젝트(React) 만들기 → DSN 을 `VITE_SENTRY_DSN` 에 넣는다. 비워 두면 오류 수집 코드는 받지도 않는다.
+6. **GitHub 비밀값** 세 개를 넣는다(위 표).
+
+## 배포
+
+- `main` 에 올리면 Cloudflare 가 미리보기 주소 `https://main.mukpick.pages.dev` 에 올린다(staging).
+  운영 DB 를 쓰므로 DB 를 바꾸는 변경은 태그 배포 전에 미리보기에서 화면만 확인한다.
+- 출시: `git tag v1.0.0 && git push origin v1.0.0` → `deploy.yml` 이 운영 DB 마이그레이션 후 `production` 브랜치를 태그로 옮기고,
+  Cloudflare 가 `https://mukpick.pages.dev` 에 배포한다.
+- 미리보기 주소에서 e2e 한 번 더: `cd apps/web && BASE_URL=https://main.mukpick.pages.dev npm run test:e2e`.
+
+## 관리자 지정
+
+사이트에서 로그인을 한 번 한 뒤, Supabase → Authentication → Users 에서 내 계정의 User UID 를 복사해 SQL 편집기에서:
+
+```sql
+update profiles set role = 'admin' where id = '<User UID>';
+```
+
+관리자 화면: `https://mukpick.pages.dev/admin`.
+
+## 식약처 칼로리 반영(출시 전 한 번)
+
+지금 재료 칼로리는 시제품의 추정값이고 `/sources` 에 "추정값"으로 표시된다.
+
+1. 공공데이터포털에서 "전국통합식품영양성분정보(원재료성식품)표준데이터" CSV 를 내려받는다(무료, 출처 표시 조건).
+   저장소에는 넣지 않는다.
+2. CSV 에서 재료마다 날것(생) 기준 식품을 골라 `scripts/mfds-map.json` 에 `{ "양파": "<식품코드>", ... }` 로 적는다.
+   맞는 식품이 없으면 그 재료는 빼 둔다(추정값 유지).
+3. `npx tsx scripts/import-mfds.ts <csv경로>` → `supabase/migrations/20261206000007_mfds_kcal.sql` 생성.
+4. `npx supabase db reset` 후 `npm run test:int`(서버·기기 계산 비교)가 통과하는지 확인하고 커밋한다.
+   기기용 카탈로그(`shared/fixtures/catalog.json`, `apps/web/src/catalog.bundled.json`)도 같은 칼로리로 맞춘다.
+
+## 상태 확인
+
+- `keepalive.yml` 이 매일 09:00(한국 시간) 운영 DB 를 한 번 읽는다. 실패하면 GitHub 이 저장소 주인에게 메일을 보낸다.
+  Supabase 무료 프로젝트는 오래 쓰지 않으면 일시 정지되는데, 이 요청이 그것을 막는다.
+- 오류: Sentry(켰다면). 방문 수: Cloudflare Web Analytics.
+
+## 출시 전 채울 곳
+
+- `apps/web/src/features/legal/PrivacyPage.tsx`, `TermsPage.tsx` 의 `{{문의 이메일}}` 과 "시행일: 출시일".

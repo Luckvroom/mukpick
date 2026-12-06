@@ -1,18 +1,20 @@
 import { lazy } from 'react';
 import type { RouteObject } from 'react-router-dom';
-import { AuthCallback } from '../features/account/AuthCallback';
-import { LoginPage } from '../features/account/LoginPage';
-import { MePage } from '../features/account/MePage';
-import { DishPage } from '../features/dish/DishPage';
-import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { FridgePage } from '../features/fridge/FridgePage';
-import { ResultsPage } from '../features/search/ResultsPage';
-import { PrivacyPage } from '../features/legal/PrivacyPage';
-import { SourcesPage } from '../features/legal/SourcesPage';
-import { TermsPage } from '../features/legal/TermsPage';
-import { WeekPage } from '../features/week/WeekPage';
 import { AppShell } from './AppShell';
 import { ErrorBoundary } from './ErrorBoundary';
+
+// 첫 화면(냉장고)만 처음 묶음에 넣고, 나머지 화면은 열 때 받는다
+const AuthCallback = lazy(() => import('../features/account/AuthCallback').then((m) => ({ default: m.AuthCallback })));
+const LoginPage = lazy(() => import('../features/account/LoginPage').then((m) => ({ default: m.LoginPage })));
+const MePage = lazy(() => import('../features/account/MePage').then((m) => ({ default: m.MePage })));
+const DishPage = lazy(() => import('../features/dish/DishPage').then((m) => ({ default: m.DishPage })));
+const FavoritesPage = lazy(() => import('../features/favorites/FavoritesPage').then((m) => ({ default: m.FavoritesPage })));
+const ResultsPage = lazy(() => import('../features/search/ResultsPage').then((m) => ({ default: m.ResultsPage })));
+const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+const SourcesPage = lazy(() => import('../features/legal/SourcesPage').then((m) => ({ default: m.SourcesPage })));
+const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
+const WeekPage = lazy(() => import('../features/week/WeekPage').then((m) => ({ default: m.WeekPage })));
 
 const admin = () => import('../features/admin/module');
 const AdminLayout = lazy(() => admin().then((m) => ({ default: m.AdminLayout })));

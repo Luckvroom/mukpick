@@ -1,0 +1,40 @@
+name: deploy
+
+# v* 태그를 올리면: ① 운영 DB 마이그레이션 ② production 브랜치를 태그로 맞춘다
+# → Cloudflare Pages(GitHub 연결, 프로덕션 브랜치 production)가 그 커밋을 배포한다.
+# main 은 Cloudflare 미리보기 주소(main.mukpick.pages.dev)가 staging 이다.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Migrate production database
+        run: npx supabase db push --db-url "$PROD_DB_URL"
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+      - name: Fast-forward production branch to the tag
+        run: |
+          git fetch origin production || true
+          if git rev-parse --verify -q origin/production >/dev/null; then
+            git merge-base --is-ancestor origin/production "$GITHUB_SHA" || { echo "production 이 태그의 조상이 아니에요(빨리 감기 불가)"; exit 1; }
+          fi
+          git push origin "$GITHUB_SHA:refs/heads/production"

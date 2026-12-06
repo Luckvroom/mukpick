@@ -54,3 +54,10 @@ test('empty fridge sends back to fridge', async () => {
   expect(await screen.findByText('냉장고에 재료를 하나 이상 넣어 주세요.')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
 });
+
+test('offline search says results came from this device', async () => {
+  await stock('김치', '돼지고기');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.getByText('인터넷 연결이 없어 이 기기에서 찾았어요.')).toBeInTheDocument();
+});

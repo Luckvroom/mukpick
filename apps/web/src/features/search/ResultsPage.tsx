@@ -21,6 +21,7 @@ function Results({ ids, cats }: { ids: string[]; cats: CategoryId[] }) {
   // 바로 만들 수 있는 수는 기기에서 센다(서버는 페이지만 돌려준다)
   const ready = useMemo(() => matchDishes(catalog, ids, cats).filter((m) => m.missIds.length === 0).length, [catalog, ids, cats]);
   const left = total - items.length;
+  const offline = q.data.pages[0]?.source === 'device';
 
   return (
     <section className={styles.results} aria-labelledby="results-title">
@@ -28,6 +29,7 @@ function Results({ ids, cats }: { ids: string[]; cats: CategoryId[] }) {
         <h2 id="results-title">찾은 메뉴</h2>
         <p>{total ? `${catNames}에서 ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : catNames}</p>
       </div>
+      {offline && <p role="status" className={styles.offline}>인터넷 연결이 없어 이 기기에서 찾았어요.</p>}
       {total === 0
         ? <p className={styles.noResult}>넣은 재료로 만들 수 있는 {catNames} 메뉴를 찾지 못했어요. 구분을 더 고르거나 재료를 더 넣어 보세요.</p>
         : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={favoriteFor(m.dish.id)} />)}</ol>}

@@ -1,4 +1,4 @@
 /* OFL 글꼴, npm 패키지에서 직접 호스팅 (외부 CDN 호출 없음) */
-@import 'pretendard/dist/web/static/pretendard-dynamic-subset.css';
-@import '@fontsource/black-han-sans/korean-400.css';
-@import '@fontsource/black-han-sans/latin-400.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+/* 제목 글꼴: 글자 범위별로 잘게 나뉜 묶음(화면에 쓴 글자가 든 조각만 받는다) */
+@import '@fontsource/black-han-sans/400.css';
