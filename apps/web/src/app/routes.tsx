@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router-dom';
+import { DishPage } from '../features/dish/DishPage';
 import { FridgePage } from '../features/fridge/FridgePage';
 import { ResultsPage } from '../features/search/ResultsPage';
 import { AppShell } from './AppShell';
@@ -12,6 +13,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <FridgePage /> },
       { path: 'results', element: <ResultsPage /> },
+      { path: 'dish/:slug', element: <DishPage /> },
     ],
   },
 ];

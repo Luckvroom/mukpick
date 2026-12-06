@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useCatalog } from '../../data/catalog';
+import { useSession } from '../../data/session';
+import { recipeLinks } from '../../domain/links';
+import { share } from '../../platform';
+import { Shape } from '../../shapes/Shape';
+import { useFridge } from '../fridge/useFridge';
+import type { FavoriteProps } from '../search/DishRow';
+import styles from './dish.module.css';
+
+function DishScreen({ favoriteFor }: { favoriteFor?: (dishId: string) => FavoriteProps | undefined }) {
+  const { slug = '' } = useParams();
+  const { catalog } = useCatalog();
+  const fridge = useFridge();
+  const [shareMsg, setShareMsg] = useState('');
+  const dish = catalog.dishes.find((d) => d.isActive && d.slug === decodeURIComponent(slug));
+
+  if (!dish) {
+    return (
+      <section className={styles.page}>
+        <h1>찾는 메뉴가 없어요</h1>
+        <p>메뉴 이름이 바뀌었거나 더 이상 제공하지 않는 메뉴예요.</p>
+        <Link to="/">냉장고로 가기</Link>
+      </section>
+    );
+  }
+
+  const have = new Set(fridge.ingredientIds);
+  const ing = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
+  const fav = favoriteFor?.(dish.id);
+  const onShare = async () => {
+    const r = await share({ title: `${dish.name} | 먹픽`, url: window.location.href });
+    setShareMsg(r === 'copied' ? '주소를 복사했어요' : r === 'failed' ? '공유하지 못했어요. 주소창의 주소를 복사해 주세요.' : '');
+  };
+
+  return (
+    <article className={styles.page}>
+      <p className={styles.cat}>{catName}</p>
+      <h1>{dish.name}</h1>
+      <p className={styles.kcal}><strong>약 {dish.kcalPerServing}kcal</strong> <span>1인분{dish.kcalNote ? `, ${dish.kcalNote}` : ''}</span></p>
+
+      <h2>재료</h2>
+      <ul className={styles.ingredients} aria-label="재료">
+        {[...dish.keyIngredientIds, ...dish.optionalIngredientIds].map((id) => {
+          const i = ing.get(id);
+          if (!i) return null;
+          const ok = have.has(id);
+          return (
+            <li key={id} className={ok ? styles.have : styles.miss}>
+              <Shape kind={i.shape} color={i.color} size={30} />
+              <span>{ok ? i.name : `${i.name} 없음`}</span>
+            </li>
+          );
+        })}
+      </ul>
+
+      {dish.steps && dish.steps.length > 0 && (
+        <>
+          <h2>만드는 순서</h2>
+          <ol className={styles.steps}>{dish.steps.map((s, n) => <li key={n}>{s}</li>)}</ol>
+        </>
+      )}
+
+      <h2>레시피 보기</h2>
+      <div className={styles.links}>
+        {recipeLinks(dish.name).map((l) => <a key={l.provider} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+      </div>
+
+      <div className={styles.actions}>
+        {fav && (
+          <button type="button" aria-pressed={fav.isFavorite} onClick={fav.onToggleFavorite}>
+            <Shape kind="heart" color={fav.isFavorite ? '#E63946' : '#FFFFFF'} size={22} />{fav.isFavorite ? '저장됨' : '저장'}
+          </button>
+        )}
+        <button type="button" onClick={onShare}>공유하기</button>
+        <p role="status" className={styles.shareMsg}>{shareMsg}</p>
+      </div>
+    </article>
+  );
+}
+
+export function DishPage({ favoriteFor }: { favoriteFor?: (dishId: string) => FavoriteProps | undefined }) {
+  const { loading } = useSession();
+  return loading ? <p>불러오는 중</p> : <DishScreen favoriteFor={favoriteFor} />;
+}

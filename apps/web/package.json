@@ -5,14 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx ../../scripts/prerender.ts dist",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --exclude '**/*.int.test.ts' --exclude 'tests/**'",
     "test:int": "vitest run --config vitest.int.config.ts",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b --noEmit",
-    "build:e2e": "vite build --mode e2e"
+    "build:e2e": "vite build --mode e2e && tsx ../../scripts/prerender.ts dist"
   },
   "dependencies": {
     "@fontsource/black-han-sans": "^5.3.0",
