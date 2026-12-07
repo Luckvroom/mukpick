@@ -22,7 +22,10 @@ export function renderDishHtml(template: string, dish: Dish, ingredientNames: st
     `<meta property="og:url" content="${dishUrl(dish)}" />`,
     `<link rel="canonical" href="${dishUrl(dish)}" />`,
   ].join('\n    ');
-  return template.replace(/<title>[\s\S]*?<\/title>/, head);
+  // 사이트 공통 설명은 빼고 음식 설명 하나만 남긴다(둘이면 검색엔진이 공통 설명을 쓸 수 있다)
+  return template
+    .replace(/[ \t]*<meta name="description"[^>]*>\r?\n?/, '')
+    .replace(/<title>[\s\S]*?<\/title>/, head);
 }
 
 export function buildSitemap(dishes: Dish[]): string {

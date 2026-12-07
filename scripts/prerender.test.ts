@@ -43,3 +43,20 @@ test('inactive dishes are skipped and html is escaped', () => {
   expect(readdirSync(join(dist, 'dish'))).toHaveLength(70);
   expect(readFileSync(join(dist, 'dish', 'special', 'index.html'), 'utf8')).toContain('감자 &quot;튀김&quot; &lt;특제&gt;');
 });
+
+// 실제 index.html 에는 사이트 공통 설명이 있다. 음식 페이지에는 음식 설명 하나만 남아야 한다
+test('dish page replaces the site description instead of adding a second one', () => {
+  const real = readFileSync('apps/web/index.html', 'utf8');
+  expect(real).toMatch(/<meta name="description"/);
+  const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
+  writeFileSync(join(dist, 'index.html'), real);
+  prerender(dist, cat);
+  const html = readFileSync(join(dist, 'dish', '김치찌개', 'index.html'), 'utf8');
+  expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  expect(html).toContain('<meta name="description" content="김치찌개 1인분 약 350kcal.');
+});
+
+test('site verification tag is on the home page and carried to dish pages', () => {
+  const real = readFileSync('apps/web/index.html', 'utf8');
+  expect(real).toContain('<meta name="naver-site-verification" content="5467f6d84343313bc6ee710fab97fa8a5eca39bd" />');
+});
