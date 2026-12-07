@@ -4,6 +4,7 @@ import { cat, dishByName, byName } from '../test/catalog';
 import { LOCAL_ANON_KEY, LOCAL_URL, serviceClient } from '../test/localSupabase';
 import { remoteRepos } from './remoteRepos';
 import type { FridgeItem } from '../domain/fridge';
+import { kstWeekStart } from '../domain/week';
 
 const admin = serviceClient();
 let userId = '';
@@ -49,7 +50,14 @@ test('remote favorites dedupe', async () => {
 
 test('remote picks overwrite same day', async () => {
   const r = remoteRepos(userId, client);
-  await r.weeklyPicks.set('2026-11-30', 1, cat.dishes[0].id);
-  await r.weeklyPicks.set('2026-11-30', 1, cat.dishes[1].id);
-  expect(await r.weeklyPicks.get('2026-11-30')).toEqual({ 1: cat.dishes[1].id });
+  const week = kstWeekStart(new Date()); // 서버는 최근 1년 안의 주만 받는다(날짜를 박아 두면 언젠가 깨진다)
+  await r.weeklyPicks.set(week, 1, cat.dishes[0].id);
+  await r.weeklyPicks.set(week, 1, cat.dishes[1].id);
+  expect(await r.weeklyPicks.get(week)).toEqual({ 1: cat.dishes[1].id });
+});
+
+test('server rejects a week that is not a recent Monday', async () => {
+  const r = remoteRepos(userId, client);
+  await expect(r.weeklyPicks.set('2000-01-03', 1, cat.dishes[0].id)).rejects.toThrow();
+  await expect(r.weeklyPicks.set('2000-01-04', 1, cat.dishes[0].id)).rejects.toThrow();
 });
