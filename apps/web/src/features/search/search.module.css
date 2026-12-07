@@ -21,7 +21,11 @@
 .resultsHead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); padding-bottom: 8px; }
 .resultsHead h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
 .resultsHead p { margin: 0; color: var(--muted); }
-.redrawBtn { margin-left: auto; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--yolk); font-weight: 700; font-size: .9rem; }
+.headActions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.backBtn, .redrawBtn { padding: 6px 14px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: .9rem; line-height: 1.4; }
+.backBtn { background: #fff; color: var(--ink); text-decoration: none; }
+.backBtn:hover { background: var(--glass); }
+.redrawBtn { background: var(--yolk); }
 .dishList { list-style: none; margin: 0; padding: 0; }
 .dish {
   display: grid; grid-template-columns: 132px minmax(0, 1fr) 230px; gap: 22px; align-items: center;

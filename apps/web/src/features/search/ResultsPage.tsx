@@ -39,12 +39,15 @@ function Results({ ids, cats, random }: { ids: string[]; cats: CategoryId[]; ran
         <p>{random
           ? `랜덤으로 ${catNames}${subjectParticle(catNames)} 나왔어요.${total ? ` ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : ''}`
           : total ? `${catNames}에서 ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : catNames}</p>
-        {random && (
-          <button className={styles.redrawBtn} type="button"
-            onClick={() => navigate(`/results?cats=${pickRandomCategory(catalog, ids, cats[0])}&random=1`, { replace: true })}>
-            다른 구분 뽑기
-          </button>
-        )}
+        <div className={styles.headActions}>
+          <Link className={styles.backBtn} to="/">재료 다시 고르기</Link>
+          {random && (
+            <button className={styles.redrawBtn} type="button"
+              onClick={() => navigate(`/results?cats=${pickRandomCategory(catalog, ids, cats[0])}&random=1`, { replace: true })}>
+              다른 구분 뽑기
+            </button>
+          )}
+        </div>
       </div>
       {offline && <p role="status" className={styles.offline}>인터넷 연결이 없어 이 기기에서 찾았어요.</p>}
       {total === 0

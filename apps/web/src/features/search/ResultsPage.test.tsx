@@ -87,6 +87,20 @@ test('a normal search has no redraw button', async () => {
   expect(screen.queryByText(/랜덤으로/)).not.toBeInTheDocument();
 });
 
+test('results have a link back to picking ingredients', async () => {
+  await stock('김치', '돼지고기');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.getByRole('link', { name: '재료 다시 고르기' })).toHaveAttribute('href', '/');
+});
+
+test('the link back is there when nothing matched too', async () => {
+  await stock('초콜릿');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean&random=1' });
+  await screen.findByText(/메뉴를 찾지 못했어요/);
+  expect(screen.getByRole('link', { name: '재료 다시 고르기' })).toHaveAttribute('href', '/');
+});
+
 test('rows have no save button while accounts are off', async () => {
   await stock('김치', '돼지고기');
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
