@@ -1,0 +1,17 @@
+# Cloudflare Pages 응답 헤더(무료). 운영(mukpick.pages.dev)과 미리보기 주소 모두에 붙는다.
+# 로컬 개발 서버(vite)와 vite preview 에는 붙지 않는다.
+#
+# Content-Security-Policy 에서 허용한 바깥 주소:
+#   *.supabase.co                    DB·로그인·계정 삭제 함수
+#   *.sentry.io                      오류 기록(VITE_SENTRY_DSN 을 넣었을 때만 쓴다)
+#   static.cloudflareinsights.com,
+#   cloudflareinsights.com           Cloudflare Web Analytics(Pages 가 넣는 방문 통계 스크립트)
+# 새 바깥 서비스를 붙이면 여기에 주소를 더해야 한다. 안 더하면 브라우저가 막는다.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co https://*.sentry.io https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
