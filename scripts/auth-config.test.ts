@@ -8,5 +8,5 @@ test('auth redirect allow-list accepts the callback with a query string', () => 
   const urls = JSON.parse(`[${m![1]}]`) as string[];
   expect(urls.length).toBeGreaterThan(0);
   for (const u of urls) expect(u).toMatch(/\/auth\/callback\*\*$/);
-  expect(urls).toContain('https://mukpick.pages.dev/auth/callback**');
+  expect(urls).toContain('https://mukpick-1n0.pages.dev/auth/callback**');
 });

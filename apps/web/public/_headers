@@ -1,4 +1,4 @@
-# Cloudflare Pages 응답 헤더(무료). 운영(mukpick.pages.dev)과 미리보기 주소 모두에 붙는다.
+# Cloudflare Pages 응답 헤더(무료). 운영(mukpick-1n0.pages.dev)과 미리보기 주소 모두에 붙는다.
 # 로컬 개발 서버(vite)와 vite preview 에는 붙지 않는다.
 #
 # Content-Security-Policy 에서 허용한 바깥 주소:

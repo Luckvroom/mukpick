@@ -1,8 +1,8 @@
 name: deploy
 
-# v* 태그를 올리면: ① 운영 DB 마이그레이션 ② production 브랜치를 태그로 맞춘다
-# → Cloudflare Pages(GitHub 연결, 프로덕션 브랜치 production)가 그 커밋을 배포한다.
-# main 은 Cloudflare 미리보기 주소(main.mukpick.pages.dev)가 staging 이다.
+# v* 태그를 올리면: ① 운영 DB 마이그레이션 ② production 브랜치를 태그로 맞춘다(어느 커밋이 운영인지 기록).
+# 웹사이트는 여기서 올리지 않는다. Cloudflare Pages 프로젝트가 GitHub 에 연결돼 있지 않아
+# `npm run deploy:web` 으로 직접 올린다(docs/operations.md '배포').
 on:
   push:
     tags: ['v*']

@@ -5,7 +5,7 @@
 - 어떤 서비스에도 **결제 수단을 등록하지 않고, 유료 플랜으로 바꾸지 않는다.** 자동 충전, 사용량 과금(pay-as-you-go)도 켜지 않는다.
 - 무료 한도에 가까워지면 관리자 화면 맨 위에 경고가 뜬다(DB 400MB/500MB, 최근 30일 활성 사용자 40,000명/50,000명).
   경고가 뜨면 돈을 내는 대신 데이터 정리나 기능 축소로 대응한다.
-- 도메인을 사지 않는다. 주소는 `https://mukpick.pages.dev`.
+- 도메인을 사지 않는다. 주소는 `https://mukpick-1n0.pages.dev`.
 - 앱스토어·플레이스토어 등록(등록비 있음)은 보류한다. 휴대폰에서는 웹 페이지를 홈 화면에 추가해서 쓴다(PWA).
 
 ## 무료 계정 목록
@@ -23,7 +23,7 @@
 
 | 이름 | 값 | 쓰는 곳 |
 |---|---|---|
-| `PROD_DB_URL` | Supabase 프로젝트 → Connect → 직접 연결 문자열(비밀번호 포함) | `deploy.yml` 의 DB 마이그레이션 |
+| `PROD_DB_URL` | Supabase 프로젝트 → Connect → Session pooler 연결 문자열(비밀번호 포함, 포트 5432). 직접 연결은 IPv6 전용이라 GitHub Actions 에서 안 된다 | `deploy.yml` 의 DB 마이그레이션 |
 | `PROD_SUPABASE_URL` | `https://<프로젝트>.supabase.co` | `keepalive.yml` |
 | `PROD_SUPABASE_ANON_KEY` | Supabase 프로젝트의 anon(공개) 키 | `keepalive.yml` |
 
@@ -33,29 +33,31 @@
    - 로컬에서 `npx supabase link --project-ref <프로젝트>` 후 `npx supabase db push` 로 표와 함수를 만든다.
    - 카탈로그 넣기: SQL 편집기에서 `supabase/seed.sql` 내용을 실행한다.
    - 계정 삭제 함수: `npx supabase functions deploy delete-account`.
-   - Authentication → URL Configuration: Site URL `https://mukpick.pages.dev`,
-     Redirect URLs 에 `https://mukpick.pages.dev/auth/callback**`, `https://main.mukpick.pages.dev/auth/callback**` 추가.
+   - Authentication → URL Configuration: Site URL `https://mukpick-1n0.pages.dev`,
+     Redirect URLs 에 `https://mukpick-1n0.pages.dev/auth/callback**`, `https://main.mukpick-1n0.pages.dev/auth/callback**` 추가.
      끝의 `**` 를 꼭 붙인다(돌아오는 주소에 `?next=...` 가 붙어서, 없으면 허용 목록과 맞지 않는다).
 2. **카카오 로그인**: 카카오 개발자 → 내 애플리케이션 → 카카오 로그인 켜기.
    Redirect URI 는 `https://<프로젝트>.supabase.co/auth/v1/callback`. 동의 항목은 **닉네임만** 켠다(이메일 요청 안 함).
    REST API 키와 Client Secret 을 Supabase → Authentication → Providers → Kakao 에 넣는다.
 3. **구글 로그인**: Google Cloud → API 및 서비스 → OAuth 동의 화면(외부) → 사용자 인증 정보 → OAuth 클라이언트 ID(웹).
    승인된 리디렉션 URI 는 `https://<프로젝트>.supabase.co/auth/v1/callback`. 클라이언트 ID·비밀번호를 Supabase → Providers → Google 에 넣는다.
-4. **Cloudflare Pages**: Workers & Pages → 만들기 → Pages → GitHub 저장소 연결.
-   - 프로젝트 이름 `mukpick`, 프로덕션 브랜치 `production`.
-   - 빌드 명령 `npm ci && npm run build`, 출력 폴더 `apps/web/dist`, 환경 변수 `NODE_VERSION=22`.
-   - 환경 변수(프로덕션·미리보기 모두): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, 선택으로 `VITE_SENTRY_DSN`.
+4. **Cloudflare Pages**: GitHub 연결 없이, 이 PC 에서 빌드해 직접 올리는 프로젝트다(2026-12-07 에 만듦).
+   - 프로젝트 이름 `mukpick`, 프로덕션 브랜치 `production`. `mukpick.pages.dev` 는 이미 쓰는 사람이 있어 주소는 `mukpick-1n0.pages.dev`.
+   - 처음 한 번: `npx wrangler login`. 만들 때 쓴 명령: `npx wrangler pages project create mukpick --production-branch production --force`.
+   - 빌드에 넣는 값은 `apps/web/.env.production.local`(깃에 올리지 않음)에 둔다: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, 선택으로 `VITE_SENTRY_DSN`.
+     이 파일은 BOM 없는 UTF-8 로 저장한다(BOM 이 있으면 첫 값이 빠진 채 빌드된다).
    - Web Analytics 는 Pages 프로젝트 → Metrics 에서 켠다(코드 수정 없음).
 5. **Sentry(선택)**: 프로젝트(React) 만들기 → DSN 을 `VITE_SENTRY_DSN` 에 넣는다. 비워 두면 오류 수집 코드는 받지도 않는다.
 6. **GitHub 비밀값** 세 개를 넣는다(위 표).
 
 ## 배포
 
-- `main` 에 올리면 Cloudflare 가 미리보기 주소 `https://main.mukpick.pages.dev` 에 올린다(staging).
-  운영 DB 를 쓰므로 DB 를 바꾸는 변경은 태그 배포 전에 미리보기에서 화면만 확인한다.
-- 출시: `git tag v1.0.0 && git push origin v1.0.0` → `deploy.yml` 이 운영 DB 마이그레이션 후 `production` 브랜치를 태그로 옮기고,
-  Cloudflare 가 `https://mukpick.pages.dev` 에 배포한다.
-- 미리보기 주소에서 e2e 한 번 더: `cd apps/web && BASE_URL=https://main.mukpick.pages.dev npm run test:e2e`.
+- 웹사이트: `npm run deploy:web` → 빌드해서 `https://mukpick-1n0.pages.dev` 에 올린다. 푸시만으로는 사이트가 바뀌지 않는다.
+- 미리 보기(staging): `npm run deploy:preview` → `https://main.mukpick-1n0.pages.dev`.
+  운영 DB 를 쓰므로 DB 를 바꾸는 변경은 화면만 확인한다.
+- 운영 DB: `npx supabase db push`(연결된 프로젝트에 새 마이그레이션 적용). DB 를 먼저 올리고 웹사이트를 올린다.
+  `v*` 태그를 푸시하면 `deploy.yml` 이 같은 마이그레이션을 해 주지만(`PROD_DB_URL` 비밀값 필요), 웹사이트는 올리지 않는다.
+- 미리보기 주소에서 e2e 한 번 더: `cd apps/web && BASE_URL=https://main.mukpick-1n0.pages.dev npm run test:e2e`.
 
 ## 관리자 지정
 
@@ -65,7 +67,7 @@
 update profiles set role = 'admin' where id = '<User UID>';
 ```
 
-관리자 화면: `https://mukpick.pages.dev/admin`.
+관리자 화면: `https://mukpick-1n0.pages.dev/admin`.
 
 ## 식약처 칼로리 반영(출시 전 한 번)
 

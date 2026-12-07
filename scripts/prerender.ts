@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Catalog, Dish } from '../apps/web/src/domain/types';
 
-export const SITE_ORIGIN = 'https://mukpick.pages.dev';
+export const SITE_ORIGIN = 'https://mukpick-1n0.pages.dev';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const dishUrl = (d: Dish) => `${SITE_ORIGIN}/dish/${encodeURIComponent(d.slug)}`;
