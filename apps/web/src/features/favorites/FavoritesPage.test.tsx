@@ -7,6 +7,9 @@ import { guestAuth, renderApp, userAuth } from '../../test/render';
 import { DishPage } from '../dish/DishPage';
 import { FavoritesPage } from './FavoritesPage';
 
+// 이 파일은 계정 기능이 켜졌을 때의 동작을 본다(지금 앱에서는 꺼져 있다: app/features.ts)
+vi.mock('../../app/features', () => ({ ACCOUNT_ENABLED: true }));
+
 function Where() { const l = useLocation(); return <p data-testid="where">{l.pathname + l.search}</p>; }
 
 const app = (route: string, opts: Parameters<typeof renderApp>[1] = {}) => renderApp(

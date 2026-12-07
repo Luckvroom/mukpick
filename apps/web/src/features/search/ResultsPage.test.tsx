@@ -1,5 +1,6 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLocation } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
 import { byName } from '../../test/catalog';
 import { renderApp } from '../../test/render';
@@ -60,4 +61,35 @@ test('offline search says results came from this device', async () => {
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   await screen.findAllByRole('listitem', { name: /메뉴$/ });
   expect(screen.getByText('인터넷 연결이 없어 이 기기에서 찾았어요.')).toBeInTheDocument();
+});
+
+function Where() { const l = useLocation(); return <p data-testid="where">{l.pathname + l.search}</p>; }
+
+test('random result says which category came up and can draw another', async () => {
+  const user = userEvent.setup();
+  await stock('양파', '대파', '마늘', '달걀', '감자');
+  renderApp(<><ResultsPage /><Where /></>, { route: '/results?cats=korean&random=1' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.getByText(/랜덤으로 한식이 나왔어요\. \d+개, 지금 바로 만들 수 있는 메뉴 \d+개/)).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '다른 구분 뽑기' }));
+  // 새 구분의 결과를 불러온 뒤에 주소가 바뀐다
+  await waitFor(() => expect(screen.getByTestId('where').textContent).toMatch(/^\/results\?cats=(western|japanese|diet|snack)&random=1$/));
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.queryByText(/랜덤으로 한식이 나왔어요/)).not.toBeInTheDocument();
+  expect(screen.getByText(/랜덤으로 .+이 나왔어요/)).toBeInTheDocument();
+});
+
+test('a normal search has no redraw button', async () => {
+  await stock('김치', '돼지고기');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.queryByRole('button', { name: '다른 구분 뽑기' })).not.toBeInTheDocument();
+  expect(screen.queryByText(/랜덤으로/)).not.toBeInTheDocument();
+});
+
+test('rows have no save button while accounts are off', async () => {
+  await stock('김치', '돼지고기');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.queryByRole('button', { name: /즐겨찾기$/ })).not.toBeInTheDocument();
 });

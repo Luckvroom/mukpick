@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ACCOUNT_ENABLED } from '../../app/features';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { recipeLinks } from '../../domain/links';
@@ -70,7 +71,7 @@ function DishScreen() {
       </div>
 
       <div className={styles.actions}>
-        {(
+        {ACCOUNT_ENABLED && (
           <button type="button" aria-pressed={fav.isFavorite} onClick={fav.onToggleFavorite}>
             <Shape kind="heart" color={fav.isFavorite ? '#E63946' : '#FFFFFF'} size={22} />{fav.isFavorite ? '저장됨' : '저장'}
           </button>

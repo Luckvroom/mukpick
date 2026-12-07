@@ -1,8 +1,9 @@
-import { lazy } from 'react';
-import type { RouteObject } from 'react-router-dom';
+import { lazy, type ReactElement } from 'react';
+import { Navigate, type RouteObject } from 'react-router-dom';
 import { FridgePage } from '../features/fridge/FridgePage';
 import { AppShell } from './AppShell';
 import { ErrorBoundary } from './ErrorBoundary';
+import { ACCOUNT_ENABLED } from './features';
 
 // 첫 화면(냉장고)만 처음 묶음에 넣고, 나머지 화면은 열 때 받는다
 const AuthCallback = lazy(() => import('../features/account/AuthCallback').then((m) => ({ default: m.AuthCallback })));
@@ -15,6 +16,9 @@ const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) 
 const SourcesPage = lazy(() => import('../features/legal/SourcesPage').then((m) => ({ default: m.SourcesPage })));
 const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
 const WeekPage = lazy(() => import('../features/week/WeekPage').then((m) => ({ default: m.WeekPage })));
+
+// 계정 기능이 꺼져 있으면 그 화면 대신 냉장고로 보낸다
+const account = (el: ReactElement) => (ACCOUNT_ENABLED ? el : <Navigate to="/" replace />);
 
 const admin = () => import('../features/admin/module');
 const AdminLayout = lazy(() => admin().then((m) => ({ default: m.AdminLayout })));
@@ -34,8 +38,8 @@ export const routes: RouteObject[] = [
       { path: 'results', element: <ResultsPage /> },
       { path: 'dish/:slug', element: <DishPage /> },
       { path: 'week', element: <WeekPage /> },
-      { path: 'favorites', element: <FavoritesPage /> },
-      { path: 'me', element: <MePage /> },
+      { path: 'favorites', element: account(<FavoritesPage />) },
+      { path: 'me', element: account(<MePage />) },
       {
         path: 'admin', element: <AdminLayout />, children: [
           { index: true, element: <IngredientsAdmin /> },
@@ -48,7 +52,7 @@ export const routes: RouteObject[] = [
       { path: 'terms', element: <TermsPage /> },
       { path: 'privacy', element: <PrivacyPage /> },
       { path: 'sources', element: <SourcesPage /> },
-      { path: 'login', element: <LoginPage /> },
+      { path: 'login', element: account(<LoginPage />) },
       { path: 'auth/callback', element: <AuthCallback /> },
     ],
   },

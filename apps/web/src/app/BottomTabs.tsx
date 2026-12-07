@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import styles from './BottomTabs.module.css';
+import { ACCOUNT_ENABLED } from './features';
 
 const TABS = [
   { to: '/', label: '냉장고', end: true },
   { to: '/week', label: '이번 주' },
-  { to: '/favorites', label: '즐겨찾기' },
-  { to: '/me', label: '내 정보' },
+  ...(ACCOUNT_ENABLED ? [{ to: '/favorites', label: '즐겨찾기' }, { to: '/me', label: '내 정보' }] : []),
 ];
 
 export function BottomTabs() {

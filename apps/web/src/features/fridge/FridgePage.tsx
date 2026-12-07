@@ -14,7 +14,7 @@ function FridgeScreen() {
         <Fridge fridge={fridge} />
         <Pantry fridge={fridge} />
       </section>
-      <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
+      <CategoryPicker fridgeCount={fridge.ingredientIds.length} ingredientIds={fridge.ingredientIds} />
       <WeekSection />
     </>
   );

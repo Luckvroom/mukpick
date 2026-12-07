@@ -30,3 +30,10 @@ test('unknown slug shows not found', async () => {
   expect(await screen.findByText('찾는 메뉴가 없어요')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
 });
+
+test('no save button while accounts are off, share stays', async () => {
+  at('김치찌개');
+  await screen.findByRole('heading', { level: 1, name: '김치찌개' });
+  expect(screen.queryByRole('button', { name: /저장/ })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '공유하기' })).toBeInTheDocument();
+});

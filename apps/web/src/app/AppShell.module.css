@@ -11,4 +11,9 @@
   display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem;
 }
 .foot a { color: var(--muted); }
-@media (max-width: 920px) { .foot { padding-bottom: 96px; } }
+/* 좁은 화면에서는 아래에 붙은 탭이 내용을 가리지 않게 바닥에 자리를 둔다(바닥글이 없으면 본문이, 있으면 바닥글이) */
+@media (max-width: 920px) {
+  .main { padding-bottom: 96px; }
+  .main:has(+ .foot) { padding-bottom: 40px; }
+  .foot { padding-bottom: 96px; }
+}
