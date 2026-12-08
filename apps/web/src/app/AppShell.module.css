@@ -4,6 +4,8 @@
 }
 .logo { font-family: var(--display); font-size: 2.1rem; color: var(--ink); text-decoration: none; }
 .tagline { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.today { margin-left: auto; text-decoration: none; color: var(--ink); font-weight: 700; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yolk); }
+.today:hover { background: var(--yolk-deep); }
 .main { max-width: var(--content); margin: 0 auto; padding: 12px 20px 40px; min-height: calc(100vh - 90px); }
 /* 내용이 늦게 그려져도 바닥글이 위에서 밀려 내려가지 않게 한 화면 높이를 잡아 둔다 */
 .foot {
@@ -13,6 +15,7 @@
 .foot a { color: var(--muted); }
 /* 좁은 화면에서는 아래에 붙은 탭이 내용을 가리지 않게 바닥에 자리를 둔다(바닥글이 없으면 본문이, 있으면 바닥글이) */
 @media (max-width: 920px) {
+  .today { display: none; }
   .main { padding-bottom: 96px; }
   .main:has(+ .foot) { padding-bottom: 40px; }
   .foot { padding-bottom: 96px; }

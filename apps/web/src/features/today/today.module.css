@@ -1,0 +1,30 @@
+.page { max-width: 760px; }
+.page h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); margin: 8px 0 6px; line-height: 1.1; }
+.lead { margin: 0; color: var(--muted); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; }
+.cats button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 12px; padding: 7px 14px; font-weight: 700; }
+.cats button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.card { background: #fff; border: 3px solid var(--ink); border-radius: 24px; padding: 22px 24px 24px; }
+.cat { margin: 0; color: var(--muted); font-weight: 700; }
+.card h2 { margin: 2px 0 4px; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+.kcal { margin: 0; }
+.kcal strong { color: var(--herb); font-size: 1.15rem; }
+.kcal span { color: var(--muted); margin-left: 6px; }
+.ingredients { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ingredients li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 6px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; font-weight: 600; }
+.ingredients li.have { background: var(--glass); }
+.fridge { margin: 10px 0 0; color: var(--herb); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 20px; }
+.again { border: 0; color: var(--ink); font-weight: 800; font-size: 1.05rem; padding: 13px 26px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
+.again:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }
+.open { text-decoration: none; color: var(--ink); font-weight: 700; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+.open:hover { background: var(--glass); }
+
+.sub { font-size: 1.15rem; margin: 30px 0 10px; }
+.lists { display: flex; flex-wrap: wrap; gap: 8px; }
+.lists a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+.lists a:hover { background: var(--glass); }
+.lists a span { color: var(--muted); font-weight: 700; margin-left: 2px; }
+.more { margin: 22px 0 0; }
+.more a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }

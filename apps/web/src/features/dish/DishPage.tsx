@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ACCOUNT_ENABLED } from '../../app/features';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
+import { categoryCollection, collectionPath } from '../../domain/collections';
 import { recipeLinks } from '../../domain/links';
 import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
@@ -31,10 +32,11 @@ function DishScreen() {
   const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
   const fav = favoriteFor(dish.id);
   const more = withPagesForDish(catalog, dish);
+  const list = categoryCollection(catalog, dish.categoryId);
 
   return (
     <article className={styles.page}>
-      <p className={styles.cat}>{catName}</p>
+      <p className={styles.cat}>{list ? <Link to={collectionPath(list.slug)}>{catName}</Link> : catName}</p>
       <h1>{dish.name}</h1>
       <p className={styles.kcal}><strong>약 {dish.kcalPerServing}kcal</strong> <span>1인분{dish.kcalNote ? `, ${dish.kcalNote}` : ''}</span></p>
 

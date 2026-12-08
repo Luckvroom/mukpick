@@ -4,6 +4,7 @@ import { ACCOUNT_ENABLED } from './features';
 
 const TABS = [
   { to: '/', label: '냉장고', end: true },
+  { to: '/today', label: '오늘 뭐 먹지' },
   { to: '/week', label: '이번 주' },
   ...(ACCOUNT_ENABLED ? [{ to: '/favorites', label: '즐겨찾기' }, { to: '/me', label: '내 정보' }] : []),
 ];

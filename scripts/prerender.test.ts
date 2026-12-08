@@ -2,6 +2,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Catalog } from '../apps/web/src/domain/types';
+import { collections } from '../apps/web/src/domain/collections';
 import { withPages } from '../apps/web/src/domain/withPages';
 import { prerender, SITE_ORIGIN } from './prerender';
 
@@ -9,6 +10,7 @@ const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as 
 const template = '<!doctype html><html lang="ko"><head><meta charset="UTF-8" /><title>먹픽 — 냉장고 재료로 메뉴 찾기</title></head><body><div id="root"></div></body></html>';
 const pageCount = withPages(cat).length;
 const dishCount = cat.dishes.length;
+const listCount = collections(cat).length;
 
 function run(c: Catalog = cat) {
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
@@ -91,7 +93,9 @@ test('ingredient page lists its dishes with links, calories and what else is nee
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(1 + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(2 + listCount + dishCount + pageCount);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/today</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
 });
@@ -140,4 +144,32 @@ test('site verification tag is on the home page and carried to dish pages', () =
   prerender(dist, cat);
   expect(dishHtml('김치찌개', dist)).toContain('google-site-verification');
   expect(withHtml('두부', dist)).toContain('naver-site-verification');
+});
+
+test('today page lists every dish by category and links the collections', () => {
+  const html = readFileSync(join(run(), 'today.html'), 'utf8');
+  expect(html).toContain('<title>오늘 뭐 먹지? 저녁·점심 메뉴 추천 뽑기 | 먹픽</title>');
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/today" />`);
+  expect(html).toContain('<h1>오늘 뭐 먹지?</h1>');
+  expect(html.match(/<a href="\/dish\//g)).toHaveLength(dishCount);
+  expect(html).toContain(`<a href="/list/${encodeURIComponent('300kcal-이하')}">`);
+  expect(ldOf(html).numberOfItems).toBe(dishCount);
+});
+
+test('list pages: one per collection, with dishes, calories and ingredients', () => {
+  const dist = run();
+  expect(readdirSync(join(dist, 'list'))).toHaveLength(listCount);
+  const html = readFileSync(join(dist, 'list', '300kcal-이하.html'), 'utf8');
+  const col = collections(cat).find((x) => x.slug === '300kcal-이하')!;
+  expect(html).toContain(`<title>300kcal 이하 요리 ${col.dishes.length}가지 | 먹픽</title>`);
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}" />`);
+  expect(html).toContain('<h2><a href="/dish/%EB%AF%B8%EC%86%8C%EC%8B%9C%EB%A3%A8">미소시루</a></h2><p>일식, 1인분 약 50kcal, 밥 제외</p><p>재료: 된장, 두부, 대파</p>');
+  expect(html).not.toContain('>김치찌개<');
+  expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  expect(ldOf(html)).toMatchObject({ '@type': 'ItemList', numberOfItems: col.dishes.length });
+  expect(readFileSync(join(dist, 'list', '한식.html'), 'utf8')).toContain('>김치찌개<');
+});
+
+test('dish page links its category to the category list', () => {
+  expect(dishHtml('김치찌개')).toContain(`<p><a href="/list/${encodeURIComponent('한식')}">한식</a></p>`);
 });

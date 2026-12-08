@@ -13,5 +13,5 @@ test('bottom tabs link the sections and mark current', () => {
 // 로그인을 붙이기 전까지 계정 기능(즐겨찾기·내 정보)은 화면에서 뺀다(app/features.ts)
 test('account tabs are hidden while accounts are off', () => {
   render(<MemoryRouter><BottomTabs /></MemoryRouter>);
-  expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['냉장고', '이번 주']);
+  expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['냉장고', '오늘 뭐 먹지', '이번 주']);
 });

@@ -8,6 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { categoryCollection, collectionPath, collections, type Collection } from '../apps/web/src/domain/collections';
 import type { Catalog, Dish } from '../apps/web/src/domain/types';
 import {
   relatedWithPages, withPages, withPagesForDish, withParticle, withPath, withTitle, type WithPage,
@@ -22,6 +23,8 @@ const jsonLd = (data: unknown) => `<script type="application/ld+json">${JSON.str
 export const dishPath = (d: Dish) => `/dish/${encodeURIComponent(d.slug)}`;
 export const dishUrl = (d: Dish) => `${SITE_ORIGIN}${dishPath(d)}`;
 export const withUrl = (p: WithPage) => `${SITE_ORIGIN}${withPath(p.slug)}`;
+export const listUrl = (c: Collection) => `${SITE_ORIGIN}${collectionPath(c.slug)}`;
+export const TODAY_URL = `${SITE_ORIGIN}/today`;
 
 const ROOT = '<div id="root"></div>';
 
@@ -61,11 +64,12 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
   const catName = c.categories.find((x) => x.id === dish.categoryId)?.name ?? '';
   const steps = dish.steps ?? [];
   const more = withPagesForDish(c, dish);
+  const cats = categoryCollection(c, dish.categoryId);
   const desc = `${dish.name} 1인분 약 ${dish.kcalPerServing}kcal. 필요한 재료: ${key.join(', ')}.`;
 
   const body = [
     '<article>',
-    catName && `<p>${esc(catName)}</p>`,
+    catName && `<p>${cats ? `<a href="${collectionPath(cats.slug)}">${esc(catName)}</a>` : esc(catName)}</p>`,
     `<h1>${esc(dish.name)}</h1>`,
     `<p>${esc(kcalLine(dish))}</p>`,
     '<h2>재료</h2>',
@@ -120,19 +124,64 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
     '</article>',
   ].filter(Boolean).join('');
 
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: title,
-    numberOfItems: page.dishes.length,
-    itemListElement: page.dishes.map((d, n) => ({ '@type': 'ListItem', position: n + 1, name: d.name, url: dishUrl(d) })),
-  };
-
-  return renderPage(template, { title: `${title} | 먹픽`, desc, url: withUrl(page), type: 'website', body, data });
+  return renderPage(template, { title: `${title} | 먹픽`, desc, url: withUrl(page), type: 'website', body, data: itemList(title, page.dishes) });
 }
 
-export function buildSitemap(dishes: Dish[], pages: WithPage[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...dishes.map(dishUrl), ...pages.map(withUrl)];
+const itemList = (name: string, dishes: Dish[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name,
+  numberOfItems: dishes.length,
+  itemListElement: dishes.map((d, n) => ({ '@type': 'ListItem', position: n + 1, name: d.name, url: dishUrl(d) })),
+});
+const listLinks = (lists: Collection[]) => list('ul', lists.map((x) => `<a href="${collectionPath(x.slug)}">${esc(x.title)}</a>`));
+
+/** 조건별 메뉴 모음(/list/한식, /list/300kcal-이하 …) */
+export function renderListHtml(template: string, col: Collection, c: Catalog): string {
+  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
+  const catName = (id: string) => c.categories.find((x) => x.id === id)?.name ?? '';
+  const shown = col.dishes.slice(0, 5).map((d) => d.name).join(', ');
+  const desc = `${col.title}: ${shown}${col.dishes.length > 5 ? ' 등' : ''}. 재료와 1인분 칼로리를 함께 볼 수 있어요.`;
+  const body = [
+    '<article>',
+    `<h1>${esc(col.title)}</h1>`,
+    `<p>${esc(col.lead)}</p>`,
+    list('ol', col.dishes.map((d) => `<h2><a href="${dishPath(d)}">${esc(d.name)}</a></h2>`
+      + `<p>${esc([catName(d.categoryId), kcalLine(d)].filter(Boolean).join(', '))}</p>`
+      + `<p>${esc(`재료: ${d.keyIngredientIds.map((id) => nameOf.get(id)).filter(Boolean).join(', ')}`)}</p>`)),
+    '<h2>다른 모음</h2>',
+    listLinks(collections(c).filter((x) => x.slug !== col.slug)),
+    '<p><a href="/today">오늘 뭐 먹지?</a> <a href="/">냉장고 재료로 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, { title: `${col.title} | 먹픽`, desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes) });
+}
+
+/** "오늘 뭐 먹지"(/today). 뽑기는 앱이 뜬 뒤에 되므로, 본문에는 뽑히는 메뉴 전체를 구분별로 적어 둔다 */
+export function renderTodayHtml(template: string, c: Catalog): string {
+  const lists = collections(c);
+  const byCat = lists.filter((x) => c.categories.some((k) => k.name === x.slug));
+  const total = c.dishes.filter((d) => d.isActive).length;
+  const desc = `오늘 뭐 먹지 고민될 때, 버튼 하나로 메뉴를 뽑아 드려요. 한식, 양식, 일식, 다이어트식, 군것질 ${total}가지 메뉴와 재료, 1인분 칼로리.`;
+  const body = [
+    '<article>',
+    '<h1>오늘 뭐 먹지?</h1>',
+    `<p>고민될 때 눌러 보세요. 메뉴 ${total}개 중에서 하나를 뽑아 드려요.</p>`,
+    ...byCat.map((x) => `<h2><a href="${collectionPath(x.slug)}">${esc(x.title)}</a></h2>`
+      + list('ul', x.dishes.map((d) => `<a href="${dishPath(d)}">${esc(d.name)}</a> ${esc(`약 ${d.kcalPerServing}kcal`)}`))),
+    '<h2>모아 보기</h2>',
+    listLinks(lists),
+    '<p><a href="/">냉장고 재료로 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '오늘 뭐 먹지? 저녁·점심 메뉴 추천 뽑기 | 먹픽', desc, url: TODAY_URL, type: 'website', body,
+    data: itemList('오늘 뭐 먹지? 메뉴 추천', c.dishes.filter((d) => d.isActive)),
+  });
+}
+
+export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = []): string {
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL] : []), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -140,17 +189,21 @@ export function prerender(dist: string, c: Catalog) {
   const template = readFileSync(join(dist, 'index.html'), 'utf8');
   const active = c.dishes.filter((d) => d.isActive);
   const pages = withPages(c);
+  const lists = collections(c);
   mkdirSync(join(dist, 'dish'), { recursive: true });
   mkdirSync(join(dist, 'with'), { recursive: true });
+  mkdirSync(join(dist, 'list'), { recursive: true });
+  for (const x of lists) writeFileSync(join(dist, 'list', `${x.slug}.html`), renderListHtml(template, x, c));
+  writeFileSync(join(dist, 'today.html'), renderTodayHtml(template, c));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
-  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages));
-  return { dishes: active.length, withPages: pages.length };
+  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists));
+  return { dishes: active.length, withPages: pages.length, lists: lists.length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dist = process.argv[2] ?? 'apps/web/dist';
   const catalogPath = new URL('../apps/web/src/catalog.bundled.json', import.meta.url);
   const n = prerender(dist, JSON.parse(readFileSync(catalogPath, 'utf8')) as Catalog);
-  console.log(`prerendered ${n.dishes} dish pages, ${n.withPages} ingredient pages`);
+  console.log(`prerendered ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today`);
 }

@@ -23,5 +23,5 @@ test('mobile layout has bottom tabs', async ({ page }) => {
   await expect(tabs).toBeVisible();
   const box = await tabs.boundingBox();
   expect(box!.y + box!.height).toBeGreaterThan(844 - 4);
-  await expect(tabs.getByRole('link')).toHaveText(['냉장고', '이번 주']);
+  await expect(tabs.getByRole('link')).toHaveText(['냉장고', '오늘 뭐 먹지', '이번 주']);
 });

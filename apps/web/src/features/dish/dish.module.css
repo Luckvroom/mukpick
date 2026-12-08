@@ -2,6 +2,7 @@
 .page h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 6px; line-height: 1.1; }
 .page h2 { font-size: 1.15rem; margin: 28px 0 10px; }
 .cat { margin: 8px 0 4px; color: var(--muted); font-weight: 700; }
+.cat a { color: inherit; text-underline-offset: 3px; }
 .kcal { margin: 0; }
 .kcal strong { color: var(--herb); font-size: 1.2rem; }
 .kcal span { color: var(--muted); margin-left: 6px; }

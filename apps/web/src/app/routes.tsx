@@ -15,6 +15,8 @@ const ResultsPage = lazy(() => import('../features/search/ResultsPage').then((m)
 const PrivacyPage = lazy(() => import('../features/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const SourcesPage = lazy(() => import('../features/legal/SourcesPage').then((m) => ({ default: m.SourcesPage })));
 const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => ({ default: m.TermsPage })));
+const ListPage = lazy(() => import('../features/list/ListPage').then((m) => ({ default: m.ListPage })));
+const TodayPage = lazy(() => import('../features/today/TodayPage').then((m) => ({ default: m.TodayPage })));
 const WithPage = lazy(() => import('../features/with/WithPage').then((m) => ({ default: m.WithPage })));
 const WeekPage = lazy(() => import('../features/week/WeekPage').then((m) => ({ default: m.WeekPage })));
 
@@ -39,6 +41,8 @@ export const routes: RouteObject[] = [
       { path: 'results', element: <ResultsPage /> },
       { path: 'dish/:slug', element: <DishPage /> },
       { path: 'with/:slug', element: <WithPage /> },
+      { path: 'today', element: <TodayPage /> },
+      { path: 'list/:slug', element: <ListPage /> },
       { path: 'week', element: <WeekPage /> },
       { path: 'favorites', element: account(<FavoritesPage />) },
       { path: 'me', element: account(<MePage />) },
