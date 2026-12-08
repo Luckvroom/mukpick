@@ -59,6 +59,17 @@
   `v*` 태그를 푸시하면 `deploy.yml` 이 같은 마이그레이션을 해 주지만(`PROD_DB_URL` 비밀값 필요), 웹사이트는 올리지 않는다.
 - 미리보기 주소에서 e2e 한 번 더: `cd apps/web && BASE_URL=https://main.mukpick-1n0.pages.dev npm run test:e2e`.
 
+## 조리 순서와 검색 노출용 페이지
+
+- 음식별 조리 순서는 `scripts/dish-steps.json`(음식 이름 → 순서)에 직접 쓴 글이다. 고친 뒤 `npm run seed:build` 로
+  앱 내장 카탈로그와 `supabase/seed.sql` 을 다시 만든다.
+- 운영 DB 에는 `supabase/migrations/20261208000001_dish_steps.sql` 이 넣는다(순서가 비어 있는 음식만 채운다).
+  나중에 순서를 고치면 `npx tsx scripts/build-seed.ts --steps-migration supabase/migrations/<새 이름>.sql` 로 새 파일을 만들되,
+  이미 순서가 있는 음식은 바뀌지 않으니 그 음식은 관리자 화면에서 고친다.
+- 빌드할 때 `scripts/prerender.ts` 가 `dist/dish/<음식>.html`, `dist/with/<재료>.html`, `sitemap.xml` 을 만든다.
+  내용은 앱 내장 카탈로그(`apps/web/src/catalog.bundled.json`) 기준이라, 관리자 화면에서만 고친 내용은 이 페이지들에 나오지 않는다.
+- 재료 페이지는 재료 하나마다, 그리고 메뉴가 2개 이상 나오는 두 재료 조합마다 만든다(`apps/web/src/domain/withPages.ts`).
+
 ## 관리자 지정
 
 사이트에서 로그인을 한 번 한 뒤, Supabase → Authentication → Users 에서 내 계정의 User UID 를 복사해 SQL 편집기에서:

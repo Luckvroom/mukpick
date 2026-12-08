@@ -39,7 +39,19 @@ function kcalNote(name: string, cat: CategoryId): string | null {
   return null;
 }
 
-export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json'): Catalog {
+/** 직접 쓴 조리 순서(음식 이름 → 순서). 목록에 없는 음식 이름이 있으면 오타로 보고 멈춘다 */
+export function loadSteps(path: string, dishNames: string[]): Map<string, string[]> {
+  const raw = JSON.parse(readFileSync(path, 'utf8')) as Record<string, string[]>;
+  const known = new Set(dishNames);
+  for (const [name, steps] of Object.entries(raw)) {
+    if (!known.has(name)) throw new Error(`steps for unknown dish: ${name}`);
+    if (!Array.isArray(steps) || steps.length === 0 || steps.some((t) => typeof t !== 'string' || !t.trim()))
+      throw new Error(`bad steps for dish: ${name}`);
+  }
+  return new Map(Object.entries(raw));
+}
+
+export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json', stepsPath = 'scripts/dish-steps.json'): Catalog {
   const ingredients: Ingredient[] = p.INGREDIENTS.map((i, idx) => ({
     id: ingredientId(i.name), name: i.name, groupId: i.group, shape: i.shape as ShapeKind, color: i.color,
     kcalPer100g: i.kcal ?? null, nutritionSource: 'prototype-estimate', isStaple: false, isActive: true, sort: idx,
@@ -54,10 +66,11 @@ export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json
   const aliasMap = JSON.parse(readFileSync(aliasPath, 'utf8')) as Record<string, string>;
   const aliases = Object.fromEntries(Object.entries(aliasMap).map(([a, n]) => [a, need(n)]));
 
+  const steps = loadSteps(stepsPath, p.DISHES.map((d) => d.name));
   const dishes: Dish[] = p.DISHES.map((d) => ({
     id: dishId(d.name), slug: d.name.replace(/\s+/g, '-'), name: d.name, categoryId: d.cat,
     kcalPerServing: d.kcal, kcalNote: kcalNote(d.name, d.cat),
-    keyIngredientIds: d.main.map(need), optionalIngredientIds: [], steps: null, isActive: true,
+    keyIngredientIds: d.main.map(need), optionalIngredientIds: [], steps: steps.get(d.name) ?? null, isActive: true,
   }));
 
   const dayThemes: DayTheme[] = p.DAY_PLAN.map((t) => ({
@@ -110,6 +123,26 @@ export function toSeedSql(c: Catalog): string {
   return sql;
 }
 
+/**
+ * 이미 음식이 들어 있는 DB(운영)에 조리 순서만 넣는 마이그레이션.
+ * 빈 DB 에서는 고칠 행이 없어 아무 일도 하지 않고, 그 뒤 seed.sql 이 순서까지 넣는다.
+ * 실행: tsx scripts/build-seed.ts --steps-migration supabase/migrations/<이름>.sql
+ */
+export function toStepsMigrationSql(c: Catalog): string {
+  const rows = c.dishes.filter((d) => d.steps?.length)
+    .map((d) => `  (${q(d.id)}::uuid, ${q(JSON.stringify(d.steps))}::jsonb)`);
+  return [
+    '-- 생성 파일: scripts/build-seed.ts --steps-migration (직접 고치지 마세요)',
+    '-- 음식별 조리 순서. 관리자 화면에서 이미 순서를 적어 둔 음식은 건드리지 않는다.',
+    'update public.dishes d set steps = v.steps',
+    'from (values',
+    rows.join(',\n'),
+    ') as v(id, steps)',
+    'where d.id = v.id and d.steps is null;',
+    '',
+  ].join('\n');
+}
+
 export function writeOutputs(c: Catalog) {
   const json = JSON.stringify(c, null, 2) + '\n';
   writeFileSync('shared/fixtures/catalog.json', json);
@@ -119,6 +152,14 @@ export function writeOutputs(c: Catalog) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const c = buildCatalog(loadPrototype('prototype/data.js'));
-  writeOutputs(c);
-  console.log(`catalog: ${c.ingredients.length} ingredients, ${c.dishes.length} dishes, ${Object.keys(c.aliases).length} aliases`);
+  const flag = process.argv.indexOf('--steps-migration');
+  if (flag > -1) {
+    const out = process.argv[flag + 1];
+    if (!out) throw new Error('usage: --steps-migration <file>');
+    writeFileSync(out, toStepsMigrationSql(c));
+    console.log(`steps migration: ${c.dishes.filter((d) => d.steps?.length).length} dishes → ${out}`);
+  } else {
+    writeOutputs(c);
+    console.log(`catalog: ${c.ingredients.length} ingredients, ${c.dishes.length} dishes, ${Object.keys(c.aliases).length} aliases`);
+  }
 }

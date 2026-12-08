@@ -1,5 +1,8 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { v5 as uuidv5 } from 'uuid';
-import { buildCatalog, loadPrototype, MUKPICK_NS, toSeedSql } from './build-seed';
+import { buildCatalog, loadPrototype, loadSteps, MUKPICK_NS, toSeedSql, toStepsMigrationSql } from './build-seed';
 
 const cat = buildCatalog(loadPrototype('prototype/data.js'));
 const byName = (n: string) => cat.ingredients.find((i) => i.name === n)!;
@@ -53,4 +56,36 @@ test('seed sql upserts every table', () => {
     expect(sql).toContain(`insert into ${t}`);
   expect(sql).toContain("'김치찌개'");
   expect(sql).toContain('insert into dish_ingredients (dish_id, ingredient_id, is_key, sort)');
+});
+
+test('every dish has cooking steps written for it', () => {
+  for (const d of cat.dishes) {
+    expect(d.steps, d.name).not.toBeNull();
+    expect(d.steps!.length, d.name).toBeGreaterThanOrEqual(3);
+    d.steps!.forEach((s) => expect(s.trim().length, d.name).toBeGreaterThan(5));
+  }
+  expect(toSeedSql(cat)).toContain('::jsonb');
+});
+
+test('steps for a dish that does not exist stop the build', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mukpick-'));
+  const path = join(dir, 'steps.json');
+  writeFileSync(path, JSON.stringify({ 없는메뉴: ['볶아요'] }));
+  expect(() => loadSteps(path, ['김치찌개'])).toThrow(/unknown dish/);
+  writeFileSync(path, JSON.stringify({ 김치찌개: [] }));
+  expect(() => loadSteps(path, ['김치찌개'])).toThrow(/bad steps/);
+});
+
+test('steps migration only fills dishes that have none yet', () => {
+  const sql = toStepsMigrationSql(cat);
+  expect(sql).toContain('update public.dishes d set steps = v.steps');
+  expect(sql).toContain('where d.id = v.id and d.steps is null;');
+  expect(sql.match(/::jsonb\)/g)).toHaveLength(71);
+  expect(sql).toContain(`'${cat.dishes.find((d) => d.name === '김치찌개')!.id}'::uuid`);
+});
+
+// 생성 파일은 스크립트 결과와 같아야 한다(조리 순서를 고치고 다시 만들지 않으면 여기서 걸린다)
+test('generated files match the current catalog', () => {
+  expect(JSON.parse(readFileSync('apps/web/src/catalog.bundled.json', 'utf8'))).toEqual(cat);
+  expect(JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8'))).toEqual(cat);
 });

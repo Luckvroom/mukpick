@@ -28,7 +28,7 @@ export default defineConfig({
         // 앱 셸(카탈로그 catalog.bundled.json 은 JS 묶음 안에 있다)만 미리 저장. 글꼴 조각은 쓸 때 저장.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         // 오류 수집 SDK 는 DSN 이 있을 때만 받으므로 미리 저장하지 않는다
-        globIgnores: ['dish/**', 'sitemap.xml', 'assets/sentry-*.js'],
+        globIgnores: ['dish/**', 'with/**', 'sitemap.xml', 'assets/sentry-*.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/auth\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,

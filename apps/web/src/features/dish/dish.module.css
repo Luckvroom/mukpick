@@ -14,6 +14,10 @@
 .links a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
 .links a:first-child { background: var(--yolk); }
 .links a:hover { background: var(--ink); color: #fff; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; }
+.more a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+.more a:hover { background: var(--glass); }
+.more a span { color: var(--muted); font-weight: 700; margin-left: 2px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
 .actions button { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; }
 .actions button[aria-pressed="true"] { background: #FDE3E5; }

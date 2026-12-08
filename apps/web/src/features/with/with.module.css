@@ -1,0 +1,19 @@
+.page { max-width: 760px; }
+.shapes { display: flex; gap: 6px; margin: 8px 0 4px; }
+.page h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0 0 8px; line-height: 1.15; }
+.lead { margin: 0; color: var(--muted); }
+.dishes { list-style: none; margin: 20px 0 0; padding: 0; border-top: 3px solid var(--ink); }
+.dishes li { padding: 16px 0; border-bottom: 2px solid var(--glass); }
+.dishes h2 { margin: 0 0 2px; font-size: 1.3rem; font-weight: 800; }
+.dishes h2 a { color: inherit; text-decoration: none; }
+.dishes h2 a:hover { text-decoration: underline; }
+.kcal { font-size: .9rem; font-weight: 700; color: var(--herb); margin-left: 8px; white-space: nowrap; }
+.meta { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.need { margin: 6px 0 0; }
+.sub { font-size: 1.15rem; margin: 28px 0 10px; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+.related a:hover { background: var(--glass); }
+.related a span { color: var(--muted); font-weight: 700; margin-left: 2px; }
+.cta { display: inline-block; margin-top: 28px; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
+.cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }

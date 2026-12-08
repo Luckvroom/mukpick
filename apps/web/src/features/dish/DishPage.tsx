@@ -4,6 +4,7 @@ import { ACCOUNT_ENABLED } from '../../app/features';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { recipeLinks } from '../../domain/links';
+import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
 import { share } from '../../platform';
 import { Shape } from '../../shapes/Shape';
 import { useFridge } from '../fridge/useFridge';
@@ -32,6 +33,7 @@ function DishScreen() {
   const ing = new Map(catalog.ingredients.map((i) => [i.id, i]));
   const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
   const fav = favoriteFor(dish.id);
+  const more = withPagesForDish(catalog, dish);
   const onShare = async () => {
     const r = await share({ title: `${dish.name} | 먹픽`, url: window.location.href });
     setShareMsg(r === 'copied' ? '주소를 복사했어요' : r === 'failed' ? '공유하지 못했어요. 주소창의 주소를 복사해 주세요.' : '');
@@ -69,6 +71,15 @@ function DishScreen() {
       <div className={styles.links}>
         {recipeLinks(dish.name).map((l) => <a key={l.provider} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
       </div>
+
+      {more.length > 0 && (
+        <>
+          <h2>같은 재료로 만드는 다른 메뉴</h2>
+          <div className={styles.more}>
+            {more.map((p) => <Link key={p.slug} to={withPath(p.slug)}>{p.slug}{withParticle(p.slug)} 만드는 요리 <span>{p.dishes.length}</span></Link>)}
+          </div>
+        </>
+      )}
 
       <div className={styles.actions}>
         {ACCOUNT_ENABLED && (

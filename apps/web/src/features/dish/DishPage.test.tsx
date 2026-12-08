@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
-import { byName } from '../../test/catalog';
+import { byName, dishByName } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { DishPage } from './DishPage';
 
@@ -19,10 +19,18 @@ test('shows have and missing ingredients from fridge', async () => {
   expect(screen.getByRole('link', { name: '유튜브 영상 레시피' })).toHaveAttribute('target', '_blank');
 });
 
-test('no steps section when dish has none', async () => {
+test('shows cooking steps in order', async () => {
   at('김치찌개');
-  await screen.findByRole('heading', { level: 1, name: '김치찌개' });
-  expect(screen.queryByRole('heading', { name: '만드는 순서' })).toBeNull();
+  expect(await screen.findByRole('heading', { name: '만드는 순서' })).toBeInTheDocument();
+  const steps = screen.getAllByRole('list').find((l) => l.tagName === 'OL')!;
+  expect(within(steps).getAllByRole('listitem')).toHaveLength(dishByName('김치찌개').steps!.length);
+  expect(within(steps).getAllByRole('listitem')[0]).toHaveTextContent(dishByName('김치찌개').steps![0]);
+});
+
+test('links to ingredient pages that have other dishes', async () => {
+  at('김치찌개');
+  expect(await screen.findByRole('heading', { name: '같은 재료로 만드는 다른 메뉴' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /^두부로 만드는 요리 \d+$/ })).toHaveAttribute('href', `/with/${encodeURIComponent('두부')}`);
 });
 
 test('unknown slug shows not found', async () => {

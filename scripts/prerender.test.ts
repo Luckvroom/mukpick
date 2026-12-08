@@ -2,10 +2,12 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Catalog } from '../apps/web/src/domain/types';
+import { withPages } from '../apps/web/src/domain/withPages';
 import { prerender, SITE_ORIGIN } from './prerender';
 
 const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as Catalog;
 const template = '<!doctype html><html lang="ko"><head><meta charset="UTF-8" /><title>먹픽 — 냉장고 재료로 메뉴 찾기</title></head><body><div id="root"></div></body></html>';
+const pageCount = withPages(cat).length;
 
 function run(c: Catalog = cat) {
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
@@ -13,25 +15,84 @@ function run(c: Catalog = cat) {
   prerender(dist, c);
   return dist;
 }
+const dishHtml = (name: string, dist = run()) => readFileSync(join(dist, 'dish', `${name}.html`), 'utf8');
+const withHtml = (slug: string, dist = run()) => readFileSync(join(dist, 'with', `${slug}.html`), 'utf8');
+const ldOf = (html: string) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
 
 test('writes one page per active dish', () => {
   const dist = run();
   expect(readdirSync(join(dist, 'dish'))).toHaveLength(71);
+  expect(readdirSync(join(dist, 'dish'))).toContain('김치찌개.html');
 });
 
 test('dish page has title, description, og and canonical', () => {
-  const html = readFileSync(join(run(), 'dish', '김치찌개', 'index.html'), 'utf8');
+  const html = dishHtml('김치찌개');
   expect(html).toContain('<title>김치찌개 레시피와 칼로리 | 먹픽</title>');
   expect(html).toContain('<meta name="description" content="김치찌개 1인분 약 350kcal. 필요한 재료: 김치, 돼지고기, 두부, 대파, 양파." />');
   expect(html).toContain('<meta property="og:title" content="김치찌개 레시피와 칼로리 | 먹픽" />');
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C" />`);
-  expect(html).toContain('<div id="root"></div>');
 });
 
-test('sitemap lists home and every dish', () => {
+// 자바스크립트를 돌리지 않는 검색엔진도 읽을 수 있게 본문이 HTML 에 들어 있어야 한다
+test('dish page body carries ingredients, steps and ingredient links', () => {
+  const html = dishHtml('김치찌개');
+  const steps = cat.dishes.find((d) => d.name === '김치찌개')!.steps!;
+  expect(html).not.toContain('<div id="root"></div>');
+  expect(html).toContain('<h1>김치찌개</h1>');
+  expect(html).toContain('<p>1인분 약 350kcal, 밥 제외</p>');
+  expect(html).toContain('<h2>재료</h2><ul><li>김치</li><li>돼지고기</li><li>두부</li><li>대파</li><li>양파</li></ul>');
+  expect(html).toContain(`<h2>만드는 순서</h2><ol><li>${steps[0]}</li>`);
+  expect(html.match(/<ol>[\s\S]*?<\/ol>/)![0].match(/<li>/g)).toHaveLength(steps.length);
+  expect(html).toMatch(/<a href="\/with\/%EB%91%90%EB%B6%80">두부로 만드는 요리 \d+가지<\/a>/);
+});
+
+test('dish page has recipe structured data', () => {
+  const ld = ldOf(dishHtml('김치찌개'));
+  expect(ld).toMatchObject({
+    '@type': 'Recipe', name: '김치찌개', recipeCategory: '한식', recipeYield: '1인분',
+    recipeIngredient: ['김치', '돼지고기', '두부', '대파', '양파'],
+    nutrition: { calories: '350 kcal' },
+    url: `${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C`,
+  });
+  expect(ld.recipeInstructions).toHaveLength(cat.dishes.find((d) => d.name === '김치찌개')!.steps!.length);
+  expect(ld.recipeInstructions[0]).toMatchObject({ '@type': 'HowToStep' });
+});
+
+test('dish without steps has no steps section or instructions', () => {
+  const c = structuredClone(cat);
+  c.dishes.find((d) => d.name === '김치찌개')!.steps = null;
+  const html = dishHtml('김치찌개', run(c));
+  expect(html).not.toContain('만드는 순서');
+  expect(ldOf(html).recipeInstructions).toBeUndefined();
+});
+
+test('writes one page per ingredient and per pair with enough dishes', () => {
+  const dist = run();
+  const files = readdirSync(join(dist, 'with'));
+  expect(files).toHaveLength(pageCount);
+  expect(files).toContain('두부.html');
+  expect(files).toContain('두부-김치.html');
+});
+
+test('ingredient page lists its dishes with links, calories and what else is needed', () => {
+  const html = withHtml('두부');
+  const n = cat.dishes.filter((d) => d.keyIngredientIds.includes(cat.ingredients.find((i) => i.name === '두부')!.id)).length;
+  expect(html).toContain(`<title>두부로 만드는 요리 ${n}가지 | 먹픽</title>`);
+  expect(html).toContain(`<h1>두부로 만드는 요리 ${n}가지</h1>`);
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80" />`);
+  expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  expect(html).toContain('<h2><a href="/dish/%EB%AF%B8%EC%86%8C%EC%8B%9C%EB%A3%A8">미소시루</a></h2><p>일식, 1인분 약 50kcal, 밥 제외</p><p>더 필요한 재료: 된장, 대파</p>');
+  expect(html).toContain('<a href="/with/%EB%91%90%EB%B6%80-%EA%B9%80%EC%B9%98">두부, 김치로 만드는 요리 3가지</a>');
+  const ld = ldOf(html);
+  expect(ld).toMatchObject({ '@type': 'ItemList', numberOfItems: n });
+  expect(ld.itemListElement).toHaveLength(n);
+});
+
+test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(72);
+  expect(xml.match(/<loc>/g)).toHaveLength(72 + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
 });
 
 test('inactive dishes are skipped and html is escaped', () => {
@@ -39,9 +100,21 @@ test('inactive dishes are skipped and html is escaped', () => {
   c.dishes[0].isActive = false;
   c.dishes[1].name = '감자 "튀김" <특제>';
   c.dishes[1].slug = 'special';
+  c.dishes[1].steps = ['$& 를 넣고 </script><b>볶아요</b>'];
   const dist = run(c);
   expect(readdirSync(join(dist, 'dish'))).toHaveLength(70);
-  expect(readFileSync(join(dist, 'dish', 'special', 'index.html'), 'utf8')).toContain('감자 &quot;튀김&quot; &lt;특제&gt;');
+  const html = dishHtml('special', dist);
+  expect(html).toContain('감자 &quot;튀김&quot; &lt;특제&gt;');
+  expect(html).toContain('<li>$&amp; 를 넣고 &lt;/script&gt;&lt;b&gt;볶아요&lt;/b&gt;</li>');
+  // 구조화 데이터 안에서도 태그가 닫히지 않는다
+  expect(html.match(/<\/script>/g)).toHaveLength(1);
+  expect(ldOf(html).recipeInstructions[0].text).toBe('$& 를 넣고 </script><b>볶아요</b>');
+});
+
+test('fails loudly when the page shell has no root element', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
+  writeFileSync(join(dist, 'index.html'), '<html><head><title>x</title></head><body><div id="app"></div></body></html>');
+  expect(() => prerender(dist, cat)).toThrow(/root/);
 });
 
 // 실제 index.html 에는 사이트 공통 설명이 있다. 음식 페이지에는 음식 설명 하나만 남아야 한다
@@ -51,9 +124,10 @@ test('dish page replaces the site description instead of adding a second one', (
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
   writeFileSync(join(dist, 'index.html'), real);
   prerender(dist, cat);
-  const html = readFileSync(join(dist, 'dish', '김치찌개', 'index.html'), 'utf8');
+  const html = dishHtml('김치찌개', dist);
   expect(html.match(/<meta name="description"/g)).toHaveLength(1);
   expect(html).toContain('<meta name="description" content="김치찌개 1인분 약 350kcal.');
+  expect(html).toContain('<h1>김치찌개</h1>');
 });
 
 test('site verification tag is on the home page and carried to dish pages', () => {
