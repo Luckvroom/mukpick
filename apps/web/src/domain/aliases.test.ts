@@ -8,7 +8,7 @@ test('exact name resolves', () => {
   expect(resolveIngredient(cat, '두부')).toMatchObject({ kind: 'known', name: '두부' });
 });
 test('unknown becomes custom', () => {
-  expect(resolveIngredient(cat, '당면')).toEqual({ kind: 'custom', name: '당면' });
+  expect(resolveIngredient(cat, '쌈장')).toEqual({ kind: 'custom', name: '쌈장' });
 });
 test('blank is invalid', () => {
   expect(resolveIngredient(cat, '   ')).toEqual({ kind: 'invalid', reason: 'empty' });

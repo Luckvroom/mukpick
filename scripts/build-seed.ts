@@ -29,8 +29,10 @@ export const dishId = (name: string) => uuidv5(`dish:${name}`, MUKPICK_NS);
 
 // 밥을 함께 먹는 국·찌개·반찬은 '밥 제외', 밥이 들어간 한 그릇 음식은 '밥 포함'
 const WITH_RICE = new Set(['오야코동', '규동', '가츠동', '사케동', '에비동', '김치볶음밥', '일본식 카레',
-  '양배추 참치덮밥', '참치마요 오니기리', '연어 오니기리']);
-const NOT_SIDE_KOREAN = new Set(['김밥', '비빔밥', '김치볶음밥', '김치전', '애호박전']);
+  '양배추 참치덮밥', '참치마요 오니기리', '연어 오니기리',
+  '콩나물밥', '짜장밥', '달걀볶음밥', '새우볶음밥', '깻잎 참치 주먹밥', '오므라이스', '유부초밥', '가지 덮밥', '캘리포니아롤']);
+const NOT_SIDE_KOREAN = new Set(['김밥', '비빔밥', '김치볶음밥', '김치전', '애호박전',
+  '바지락칼국수', '잔치국수', '비빔국수', '만둣국', '떡국', '부추전']);
 const EXTRA_SIDES = new Set(['미소시루', '니쿠자가']);
 
 function kcalNote(name: string, cat: CategoryId): string | null {
@@ -100,24 +102,30 @@ function upsert(table: string, cols: string[], rows: unknown[][], key: string[])
     + `on conflict (${key.join(', ')}) do ${updates.length ? `update set ${updates.join(', ')}` : 'nothing'};\n\n`;
 }
 
+const ingredientsSql = (xs: Ingredient[]) => upsert('ingredients',
+  ['id', 'name', 'group_id', 'shape', 'color', 'kcal_per_100g', 'nutrition_source', 'is_staple', 'is_active', 'sort'],
+  xs.map((i) => [q(i.id), q(i.name), q(i.groupId), q(i.shape), q(i.color), q(i.kcalPer100g),
+    q(i.nutritionSource), q(i.isStaple), q(i.isActive), i.sort]), ['id']);
+const aliasesSql = (xs: [string, string][]) => upsert('ingredient_aliases', ['alias', 'ingredient_id'],
+  xs.map(([a, id]) => [q(a), q(id)]), ['alias']);
+const dishesSql = (xs: Dish[]) => upsert('dishes',
+  ['id', 'slug', 'name', 'category_id', 'kcal_per_serving', 'kcal_note', 'steps', 'is_active'],
+  xs.map((d) => [q(d.id), q(d.slug), q(d.name), q(d.categoryId), d.kcalPerServing, q(d.kcalNote),
+    d.steps ? `${q(JSON.stringify(d.steps))}::jsonb` : 'null', q(d.isActive)]), ['id']);
+const dishIngredientsSql = (xs: Dish[]) => upsert('dish_ingredients', ['dish_id', 'ingredient_id', 'is_key', 'sort'],
+  xs.flatMap((d) => [
+    ...d.keyIngredientIds.map((id, i) => [q(d.id), q(id), 'true', i]),
+    ...d.optionalIngredientIds.map((id, i) => [q(d.id), q(id), 'false', d.keyIngredientIds.length + i]),
+  ]), ['dish_id', 'ingredient_id']);
+
 export function toSeedSql(c: Catalog): string {
   let sql = '-- 생성 파일: scripts/build-seed.ts (직접 고치지 마세요)\n\n';
   sql += upsert('ingredient_groups', ['id', 'name', 'sort'], c.groups.map((g) => [q(g.id), q(g.name), g.sort]), ['id']);
   sql += upsert('categories', ['id', 'name', 'sort'], c.categories.map((x) => [q(x.id), q(x.name), x.sort]), ['id']);
-  sql += upsert('ingredients',
-    ['id', 'name', 'group_id', 'shape', 'color', 'kcal_per_100g', 'nutrition_source', 'is_staple', 'is_active', 'sort'],
-    c.ingredients.map((i) => [q(i.id), q(i.name), q(i.groupId), q(i.shape), q(i.color), q(i.kcalPer100g),
-      q(i.nutritionSource), q(i.isStaple), q(i.isActive), i.sort]), ['id']);
-  sql += upsert('ingredient_aliases', ['alias', 'ingredient_id'],
-    Object.entries(c.aliases).map(([a, id]) => [q(a), q(id)]), ['alias']);
-  sql += upsert('dishes', ['id', 'slug', 'name', 'category_id', 'kcal_per_serving', 'kcal_note', 'steps', 'is_active'],
-    c.dishes.map((d) => [q(d.id), q(d.slug), q(d.name), q(d.categoryId), d.kcalPerServing, q(d.kcalNote),
-      d.steps ? `${q(JSON.stringify(d.steps))}::jsonb` : 'null', q(d.isActive)]), ['id']);
-  sql += upsert('dish_ingredients', ['dish_id', 'ingredient_id', 'is_key', 'sort'],
-    c.dishes.flatMap((d) => [
-      ...d.keyIngredientIds.map((id, i) => [q(d.id), q(id), 'true', i]),
-      ...d.optionalIngredientIds.map((id, i) => [q(d.id), q(id), 'false', d.keyIngredientIds.length + i]),
-    ]), ['dish_id', 'ingredient_id']);
+  sql += ingredientsSql(c.ingredients);
+  sql += aliasesSql(Object.entries(c.aliases));
+  sql += dishesSql(c.dishes);
+  sql += dishIngredientsSql(c.dishes);
   sql += upsert('day_themes', ['weekday', 'name', 'theme', 'category_ids', 'max_kcal'],
     c.dayThemes.map((t) => [t.weekday, q(t.name), q(t.theme), arr(t.categoryIds), q(t.maxKcal)]), ['weekday']);
   return sql;
@@ -143,6 +151,40 @@ export function toStepsMigrationSql(c: Catalog): string {
   ].join('\n');
 }
 
+/**
+ * 이미 운영 중인 DB 를, 이전 카탈로그(prev)에서 지금 카탈로그(next)로 옮기는 마이그레이션.
+ * 새로 생기거나 내용이 바뀐 재료·별칭·음식만 넣고 고친다. 지우는 일은 하지 않는다(지워진 것이 있으면 멈춘다).
+ * 실행: tsx scripts/build-seed.ts --catalog-migration <이전 catalog.json> supabase/migrations/<이름>.sql
+ */
+export function toCatalogDiffSql(prev: Catalog, next: Catalog): string {
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  for (const part of ['groups', 'categories', 'dayThemes'] as const)
+    if (!same(prev[part], next[part])) throw new Error(`${part} 가 바뀌었습니다. 이 스크립트는 재료·별칭·음식만 옮깁니다`);
+  const gone = [
+    ...prev.ingredients.filter((i) => !next.ingredients.some((x) => x.id === i.id)).map((i) => i.name),
+    ...prev.dishes.filter((d) => !next.dishes.some((x) => x.id === d.id)).map((d) => d.name),
+    ...Object.keys(prev.aliases).filter((a) => !(a in next.aliases)),
+  ];
+  if (gone.length) throw new Error(`지워진 항목은 옮기지 못합니다: ${gone.join(', ')}`);
+
+  const oldIng = new Map(prev.ingredients.map((i) => [i.id, i]));
+  const oldDish = new Map(prev.dishes.map((d) => [d.id, d]));
+  const ingredients = next.ingredients.filter((i) => !same(oldIng.get(i.id), i));
+  const aliases = Object.entries(next.aliases).filter(([a, id]) => prev.aliases[a] !== id);
+  const dishes = next.dishes.filter((d) => !same(oldDish.get(d.id), d));
+  // 재료 구성이 바뀐 기존 음식은 연결을 지우고 다시 넣는다(빠진 재료가 남지 않게)
+  const relinked = dishes.filter((d) => oldDish.has(d.id));
+
+  let sql = '-- 생성 파일: scripts/build-seed.ts --catalog-migration (직접 고치지 마세요)\n';
+  sql += `-- 재료 ${ingredients.length}개, 별칭 ${aliases.length}개, 음식 ${dishes.length}개(그중 고친 것 ${relinked.length}개)를 넣거나 고친다.\n\n`;
+  sql += ingredientsSql(ingredients);
+  sql += aliasesSql(aliases);
+  sql += dishesSql(dishes);
+  if (relinked.length) sql += `delete from dish_ingredients where dish_id in (${relinked.map((d) => q(d.id)).join(', ')});\n\n`;
+  sql += dishIngredientsSql(dishes);
+  return sql;
+}
+
 export function writeOutputs(c: Catalog) {
   const json = JSON.stringify(c, null, 2) + '\n';
   writeFileSync('shared/fixtures/catalog.json', json);
@@ -153,7 +195,13 @@ export function writeOutputs(c: Catalog) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const c = buildCatalog(loadPrototype('prototype/data.js'));
   const flag = process.argv.indexOf('--steps-migration');
-  if (flag > -1) {
+  const diff = process.argv.indexOf('--catalog-migration');
+  if (diff > -1) {
+    const [prevPath, out] = process.argv.slice(diff + 1);
+    if (!prevPath || !out) throw new Error('usage: --catalog-migration <prev catalog.json> <file>');
+    writeFileSync(out, toCatalogDiffSql(JSON.parse(readFileSync(prevPath, 'utf8')) as Catalog, c));
+    console.log(`catalog migration → ${out}`);
+  } else if (flag > -1) {
     const out = process.argv[flag + 1];
     if (!out) throw new Error('usage: --steps-migration <file>');
     writeFileSync(out, toStepsMigrationSql(c));

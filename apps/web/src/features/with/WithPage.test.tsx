@@ -46,14 +46,20 @@ test('single page links to pair pages, pair page links back', async () => {
   first.unmount();
 
   at('김치-두부');
-  expect(await screen.findByRole('heading', { level: 1, name: '두부, 김치로 만드는 요리 3가지' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: '두부, 김치로 만드는 요리 4가지' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: '재료 하나씩 보기' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /^두부 \d+$/ })).toHaveAttribute('href', `/with/${encodeURIComponent('두부')}`);
 });
 
-test('a dish with a single ingredient says nothing else is needed', async () => {
-  at('사과');
-  await screen.findByRole('heading', { level: 1, name: '사과로 만드는 요리 1가지' });
+test('an ingredient with one dish still gets a page', async () => {
+  at('레몬');
+  await screen.findByRole('heading', { level: 1, name: '레몬으로 만드는 요리 1가지' });
+  expect(screen.getByText('더 필요한 재료: 연어, 버터, 브로콜리')).toBeInTheDocument();
+});
+
+test('a dish made from this ingredient alone says so', async () => {
+  at('만두');
+  await screen.findByRole('heading', { level: 1, name: '만두로 만드는 요리 2가지' });
   expect(screen.getByText('다른 재료 없이 만들 수 있어요')).toBeInTheDocument();
 });
 

@@ -8,6 +8,7 @@ import { prerender, SITE_ORIGIN } from './prerender';
 const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as Catalog;
 const template = '<!doctype html><html lang="ko"><head><meta charset="UTF-8" /><title>먹픽 — 냉장고 재료로 메뉴 찾기</title></head><body><div id="root"></div></body></html>';
 const pageCount = withPages(cat).length;
+const dishCount = cat.dishes.length;
 
 function run(c: Catalog = cat) {
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
@@ -21,7 +22,7 @@ const ldOf = (html: string) => JSON.parse(html.match(/<script type="application\
 
 test('writes one page per active dish', () => {
   const dist = run();
-  expect(readdirSync(join(dist, 'dish'))).toHaveLength(71);
+  expect(readdirSync(join(dist, 'dish'))).toHaveLength(dishCount);
   expect(readdirSync(join(dist, 'dish'))).toContain('김치찌개.html');
 });
 
@@ -82,7 +83,7 @@ test('ingredient page lists its dishes with links, calories and what else is nee
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80" />`);
   expect(html.match(/<meta name="description"/g)).toHaveLength(1);
   expect(html).toContain('<h2><a href="/dish/%EB%AF%B8%EC%86%8C%EC%8B%9C%EB%A3%A8">미소시루</a></h2><p>일식, 1인분 약 50kcal, 밥 제외</p><p>더 필요한 재료: 된장, 대파</p>');
-  expect(html).toContain('<a href="/with/%EB%91%90%EB%B6%80-%EA%B9%80%EC%B9%98">두부, 김치로 만드는 요리 3가지</a>');
+  expect(html).toContain('<a href="/with/%EB%91%90%EB%B6%80-%EA%B9%80%EC%B9%98">두부, 김치로 만드는 요리 4가지</a>');
   const ld = ldOf(html);
   expect(ld).toMatchObject({ '@type': 'ItemList', numberOfItems: n });
   expect(ld.itemListElement).toHaveLength(n);
@@ -90,7 +91,7 @@ test('ingredient page lists its dishes with links, calories and what else is nee
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(72 + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(1 + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
 });
@@ -102,7 +103,7 @@ test('inactive dishes are skipped and html is escaped', () => {
   c.dishes[1].slug = 'special';
   c.dishes[1].steps = ['$& 를 넣고 </script><b>볶아요</b>'];
   const dist = run(c);
-  expect(readdirSync(join(dist, 'dish'))).toHaveLength(70);
+  expect(readdirSync(join(dist, 'dish'))).toHaveLength(dishCount - 1);
   const html = dishHtml('special', dist);
   expect(html).toContain('감자 &quot;튀김&quot; &lt;특제&gt;');
   expect(html).toContain('<li>$&amp; 를 넣고 &lt;/script&gt;&lt;b&gt;볶아요&lt;/b&gt;</li>');

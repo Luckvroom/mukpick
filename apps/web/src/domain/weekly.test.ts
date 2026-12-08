@@ -21,10 +21,10 @@ test('days follow theme categories', () => {
 });
 
 test('best ratio wins over hash order', () => {
-  // 한식 중 비율 1은 김치찌개(5/5), 계란말이(3/3) 둘뿐 → 둘 중 하나(동률은 해시 순)
+  // 한식 중 비율 1인 메뉴는 아래 다섯 → 그중 하나(동률은 해시 순)
   for (const seed of ['a', 'b', 'c', 'd']) {
     const tue = planWeek(cat, fridge, '2026-11-30', seed, {})[1];
-    expect(['김치찌개', '계란말이']).toContain(tue.dish!.name);
+    expect(['김치찌개', '계란말이', '두부김치', '두부조림', '달걀국']).toContain(tue.dish!.name);
     expect(tue.missIds).toEqual([]);
   }
 });

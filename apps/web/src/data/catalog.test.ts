@@ -30,7 +30,7 @@ test('refreshes when version changed', async () => {
 test('falls back to bundled catalog', async () => {
   const d = deps({ version: offline(), remote: offline() });
   const c = await loadCatalog(d);
-  expect(c.dishes).toHaveLength(71);
+  expect(c.dishes).toHaveLength(138);
   expect(d.cache.set).not.toHaveBeenCalled();
 });
 

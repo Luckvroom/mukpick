@@ -262,6 +262,102 @@
       "sort": 18
     },
     {
+      "id": "bf97fd38-8815-53fe-be6e-394f7c7ad82e",
+      "name": "가지",
+      "groupId": "veg",
+      "shape": "drop",
+      "color": "#6A3D9A",
+      "kcalPer100g": 25,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 19
+    },
+    {
+      "id": "608889ee-b752-5890-a470-fdeee8ba02a5",
+      "name": "부추",
+      "groupId": "veg",
+      "shape": "bar",
+      "color": "#2E8B57",
+      "kcalPer100g": 30,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 20
+    },
+    {
+      "id": "096e3292-1bf0-5e8d-8667-483560a9871e",
+      "name": "깻잎",
+      "groupId": "veg",
+      "shape": "heart",
+      "color": "#3B7A1E",
+      "kcalPer100g": 40,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 21
+    },
+    {
+      "id": "2738ad40-1cca-571a-9fb0-e3f9770301a6",
+      "name": "단호박",
+      "groupId": "veg",
+      "shape": "roundsq",
+      "color": "#E8922E",
+      "kcalPer100g": 70,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 22
+    },
+    {
+      "id": "790ee11a-c585-551b-a25f-defdbf4d277a",
+      "name": "옥수수",
+      "groupId": "veg",
+      "shape": "ovalw",
+      "color": "#FFD54A",
+      "kcalPer100g": 100,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 23
+    },
+    {
+      "id": "e8bb80f9-c3d5-5875-9930-3e3eb476070a",
+      "name": "청경채",
+      "groupId": "veg",
+      "shape": "sprout",
+      "color": "#A7D46F",
+      "kcalPer100g": 13,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 24
+    },
+    {
+      "id": "b4be7d00-0d49-558e-a43d-099ccfc11892",
+      "name": "양상추",
+      "groupId": "veg",
+      "shape": "cloud",
+      "color": "#CBE6A3",
+      "kcalPer100g": 14,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 25
+    },
+    {
+      "id": "1d0a0914-f1a0-512a-8bfc-c4cfeb1209da",
+      "name": "미역",
+      "groupId": "veg",
+      "shape": "wave",
+      "color": "#2E5E4E",
+      "kcalPer100g": 15,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 26
+    },
+    {
       "id": "53287991-9663-5ec4-8af4-084628a42edf",
       "name": "돼지고기",
       "groupId": "meat",
@@ -271,7 +367,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 19
+      "sort": 27
     },
     {
       "id": "f6252dc4-c1e5-5449-8e09-9cb53f867962",
@@ -283,7 +379,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 20
+      "sort": 28
     },
     {
       "id": "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
@@ -295,7 +391,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 21
+      "sort": 29
     },
     {
       "id": "848fe41b-d3bd-58a6-9ff2-53bee6429032",
@@ -307,7 +403,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 22
+      "sort": 30
     },
     {
       "id": "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
@@ -319,7 +415,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 23
+      "sort": 31
     },
     {
       "id": "e86412da-3e1f-5b61-bedf-31c739bfa318",
@@ -331,7 +427,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 24
+      "sort": 32
     },
     {
       "id": "22855fb3-a49f-588c-9b81-688cc28d1047",
@@ -343,7 +439,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 25
+      "sort": 33
     },
     {
       "id": "baaed565-7c33-50f4-b65a-6b844252c90c",
@@ -355,7 +451,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 26
+      "sort": 34
     },
     {
       "id": "9efc23fc-1fd4-5f46-a1db-036871148b30",
@@ -367,7 +463,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 27
+      "sort": 35
     },
     {
       "id": "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
@@ -379,7 +475,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 28
+      "sort": 36
     },
     {
       "id": "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be",
@@ -391,7 +487,43 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 29
+      "sort": 37
+    },
+    {
+      "id": "49453bcf-6a4d-5f26-a8b7-37386ecbf925",
+      "name": "바지락",
+      "groupId": "meat",
+      "shape": "semicircle",
+      "color": "#C9B79C",
+      "kcalPer100g": 70,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 38
+    },
+    {
+      "id": "d21ceb28-3479-5b10-b11e-bf1ee84b47cd",
+      "name": "게맛살",
+      "groupId": "meat",
+      "shape": "bar",
+      "color": "#F4845F",
+      "kcalPer100g": 95,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 39
+    },
+    {
+      "id": "91426c80-372b-521e-9849-d79e0dc7c2b1",
+      "name": "멸치",
+      "groupId": "meat",
+      "shape": "crescent",
+      "color": "#9FB0BF",
+      "kcalPer100g": 250,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 40
     },
     {
       "id": "0b13104f-2b68-5da1-9316-39cb0b223caf",
@@ -403,7 +535,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 30
+      "sort": 41
     },
     {
       "id": "bb56339e-588c-5ab1-ae05-961917121d7b",
@@ -415,7 +547,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 31
+      "sort": 42
     },
     {
       "id": "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
@@ -427,7 +559,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 32
+      "sort": 43
     },
     {
       "id": "5c3f064c-c066-5825-bfb7-8456ce55938b",
@@ -439,7 +571,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 33
+      "sort": 44
     },
     {
       "id": "1899f53c-47de-5714-9f4f-3166f45f6b34",
@@ -451,7 +583,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 34
+      "sort": 45
     },
     {
       "id": "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
@@ -463,7 +595,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 35
+      "sort": 46
     },
     {
       "id": "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
@@ -475,7 +607,31 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 36
+      "sort": 47
+    },
+    {
+      "id": "d55ccd15-9b7a-553f-a65c-2dca2eff8b87",
+      "name": "순두부",
+      "groupId": "dairy",
+      "shape": "roundsq",
+      "color": "#FFFDF4",
+      "kcalPer100g": 50,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 48
+    },
+    {
+      "id": "a4066268-ef34-5df5-89d1-6424a41606a8",
+      "name": "유부",
+      "groupId": "dairy",
+      "shape": "rect",
+      "color": "#E0A84C",
+      "kcalPer100g": 350,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 49
     },
     {
       "id": "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
@@ -487,7 +643,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 37
+      "sort": 50
     },
     {
       "id": "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
@@ -499,7 +655,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 38
+      "sort": 51
     },
     {
       "id": "29f1cea2-6d87-5a3c-a718-63531d056fc0",
@@ -511,7 +667,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 39
+      "sort": 52
     },
     {
       "id": "1899bc89-0914-5466-b80b-4b439b99640e",
@@ -523,7 +679,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 40
+      "sort": 53
     },
     {
       "id": "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
@@ -535,7 +691,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 41
+      "sort": 54
     },
     {
       "id": "c3ab815d-168c-530e-b205-5f450226a793",
@@ -547,7 +703,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 42
+      "sort": 55
     },
     {
       "id": "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
@@ -559,7 +715,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 43
+      "sort": 56
     },
     {
       "id": "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
@@ -571,7 +727,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 44
+      "sort": 57
     },
     {
       "id": "08100800-3716-5cc8-98b1-4ddbcee99942",
@@ -583,7 +739,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 45
+      "sort": 58
     },
     {
       "id": "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
@@ -595,7 +751,67 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 46
+      "sort": 59
+    },
+    {
+      "id": "c8da824d-a77d-5274-8783-d24129cae0fc",
+      "name": "만두",
+      "groupId": "grain",
+      "shape": "semicircle",
+      "color": "#F3E9D2",
+      "kcalPer100g": 200,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 60
+    },
+    {
+      "id": "dbacc047-42ce-582b-9065-6d57bafd4946",
+      "name": "소면",
+      "groupId": "grain",
+      "shape": "wave",
+      "color": "#F4EFE1",
+      "kcalPer100g": 350,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 61
+    },
+    {
+      "id": "eb616de7-e661-5154-b5ec-25ea7eff9f84",
+      "name": "당면",
+      "groupId": "grain",
+      "shape": "wave",
+      "color": "#C9C2B0",
+      "kcalPer100g": 350,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 62
+    },
+    {
+      "id": "2e600c3f-6626-5deb-87a5-39133bc1dcb9",
+      "name": "칼국수면",
+      "groupId": "grain",
+      "shape": "wave",
+      "color": "#EFE2B8",
+      "kcalPer100g": 280,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 63
+    },
+    {
+      "id": "e7b96279-8076-5801-8d01-3eaeaa72310b",
+      "name": "빵가루",
+      "groupId": "grain",
+      "shape": "cup",
+      "color": "#E8C98A",
+      "kcalPer100g": 370,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 64
     },
     {
       "id": "ff839de4-6fe1-521d-a904-4374b3ce7804",
@@ -607,7 +823,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 47
+      "sort": 65
     },
     {
       "id": "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
@@ -619,7 +835,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 48
+      "sort": 66
     },
     {
       "id": "23f0631c-02dc-5f2a-abba-d2ccfc1a35a6",
@@ -631,7 +847,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 49
+      "sort": 67
     },
     {
       "id": "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
@@ -643,7 +859,55 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 50
+      "sort": 68
+    },
+    {
+      "id": "2ca3a970-194e-5a91-8b6e-b4c163021301",
+      "name": "토마토소스",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#C8322B",
+      "kcalPer100g": 50,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 69
+    },
+    {
+      "id": "44842884-99cb-5de8-b07b-32b09a8f16ce",
+      "name": "마요네즈",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#FFF3C4",
+      "kcalPer100g": 680,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 70
+    },
+    {
+      "id": "a001d24f-bb44-5c60-8f19-83f7d9749a8d",
+      "name": "케첩",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#D7261E",
+      "kcalPer100g": 110,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 71
+    },
+    {
+      "id": "3f7023c5-dd5f-5dd2-bdcb-af4b6c47d9e9",
+      "name": "춘장",
+      "groupId": "sauce",
+      "shape": "jar",
+      "color": "#2B1B12",
+      "kcalPer100g": 200,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 72
     },
     {
       "id": "c86eccee-07f1-54aa-9657-6bc254694af5",
@@ -655,7 +919,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 51
+      "sort": 73
     },
     {
       "id": "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b",
@@ -667,7 +931,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 52
+      "sort": 74
     },
     {
       "id": "dfeb74de-becb-59d0-b926-ce2e5dd690c6",
@@ -679,7 +943,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 53
+      "sort": 75
     },
     {
       "id": "dba916fb-a008-504b-b3fe-e387a97426af",
@@ -691,7 +955,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 54
+      "sort": 76
     },
     {
       "id": "239c48a5-2fb5-5ded-b2a9-dce6f4e3fcd4",
@@ -703,7 +967,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 55
+      "sort": 77
     },
     {
       "id": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1",
@@ -715,7 +979,7 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 56
+      "sort": 78
     },
     {
       "id": "929fb576-069f-5ea7-b993-ed739a2e7776",
@@ -727,7 +991,67 @@
       "nutritionSource": "prototype-estimate",
       "isStaple": false,
       "isActive": true,
-      "sort": 57
+      "sort": 79
+    },
+    {
+      "id": "874fb616-b652-58e0-8eac-a3f8ad3246cb",
+      "name": "블루베리",
+      "groupId": "fruit",
+      "shape": "circle",
+      "color": "#3F51B5",
+      "kcalPer100g": 57,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 80
+    },
+    {
+      "id": "f60eb6e2-fe0d-58cb-b570-0fd95cc4cc92",
+      "name": "오렌지",
+      "groupId": "fruit",
+      "shape": "circle",
+      "color": "#FF9800",
+      "kcalPer100g": 47,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 81
+    },
+    {
+      "id": "fd7c8826-21f7-542f-b580-be8ab57b788a",
+      "name": "꿀",
+      "groupId": "fruit",
+      "shape": "jar",
+      "color": "#F2B01E",
+      "kcalPer100g": 304,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 82
+    },
+    {
+      "id": "70cd8be9-be39-5a29-8284-6196e649aa15",
+      "name": "잼",
+      "groupId": "fruit",
+      "shape": "jar",
+      "color": "#B3243E",
+      "kcalPer100g": 250,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 83
+    },
+    {
+      "id": "ca6e65f3-da16-59cc-aeca-ef8bf0437d30",
+      "name": "땅콩버터",
+      "groupId": "fruit",
+      "shape": "jar",
+      "color": "#B5793A",
+      "kcalPer100g": 590,
+      "nutritionSource": "prototype-estimate",
+      "isStaple": false,
+      "isActive": true,
+      "sort": 84
     }
   ],
   "aliases": {
@@ -795,7 +1119,30 @@
     "배추김치": "ff839de4-6fe1-521d-a904-4374b3ce7804",
     "카레": "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
     "아몬드": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1",
-    "호두": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+    "호두": "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1",
+    "냉동만두": "c8da824d-a77d-5274-8783-d24129cae0fc",
+    "물만두": "c8da824d-a77d-5274-8783-d24129cae0fc",
+    "군만두용 만두": "c8da824d-a77d-5274-8783-d24129cae0fc",
+    "국수": "dbacc047-42ce-582b-9065-6d57bafd4946",
+    "크래미": "d21ceb28-3479-5b10-b11e-bf1ee84b47cd",
+    "맛살": "d21ceb28-3479-5b10-b11e-bf1ee84b47cd",
+    "콘": "790ee11a-c585-551b-a25f-defdbf4d277a",
+    "옥수수캔": "790ee11a-c585-551b-a25f-defdbf4d277a",
+    "스위트콘": "790ee11a-c585-551b-a25f-defdbf4d277a",
+    "조개": "49453bcf-6a4d-5f26-a8b7-37386ecbf925",
+    "스파게티소스": "2ca3a970-194e-5a91-8b6e-b4c163021301",
+    "파스타소스": "2ca3a970-194e-5a91-8b6e-b4c163021301",
+    "마요": "44842884-99cb-5de8-b07b-32b09a8f16ce",
+    "케찹": "a001d24f-bb44-5c60-8f19-83f7d9749a8d",
+    "딸기잼": "70cd8be9-be39-5a29-8284-6196e649aa15",
+    "벌꿀": "fd7c8826-21f7-542f-b580-be8ab57b788a",
+    "건미역": "1d0a0914-f1a0-512a-8bfc-c4cfeb1209da",
+    "잔멸치": "91426c80-372b-521e-9849-d79e0dc7c2b1",
+    "국물멸치": "91426c80-372b-521e-9849-d79e0dc7c2b1",
+    "로메인": "b4be7d00-0d49-558e-a43d-099ccfc11892",
+    "미니단호박": "2738ad40-1cca-571a-9fb0-e3f9770301a6",
+    "칼국수": "2e600c3f-6626-5deb-87a5-39133bc1dcb9",
+    "귤": "f60eb6e2-fe0d-58cb-b570-0fd95cc4cc92"
   },
   "categories": [
     {
@@ -1202,6 +1549,7 @@
       "kcalPerServing": 400,
       "kcalNote": "밥 제외",
       "keyIngredientIds": [
+        "eb616de7-e661-5154-b5ec-25ea7eff9f84",
         "53287991-9663-5ec4-8af4-084628a42edf",
         "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
         "bf1b093d-4bd3-58a0-907a-1ce745579930",
@@ -1210,7 +1558,7 @@
       ],
       "optionalIngredientIds": [],
       "steps": [
-        "당면 100g(따로 준비)을 6~7분 삶아 헹군 뒤 간장 1큰술, 참기름 1큰술에 버무려 둬요.",
+        "당면 100g을 6~7분 삶아 헹군 뒤 간장 1큰술, 참기름 1큰술에 버무려 둬요.",
         "시금치는 데쳐 물기를 짜요. 돼지고기는 채 썰어 간장으로 밑간해요.",
         "양파, 당근, 버섯은 채 썰어 소금을 조금 넣고 볶아 덜어 둬요.",
         "같은 팬에 돼지고기를 볶아 익혀요.",
@@ -1298,6 +1646,553 @@
         "애호박은 0.5cm 두께로 둥글게 썰어 소금을 뿌리고 5분 둔 뒤 물기를 닦아요.",
         "애호박에 밀가루를 얇게 묻히고 풀어 둔 달걀물을 입혀요.",
         "중약불로 달군 팬에 식용유를 두르고 양면을 2분씩 노릇하게 부쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "38c4063f-ca99-57f0-8959-76b08883f3e1",
+      "slug": "순두부찌개",
+      "name": "순두부찌개",
+      "categoryId": "korean",
+      "kcalPerServing": 300,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "d55ccd15-9b7a-553f-a65c-2dca2eff8b87",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "양파는 잘게 썰고 대파는 송송 썰어요.",
+        "냄비에 식용유 1큰술과 고춧가루 1큰술을 넣고 약불에서 양파, 대파 절반과 함께 1분 볶아 고추기름을 내요.",
+        "물 1컵 반과 국간장 1큰술을 넣고 끓여요.",
+        "순두부를 큼직하게 떠 넣고 5분 끓인 뒤 소금으로 간을 맞춰요.",
+        "달걀을 깨 넣고 남은 대파를 올려 1분 더 끓여요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "773ca02a-8b5c-5761-a149-9d7fa8cffe4b",
+      "slug": "미역국",
+      "name": "미역국",
+      "categoryId": "korean",
+      "kcalPerServing": 150,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "1d0a0914-f1a0-512a-8bfc-c4cfeb1209da",
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "미역은 물에 10분 불려 헹군 뒤 먹기 좋게 잘라요.",
+        "냄비에 참기름을 두르고 한입 크기로 썬 소고기를 볶다가 미역을 넣어 2분 더 볶아요.",
+        "물 5컵을 붓고 중불에서 20분 끓여요.",
+        "다진 마늘 반 큰술과 국간장 1큰술을 넣고 모자란 간은 소금으로 맞춰요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "caf32a29-3881-5df6-920a-cf758dd37b71",
+      "slug": "바지락칼국수",
+      "name": "바지락칼국수",
+      "categoryId": "korean",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "2e600c3f-6626-5deb-87a5-39133bc1dcb9",
+        "49453bcf-6a4d-5f26-a8b7-37386ecbf925",
+        "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "바지락은 소금물에 30분 담가 해감한 뒤 헹궈요. 애호박은 채 썰고 대파는 어슷하게 썰어요.",
+        "냄비에 물 5컵과 바지락을 넣고 끓여 입이 벌어지면 바지락을 건져 둬요.",
+        "칼국수면은 겉의 밀가루를 털어 국물에 넣고 애호박, 다진 마늘 반 큰술과 함께 5~6분 끓여요.",
+        "바지락을 다시 넣고 대파를 올린 뒤 국간장과 소금으로 간을 맞춰요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "c6a9d8ef-0fec-54b0-8c7e-c492f151f5d7",
+      "slug": "잔치국수",
+      "name": "잔치국수",
+      "categoryId": "korean",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "dbacc047-42ce-582b-9065-6d57bafd4946",
+        "91426c80-372b-521e-9849-d79e0dc7c2b1",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "25b36a80-5339-55db-afe0-a7add1f0d6bd",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "냄비에 물 5컵과 멸치를 넣고 10분 끓인 뒤 멸치를 건져 육수를 만들어요.",
+        "애호박과 당근은 채 썰어 볶고, 달걀은 얇게 부쳐 채 썰어요.",
+        "소면은 끓는 물에 3~4분 삶아 찬물에 여러 번 헹궈 물기를 빼요.",
+        "육수에 국간장 1큰술과 소금으로 간을 해요.",
+        "그릇에 소면을 담고 뜨거운 육수를 부은 뒤 볶은 채소와 달걀을 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "2262d2c2-500d-54b9-8ad0-bda570c017c1",
+      "slug": "비빔국수",
+      "name": "비빔국수",
+      "categoryId": "korean",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "dbacc047-42ce-582b-9065-6d57bafd4946",
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "달걀은 10분 삶아 반으로 자르고, 오이는 채 썰고 김치는 잘게 썰어요.",
+        "고추장 2큰술, 식초 1큰술, 설탕 1큰술, 참기름 1큰술을 섞어 양념장을 만들어요.",
+        "소면은 끓는 물에 3~4분 삶아 찬물에 여러 번 헹궈 물기를 빼요.",
+        "소면에 양념장과 김치를 넣어 비비고 오이와 달걀을 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "4e39eb52-bbf3-565f-adde-310315af0435",
+      "slug": "만둣국",
+      "name": "만둣국",
+      "categoryId": "korean",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c8da824d-a77d-5274-8783-d24129cae0fc",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "냄비에 물 4컵을 끓이고 국간장 1큰술로 간을 해요. 멸치 육수를 쓰면 더 좋아요.",
+        "만두를 넣고 만두가 떠오를 때까지 5~6분 끓여요.",
+        "달걀을 풀어 둘러 붓고 젓지 않은 채 30초 둬요.",
+        "송송 썬 대파를 넣고 소금으로 간을 맞춰요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "0b70e1de-9d09-5911-a3a0-6918abf0f5b8",
+      "slug": "떡국",
+      "name": "떡국",
+      "categoryId": "korean",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "떡은 찬물에 10분 담가 둬요. 달걀은 풀어 두고 대파는 송송 썰어요.",
+        "냄비에 참기름을 두르고 한입 크기로 썬 소고기를 볶다가 물 5컵을 부어 15분 끓여요.",
+        "떡을 넣고 떡이 떠오를 때까지 4~5분 끓인 뒤 국간장 1큰술과 소금으로 간해요.",
+        "달걀을 둘러 붓고 대파를 넣어 한소끔 끓여요.",
+        "그릇에 담고 김을 부숴 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "492a19e3-b316-513a-b6d5-857dbdfce085",
+      "slug": "가지볶음",
+      "name": "가지볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 120,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "bf97fd38-8815-53fe-be6e-394f7c7ad82e",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "가지는 반으로 갈라 어슷하게 썰고, 양파는 채 썰고 대파는 송송 썰어요. 마늘은 다져요.",
+        "팬에 식용유를 두르고 마늘과 대파를 볶아 향을 내요.",
+        "가지와 양파를 넣고 센 불에서 3분 볶아요.",
+        "간장 1큰술 반, 설탕 반 큰술을 넣어 1분 더 볶고 참기름을 둘러요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "cea6f78a-a2d5-58de-8094-1664b1fa3a53",
+      "slug": "부추전",
+      "name": "부추전",
+      "categoryId": "korean",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "608889ee-b752-5890-a470-fdeee8ba02a5",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "부추는 5cm 길이로 썰고 양파는 얇게 채 썰어요.",
+        "밀가루 1컵, 물 1컵, 소금 한 꼬집을 섞은 뒤 부추와 양파를 넣어 반죽해요.",
+        "중불로 달군 팬에 식용유를 넉넉히 두르고 반죽을 얇게 펴요.",
+        "양면을 3분씩 노릇하게 부쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "7d84d4be-015d-53fd-8834-c75ba84bd8ed",
+      "slug": "두부김치",
+      "name": "두부김치",
+      "categoryId": "korean",
+      "kcalPerServing": 400,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "ff839de4-6fe1-521d-a904-4374b3ce7804",
+        "53287991-9663-5ec4-8af4-084628a42edf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "두부는 도톰하게 썰어 끓는 물에 2분 데치거나 팬에 노릇하게 구워요.",
+        "돼지고기와 김치는 한입 크기로 썰어요.",
+        "팬에 돼지고기를 볶아 익힌 뒤 김치와 설탕 반 큰술을 넣어 5분 볶아요.",
+        "불을 끄고 참기름을 둘러 두부와 함께 담아요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "ad335ebb-474c-574c-b746-5fe5107c5076",
+      "slug": "두부조림",
+      "name": "두부조림",
+      "categoryId": "korean",
+      "kcalPerServing": 200,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "두부는 1cm 두께로 썰어 키친타월로 물기를 닦고, 양파는 채 썰고 대파는 송송 썰어요.",
+        "팬에 식용유를 두르고 두부를 양면 노릇하게 구워요.",
+        "간장 3큰술, 물 반 컵, 고춧가루 1큰술, 설탕 반 큰술을 섞어 붓고 양파를 올려요.",
+        "중불에서 국물을 끼얹어 가며 5~6분 졸인 뒤 대파를 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "758d1b8b-126e-53c8-94b5-7af8ca7ef4ab",
+      "slug": "멸치볶음",
+      "name": "멸치볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 150,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "91426c80-372b-521e-9849-d79e0dc7c2b1",
+        "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "기름을 두르지 않은 팬에 멸치를 1~2분 볶아 비린내를 날리고 체에 쳐서 가루를 털어요.",
+        "팬에 식용유 1큰술을 두르고 멸치와 견과류를 2분 볶아요.",
+        "불을 줄이고 간장 반 큰술, 설탕 1큰술을 넣어 재빨리 섞어요.",
+        "불을 끄고 참기름과 깨를 뿌려 넓게 펴서 식혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "bc571812-04d0-5b0b-824a-9a101a52a0c8",
+      "slug": "달걀국",
+      "name": "달걀국",
+      "categoryId": "korean",
+      "kcalPerServing": 100,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "달걀 2개는 풀어 두고 대파는 송송 썰어요.",
+        "냄비에 물 3컵을 끓이고 국간장 1큰술과 소금으로 간해요.",
+        "달걀을 가늘게 둘러 붓고 젓지 않은 채 30초 둬요.",
+        "대파를 넣고 불을 꺼요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "df5fe405-9ca1-535a-9968-055d552ea05d",
+      "slug": "햄-야채볶음",
+      "name": "햄 야채볶음",
+      "categoryId": "korean",
+      "kcalPerServing": 350,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3",
+        "a001d24f-bb44-5c60-8f19-83f7d9749a8d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "햄은 한입 크기로 썰고 양파와 파프리카도 비슷한 크기로 썰어요.",
+        "팬에 식용유를 두르고 햄을 볶다가 양파와 파프리카를 넣어 2분 볶아요.",
+        "케첩 2큰술, 간장 반 큰술, 설탕 반 큰술을 넣고 1분 더 볶아요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "15d85638-3542-5a6c-b7bd-647cfa2bf459",
+      "slug": "콩나물밥",
+      "name": "콩나물밥",
+      "categoryId": "korean",
+      "kcalPerServing": 550,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "45062bc9-d4a7-58d7-9ad7-892d12cc7fcc",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "돼지고기는 잘게 썰어 간장 1큰술로 밑간해요. 콩나물은 씻어 건져요.",
+        "냄비에 물 4큰술과 돼지고기, 콩나물을 넣고 뚜껑을 덮어 중불에서 6~7분 익혀요.",
+        "간장 2큰술, 참기름 1큰술, 고춧가루 반 큰술, 송송 썬 대파를 섞어 양념장을 만들어요.",
+        "밥 위에 콩나물과 돼지고기를 올리고 양념장을 넣어 비벼 먹어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "9b9525aa-14e3-56f7-b317-cd70a59d5e9a",
+      "slug": "시금치나물",
+      "name": "시금치나물",
+      "categoryId": "korean",
+      "kcalPerServing": 60,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "6b260e9a-f04e-5138-81a9-4c3f22ff4c75",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "시금치는 뿌리 쪽을 다듬어 씻어요.",
+        "소금을 넣은 끓는 물에 30초 데쳐 찬물에 헹군 뒤 물기를 꼭 짜요.",
+        "다진 마늘 조금, 국간장 반 큰술, 참기름 1큰술, 깨를 넣고 무쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "13cd043b-5d16-5779-b31a-67a33266d5db",
+      "slug": "무생채",
+      "name": "무생채",
+      "categoryId": "korean",
+      "kcalPerServing": 60,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "fb799396-96d6-5d1b-a513-b114bbb9e653",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "무는 가늘게 채 썰어 소금 반 큰술을 뿌리고 10분 절인 뒤 물기를 가볍게 짜요.",
+        "고춧가루 1큰술 반을 먼저 넣고 버무려 색을 내요.",
+        "다진 마늘 반 큰술, 식초 1큰술, 설탕 1큰술, 송송 썬 대파를 넣어 무쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "d8eee4bf-472b-5e50-8591-1f0d68dcf5fc",
+      "slug": "닭갈비",
+      "name": "닭갈비",
+      "categoryId": "korean",
+      "kcalPerServing": 600,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "dc9d3b03-5305-5339-95e8-5dcdf37a459f",
+        "096e3292-1bf0-5e8d-8667-483560a9871e",
+        "dacf0fc3-e32a-5c06-a54f-7a525772ea9a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "닭고기는 한입 크기로 썰어 고추장 2큰술, 간장 1큰술, 설탕 1큰술, 고춧가루 1큰술에 20분 재워요.",
+        "양배추는 큼직하게, 고구마는 얇게 썰고 깻잎은 굵게 채 썰어요.",
+        "팬에 식용유를 두르고 닭고기와 고구마를 중불에서 7~8분 볶아요.",
+        "양배추를 넣고 닭고기가 속까지 익을 때까지 5분 더 볶아요.",
+        "불을 끄고 깻잎을 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "14d476c4-8354-50f9-b476-38cd68df340f",
+      "slug": "찜닭",
+      "name": "찜닭",
+      "categoryId": "korean",
+      "kcalPerServing": 600,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "eb616de7-e661-5154-b5ec-25ea7eff9f84"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "당면은 찬물에 30분 불려요. 닭고기는 끓는 물에 2분 데쳐 헹궈요.",
+        "감자, 당근, 양파는 큼직하게 썰어요.",
+        "냄비에 닭고기, 물 3컵, 간장 6큰술, 설탕 2큰술을 넣고 15분 끓여요.",
+        "감자와 당근을 넣어 10분 더 끓여요.",
+        "양파와 당면을 넣고 국물이 자작해질 때까지 5분 더 끓여요. 닭고기는 속까지 완전히 익혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "19d21565-9062-5b54-8582-e41dcdf316c6",
+      "slug": "닭백숙",
+      "name": "닭백숙",
+      "categoryId": "korean",
+      "kcalPerServing": 500,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "닭고기는 기름을 떼어 내고 씻어요.",
+        "냄비에 닭고기, 통마늘 10쪽, 큼직하게 썬 대파, 닭이 잠길 만큼의 물을 넣어요.",
+        "끓어오르면 거품을 걷어 내고 중불에서 40~50분, 살이 부드러워질 때까지 끓여요.",
+        "소금과 후추를 곁들여 먹어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "3ddb83fb-d515-597c-8fe5-44366a747c38",
+      "slug": "짜장밥",
+      "name": "짜장밥",
+      "categoryId": "korean",
+      "kcalPerServing": 700,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "3f7023c5-dd5f-5dd2-bdcb-af4b6c47d9e9",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "돼지고기, 양파, 감자를 작게 깍둑 썰어요.",
+        "팬에 식용유 3큰술과 춘장 2큰술을 넣고 약불에서 2분 볶아 덜어 둬요.",
+        "같은 팬에 돼지고기를 볶다가 감자와 양파를 넣어 3분 볶아요.",
+        "볶은 춘장, 물 1컵 반, 설탕 1큰술을 넣고 감자가 익을 때까지 8분 끓여요.",
+        "밥 위에 얹어요. 걸쭉한 게 좋으면 전분물을 조금 넣어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "62ffba33-d3fd-51b2-abe2-f951e8b4ec31",
+      "slug": "달걀볶음밥",
+      "name": "달걀볶음밥",
+      "categoryId": "korean",
+      "kcalPerServing": 550,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "대파는 송송 썰고 당근은 잘게 다져요. 달걀 2개는 풀어 둬요.",
+        "팬에 식용유를 두르고 대파를 볶아 향을 낸 뒤 당근을 넣어 1분 볶아요.",
+        "재료를 한쪽으로 밀고 달걀을 부어 저어 가며 익혀요.",
+        "밥 1공기를 넣고 간장 반 큰술, 소금으로 간해 밥알이 풀어지도록 볶아요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "168d1879-97e3-5fe9-b65b-5b9d05f4bd4c",
+      "slug": "새우볶음밥",
+      "name": "새우볶음밥",
+      "categoryId": "korean",
+      "kcalPerServing": 600,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "e86412da-3e1f-5b61-bedf-31c739bfa318",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "새우는 껍질과 내장을 빼고, 대파는 송송 썰고 당근은 잘게 다져요.",
+        "팬에 식용유를 두르고 대파를 볶다가 새우와 당근을 넣어 새우가 붉어질 때까지 볶아요.",
+        "재료를 한쪽으로 밀고 달걀을 부어 저어 가며 익혀요.",
+        "밥 1공기를 넣고 간장 반 큰술, 소금, 후추로 간해 고루 볶아요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "18bccc65-9f5a-53e6-8a8f-e24ea0732303",
+      "slug": "깻잎-참치-주먹밥",
+      "name": "깻잎 참치 주먹밥",
+      "categoryId": "korean",
+      "kcalPerServing": 400,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+        "096e3292-1bf0-5e8d-8667-483560a9871e",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "참치캔은 기름을 빼고 마요네즈 1큰술 반과 섞어요.",
+        "깻잎은 잘게 썰어요.",
+        "따뜻한 밥 1공기에 깻잎, 소금, 참기름을 넣어 섞어요.",
+        "밥 가운데에 참치마요를 넣고 동그랗게 뭉쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "d4239f99-21a0-5803-8b65-b32f134c2b85",
+      "slug": "참치전",
+      "name": "참치전",
+      "categoryId": "korean",
+      "kcalPerServing": 300,
+      "kcalNote": "밥 제외",
+      "keyIngredientIds": [
+        "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "참치캔은 체에 밭쳐 기름을 꼭 빼요. 양파는 잘게 다져요.",
+        "참치, 양파, 달걀 2개, 소금과 후추를 섞어요.",
+        "중불로 달군 팬에 식용유를 두르고 한 숟가락씩 떠 올려요.",
+        "양면을 2분씩 노릇하게 부쳐요."
       ],
       "isActive": true
     },
@@ -1598,6 +2493,277 @@
       "isActive": true
     },
     {
+      "id": "d8bd58cc-b170-5706-98d4-5d8d87359c41",
+      "slug": "오므라이스",
+      "name": "오므라이스",
+      "categoryId": "western",
+      "kcalPerServing": 700,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "a001d24f-bb44-5c60-8f19-83f7d9749a8d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "양파와 햄을 잘게 썰어 식용유에 볶아요.",
+        "밥 1공기와 케첩 2큰술을 넣고 고루 볶아 접시에 담아요.",
+        "달걀 2개에 소금 한 꼬집을 넣어 풀고, 약불로 달군 팬에 얇고 넓게 부쳐요.",
+        "달걀을 볶음밥 위에 덮고 케첩을 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "622f1548-3db6-5fa7-bf07-64d2a7fe4c2b",
+      "slug": "미트소스-파스타",
+      "name": "미트소스 파스타",
+      "categoryId": "western",
+      "kcalPerServing": 700,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "2ca3a970-194e-5a91-8b6e-b4c163021301",
+        "f6252dc4-c1e5-5449-8e09-9cb53f867962",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "양파와 마늘은 다지고 소고기는 잘게 다진 것으로 준비해요.",
+        "팬에 올리브유를 두르고 마늘과 양파를 볶다가 소고기를 넣어 색이 변할 때까지 볶아요.",
+        "토마토소스 1컵을 붓고 약불에서 10분 졸인 뒤 소금, 후추로 간해요.",
+        "소금을 넣은 끓는 물에 파스타면을 삶아요.",
+        "삶은 면과 면 삶은 물 2큰술을 소스에 넣어 1분 섞어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "72b9c6ce-6c53-5004-8f8f-23c6113b8b4f",
+      "slug": "로제-파스타",
+      "name": "로제 파스타",
+      "categoryId": "western",
+      "kcalPerServing": 750,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "2ca3a970-194e-5a91-8b6e-b4c163021301",
+        "1899f53c-47de-5714-9f4f-3166f45f6b34",
+        "e86412da-3e1f-5b61-bedf-31c739bfa318",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "새우는 껍질과 내장을 빼고 양파는 다져요.",
+        "소금을 넣은 끓는 물에 파스타면을 삶아요.",
+        "팬에 올리브유를 두르고 양파를 볶다가 새우를 넣어 붉어질 때까지 익혀요.",
+        "토마토소스 반 컵과 생크림 반 컵을 붓고 약불에서 3분 끓인 뒤 소금으로 간해요.",
+        "삶은 면을 넣어 소스가 붙을 때까지 1분 섞어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "732babfe-6e4b-573d-b8ea-01bb456bc0e3",
+      "slug": "봉골레-파스타",
+      "name": "봉골레 파스타",
+      "categoryId": "western",
+      "kcalPerServing": 550,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "49453bcf-6a4d-5f26-a8b7-37386ecbf925",
+        "6b45ea48-654f-50ac-b133-14579d683e48",
+        "0efba682-3ca9-586d-8872-338ee2093d32"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "바지락은 소금물에 30분 담가 해감한 뒤 헹궈요. 마늘은 얇게 썰고 고추는 송송 썰어요.",
+        "소금을 넣은 끓는 물에 파스타면을 봉지에 적힌 시간보다 1분 짧게 삶아요.",
+        "팬에 올리브유 3큰술을 두르고 약불에서 마늘과 고추를 볶아요.",
+        "바지락과 면 삶은 물 반 컵을 넣고 뚜껑을 덮어 입이 벌어질 때까지 익혀요.",
+        "삶은 면을 넣어 1분 볶아요. 바지락에서 짠맛이 나오니 간은 맛을 보고 해요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "aa201a2e-9e61-5d12-a682-1a3694fed439",
+      "slug": "코울슬로",
+      "name": "코울슬로",
+      "categoryId": "western",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "4c64bcc9-f52e-5319-8ab8-f4ab9510c4cd",
+        "790ee11a-c585-551b-a25f-defdbf4d277a",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "양배추와 당근은 가늘게 채 썰어 소금 반 작은술을 뿌리고 10분 둔 뒤 물기를 짜요.",
+        "옥수수는 물기를 빼요.",
+        "마요네즈 3큰술, 식초 1큰술, 설탕 반 큰술을 섞어 채소와 버무려요.",
+        "냉장고에 30분 넣어 두면 맛이 더 어우러져요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "3dd91a7b-7d47-59ed-950c-3c335b0ee9d7",
+      "slug": "감자-샐러드",
+      "name": "감자 샐러드",
+      "categoryId": "western",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "bf1b093d-4bd3-58a0-907a-1ce745579930",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "감자 2개는 삶아 뜨거울 때 으깨고, 달걀은 10분 삶아 잘게 다져요.",
+        "오이는 얇게 썰어 소금에 5분 절였다가 물기를 짜고, 당근은 잘게 다져 살짝 데쳐요.",
+        "모든 재료에 마요네즈 3큰술, 소금, 후추를 넣어 섞어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "b2ad2076-dae7-54e2-9839-195f0a1d02f4",
+      "slug": "콥-샐러드",
+      "name": "콥 샐러드",
+      "categoryId": "western",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "b4be7d00-0d49-558e-a43d-099ccfc11892",
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "848fe41b-d3bd-58a6-9ff2-53bee6429032",
+        "dba916fb-a008-504b-b3fe-e387a97426af"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "달걀은 10분 삶아 썰고 베이컨은 바삭하게 구워 잘게 썰어요.",
+        "양상추는 한입 크기로 뜯고 토마토와 아보카도는 깍둑 썰어요.",
+        "접시에 양상추를 깔고 나머지 재료를 줄지어 올려요.",
+        "올리브유 2큰술, 식초 1큰술, 소금, 후추를 섞어 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "2a93655b-c415-5959-ac76-688a1dac7719",
+      "slug": "BLT-샌드위치",
+      "name": "BLT 샌드위치",
+      "categoryId": "western",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "848fe41b-d3bd-58a6-9ff2-53bee6429032",
+        "b4be7d00-0d49-558e-a43d-099ccfc11892",
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "베이컨은 팬에 바삭하게 굽고 식빵도 구워요.",
+        "양상추는 씻어 물기를 닦고 토마토는 둥글게 썰어요.",
+        "식빵 한 면에 마요네즈를 바르고 양상추, 토마토, 베이컨을 차례로 올려요.",
+        "다른 식빵으로 덮어 반으로 잘라요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "85f7eddd-f925-552b-830b-b07ce3f55343",
+      "slug": "또띠아-피자",
+      "name": "또띠아 피자",
+      "categoryId": "western",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c3ab815d-168c-530e-b205-5f450226a793",
+        "2ca3a970-194e-5a91-8b6e-b4c163021301",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "버섯은 얇게 썰어요.",
+        "또띠아에 토마토소스 2큰술을 얇게 펴 바르고 버섯과 치즈를 올려요.",
+        "팬에 올려 뚜껑을 덮고 약불에서 4~5분, 치즈가 녹을 때까지 구워요. 오븐은 200도에서 6~7분이에요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "9a970d48-1bb6-54f7-b6cf-859bd1ee5283",
+      "slug": "가지-치즈구이",
+      "name": "가지 치즈구이",
+      "categoryId": "western",
+      "kcalPerServing": 300,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "bf97fd38-8815-53fe-be6e-394f7c7ad82e",
+        "2ca3a970-194e-5a91-8b6e-b4c163021301",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "가지는 1cm 두께로 둥글게 썰어 소금을 조금 뿌려요.",
+        "팬에 올리브유를 두르고 가지를 양면 노릇하게 구워요.",
+        "가지 위에 토마토소스를 올리고 치즈를 덮어요.",
+        "뚜껑을 덮고 약불에서 치즈가 녹을 때까지 3분 익혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "2ab5b5a2-3e3b-5d25-b6b1-4915f7a2d89f",
+      "slug": "옥수수-수프",
+      "name": "옥수수 수프",
+      "categoryId": "western",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "790ee11a-c585-551b-a25f-defdbf4d277a",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "양파는 채 썰어 버터에 투명해질 때까지 볶아요.",
+        "옥수수 1컵을 넣어 2분 볶고 물 반 컵을 부어 5분 끓여요.",
+        "믹서에 곱게 갈아 다시 냄비에 담아요.",
+        "우유 1컵을 넣고 약불에서 데운 뒤 소금, 후추로 간해요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "a67d3881-2069-5c31-b363-d65972f7dd09",
+      "slug": "단호박-수프",
+      "name": "단호박 수프",
+      "categoryId": "western",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "2738ad40-1cca-571a-9fb0-e3f9770301a6",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "단호박은 전자레인지에 3분 돌려 자르기 쉽게 한 뒤 씨를 빼고 껍질을 벗겨 얇게 썰어요.",
+        "냄비에 버터를 녹여 채 썬 양파를 볶다가 단호박을 넣어 2분 볶아요.",
+        "물 1컵을 붓고 뚜껑을 덮어 단호박이 부서질 만큼 10분 익혀요.",
+        "믹서에 곱게 갈아 다시 냄비에 담아요.",
+        "우유 1컵을 넣고 약불에서 데운 뒤 소금으로 간해요."
+      ],
+      "isActive": true
+    },
+    {
       "id": "69f99997-a98d-5f3b-a20a-7a87f30b2666",
       "slug": "오야코동",
       "name": "오야코동",
@@ -1655,11 +2821,12 @@
         "0b13104f-2b68-5da1-9316-39cb0b223caf",
         "03d3abfe-640f-5dce-81d7-ff824e4b819e",
         "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
-        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d"
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "e7b96279-8076-5801-8d01-3eaeaa72310b"
       ],
       "optionalIngredientIds": [],
       "steps": [
-        "돼지고기는 두드려 편 뒤 소금, 후추를 뿌리고 밀가루, 달걀물, 빵가루(따로 준비) 순서로 입혀요.",
+        "돼지고기는 두드려 편 뒤 소금, 후추를 뿌리고 밀가루, 달걀물, 빵가루 순서로 입혀요.",
         "170도 기름에 앞뒤로 3~4분씩 튀겨 속까지 익힌 뒤 한입 크기로 썰어요.",
         "작은 팬에 물 반 컵, 간장 2큰술, 설탕 1큰술, 채 썬 양파를 넣고 3분 끓여요.",
         "튀긴 고기를 올리고 풀어 둔 달걀을 둘러 부은 뒤 뚜껑을 덮어 1분 익혀요.",
@@ -1836,7 +3003,8 @@
       "kcalNote": null,
       "keyIngredientIds": [
         "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
-        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
       ],
       "optionalIngredientIds": [],
       "steps": [
@@ -1857,7 +3025,8 @@
       "keyIngredientIds": [
         "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
         "4ef76414-ce8f-58ca-b9a6-904d1c08b6bd",
-        "5ba062eb-4b6d-52be-9ec5-b767c54764aa"
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
       ],
       "optionalIngredientIds": [],
       "steps": [
@@ -1886,6 +3055,203 @@
         "따뜻한 밥 1공기에 소금을 조금 넣어 섞어요.",
         "손에 물을 묻히고 밥 가운데에 연어를 넣어 삼각형으로 뭉쳐요.",
         "김을 둘러요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "47fed81c-4de5-5bbc-95cb-6f8a6773ed9c",
+      "slug": "나폴리탄",
+      "name": "나폴리탄",
+      "categoryId": "japanese",
+      "kcalPerServing": 650,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1adb99b7-fc20-57a4-a245-ad75a54cb2ec",
+        "a001d24f-bb44-5c60-8f19-83f7d9749a8d",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "b66ee9ce-68ee-5131-9ee9-c43c9a2564e3"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "햄, 양파, 파프리카를 길쭉하게 썰어요.",
+        "소금을 넣은 끓는 물에 파스타면을 삶아요.",
+        "팬에 식용유를 두르고 햄과 양파, 파프리카를 볶아요.",
+        "케첩 4큰술을 넣고 1분 볶아 신맛을 날려요.",
+        "삶은 면과 면 삶은 물 2큰술을 넣고 고루 볶아요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "80556a1f-53a1-53e9-a252-27bb447ded0d",
+      "slug": "돈가스",
+      "name": "돈가스",
+      "categoryId": "japanese",
+      "kcalPerServing": 650,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "e7b96279-8076-5801-8d01-3eaeaa72310b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "돼지고기는 1cm 두께로 준비해 칼등으로 두드리고 소금, 후추를 뿌려요.",
+        "밀가루, 풀어 둔 달걀, 빵가루 순서로 꼼꼼히 입혀요.",
+        "170도 기름에 앞뒤로 3~4분씩, 속까지 익도록 튀겨요.",
+        "기름을 빼고 먹기 좋게 썰어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "59a15231-ec96-5cb6-b73c-472d0b201e7e",
+      "slug": "감자-고로케",
+      "name": "감자 고로케",
+      "categoryId": "japanese",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "fc2177b6-bd54-51cf-ac83-72403b8d04cc",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "e7b96279-8076-5801-8d01-3eaeaa72310b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "감자 3개를 삶아 뜨거울 때 으깨요.",
+        "양파는 잘게 다져 볶은 뒤 감자에 넣고 소금, 후추로 간해 동글납작하게 빚어요.",
+        "밀가루, 풀어 둔 달걀, 빵가루 순서로 입혀요.",
+        "170도 기름에 2~3분, 겉이 노릇해질 때까지 튀겨요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "ef575fe5-6157-5c4a-a00c-ee7fdd1ff6c1",
+      "slug": "유부초밥",
+      "name": "유부초밥",
+      "categoryId": "japanese",
+      "kcalPerServing": 450,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "a4066268-ef34-5df5-89d1-6424a41606a8",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "따뜻한 밥 1공기 반에 식초 1큰술 반, 설탕 1큰술, 소금 한 꼬집을 넣어 섞고 한 김 식혀요.",
+        "유부는 국물을 가볍게 짜요. 양념하지 않은 유부라면 간장 2큰술, 설탕 2큰술, 물 1컵에 10분 졸여요.",
+        "밥을 한입 크기로 뭉쳐 유부 안에 채워요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "096516cb-516c-53fe-bd1e-1a8a5c935df2",
+      "slug": "유부우동",
+      "name": "유부우동",
+      "categoryId": "japanese",
+      "kcalPerServing": 450,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1899bc89-0914-5466-b80b-4b439b99640e",
+        "a4066268-ef34-5df5-89d1-6424a41606a8",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "냄비에 물 2컵 반, 간장 2큰술, 설탕 반 큰술을 넣고 끓여요. 다시마나 가쓰오부시 육수를 쓰면 더 좋아요.",
+        "유부는 끓는 물을 끼얹어 기름을 빼고 국물에 넣어 3분 끓여요.",
+        "우동면을 넣어 2~3분 더 끓여요.",
+        "송송 썬 대파를 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "60aaf72e-9efb-51b4-bd2f-80dd240a80ef",
+      "slug": "카레우동",
+      "name": "카레우동",
+      "categoryId": "japanese",
+      "kcalPerServing": 600,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1899bc89-0914-5466-b80b-4b439b99640e",
+        "49b8142f-b8c6-55a4-8574-485a59d3b6d2",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "53287991-9663-5ec4-8af4-084628a42edf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "돼지고기는 한입 크기로 썰고 양파는 채 썰어요.",
+        "냄비에 식용유를 두르고 돼지고기와 양파를 볶아요.",
+        "물 2컵 반을 붓고 5분 끓인 뒤 카레가루 3큰술과 간장 1큰술을 풀어요.",
+        "우동면을 넣고 저어 가며 3분 더 끓여요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "9efd4ccf-0432-536b-b6f5-7eb037055d79",
+      "slug": "치킨-가라아게",
+      "name": "치킨 가라아게",
+      "categoryId": "japanese",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "닭고기는 한입 크기로 썰어 간장 2큰술, 다진 마늘 1큰술, 후추에 20분 재워요.",
+        "물기를 가볍게 털고 밀가루를 골고루 묻혀요. 전분이 있으면 반씩 섞으면 더 바삭해요.",
+        "170도 기름에 4분 튀겨 건져 3분 둬요.",
+        "180도로 올린 기름에 1분 더 튀겨 속까지 완전히 익혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "ad05e2af-8267-5fc7-b51b-84da3bdc8b2a",
+      "slug": "가지-덮밥",
+      "name": "가지 덮밥",
+      "categoryId": "japanese",
+      "kcalPerServing": 600,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "bf97fd38-8815-53fe-be6e-394f7c7ad82e",
+        "53287991-9663-5ec4-8af4-084628a42edf",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "1cd17513-9b68-5cc4-a705-5c3d1457d99d"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "가지는 한입 크기로 썰고 돼지고기는 잘게 썰어요. 대파는 송송 썰어요.",
+        "팬에 식용유를 두르고 돼지고기를 볶아 익힌 뒤 가지를 넣어 3분 볶아요.",
+        "간장 2큰술, 설탕 1큰술, 물 3큰술을 넣고 2분 졸여요.",
+        "밥 위에 얹고 대파를 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "4c283a42-6d1a-5954-bd88-d2240983ec1e",
+      "slug": "캘리포니아롤",
+      "name": "캘리포니아롤",
+      "categoryId": "japanese",
+      "kcalPerServing": 450,
+      "kcalNote": "밥 포함",
+      "keyIngredientIds": [
+        "5ba062eb-4b6d-52be-9ec5-b767c54764aa",
+        "6e3702de-7ae4-550d-a0d0-ccaf43dc657f",
+        "d21ceb28-3479-5b10-b11e-bf1ee84b47cd",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "dba916fb-a008-504b-b3fe-e387a97426af"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "따뜻한 밥 1공기 반에 식초 1큰술 반, 설탕 1큰술, 소금 한 꼬집을 넣어 섞고 식혀요.",
+        "게맛살은 결대로 찢고, 오이는 길게 채 썰고, 아보카도는 길게 썰어요.",
+        "김 위에 밥을 얇게 펴고 게맛살, 오이, 아보카도를 올려 단단하게 말아요.",
+        "칼에 물을 묻혀 한입 크기로 썰어요."
       ],
       "isActive": true
     },
@@ -2120,6 +3486,212 @@
         "센 불로 달군 팬에 식용유를 넉넉히 두르고 달걀을 크게 저어 반쯤 익힌 뒤 덜어 둬요.",
         "같은 팬에 대파를 볶다가 토마토를 넣어 2분 볶고 소금과 설탕을 한 꼬집씩 넣어요.",
         "달걀을 다시 넣어 30초 섞어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "5a97bc15-72b8-5c46-b88f-0fc5d9da93ce",
+      "slug": "게맛살-오이-샐러드",
+      "name": "게맛살 오이 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "d21ceb28-3479-5b10-b11e-bf1ee84b47cd",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "오이는 얇게 채 썰어 소금을 조금 뿌리고 5분 둔 뒤 물기를 짜요.",
+        "게맛살은 결대로 가늘게 찢어요.",
+        "마요네즈 2큰술, 식초 반 큰술, 후추를 넣고 버무려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "d3dff3ae-2f41-5c0c-bca2-032ba30365a0",
+      "slug": "청경채-버섯볶음",
+      "name": "청경채 버섯볶음",
+      "categoryId": "diet",
+      "kcalPerServing": 100,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e8bb80f9-c3d5-5875-9930-3e3eb476070a",
+        "e3410427-1967-5c5b-92ab-d7a6e29aa380",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "청경채는 밑동을 잘라 한 잎씩 떼고 버섯은 한입 크기로 썰어요. 마늘은 얇게 썰어요.",
+        "팬에 식용유를 두르고 마늘을 볶아 향을 내요.",
+        "버섯을 넣어 1분 볶고 청경채를 넣어 센 불에서 1분 더 볶아요.",
+        "간장 1큰술과 소금으로 간해요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "8d890cca-3e8d-5c01-b438-78cfee023316",
+      "slug": "단호박-샐러드",
+      "name": "단호박 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "2738ad40-1cca-571a-9fb0-e3f9770301a6",
+        "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+        "acc8f4cb-5224-5ba1-ada8-061d7e8c6ed1"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "단호박은 씨를 빼고 전자레인지에 7~8분 돌려 익힌 뒤 껍질째 으깨요.",
+        "한 김 식힌 뒤 요거트 3큰술과 소금 한 꼬집을 넣어 섞어요.",
+        "견과류를 굵게 다져 넣어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "24495a9c-010d-57f3-a07e-0c25b3217cb2",
+      "slug": "블루베리-스무디",
+      "name": "블루베리 스무디",
+      "categoryId": "diet",
+      "kcalPerServing": 220,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "874fb616-b652-58e0-8eac-a3f8ad3246cb",
+        "4c8adb12-4986-50b7-bcc7-81db9f50f08c",
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "바나나는 껍질을 벗겨 큼직하게 잘라요.",
+        "믹서에 블루베리 1컵, 바나나 1개, 요거트 1컵을 넣어요.",
+        "곱게 갈아 컵에 담아요. 뻑뻑하면 물이나 우유를 조금 넣어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "804d227f-fdde-5d85-80b6-cfc70e43cc55",
+      "slug": "블루베리-오트밀",
+      "name": "블루베리 오트밀",
+      "categoryId": "diet",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "08100800-3716-5cc8-98b1-4ddbcee99942",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "874fb616-b652-58e0-8eac-a3f8ad3246cb",
+        "fd7c8826-21f7-542f-b580-be8ab57b788a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "냄비에 오트밀 5큰술과 우유 1컵을 넣고 약불에서 저어 가며 3~4분 끓여요.",
+        "그릇에 담아 블루베리를 올려요.",
+        "꿀을 1큰술 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "f041ca31-f487-51d2-b4fe-032a16e39523",
+      "slug": "두부-샐러드",
+      "name": "두부 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 200,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "400cc5f5-3e87-5063-8429-7ea25ceabf7f",
+        "b4be7d00-0d49-558e-a43d-099ccfc11892",
+        "c500add5-3b7a-53a5-8920-2e5a79287870",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "두부는 키친타월로 물기를 닦아 깍둑 썰어요. 팬에 노릇하게 구워도 좋아요.",
+        "양상추는 한입 크기로 뜯고 토마토와 오이는 먹기 좋게 썰어요.",
+        "간장 1큰술, 식초 1큰술, 참기름 1큰술, 설탕 반 큰술을 섞어 드레싱을 만들어요.",
+        "그릇에 채소와 두부를 담고 드레싱을 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "4ebf9b56-203c-5cfe-a075-92467dde5af4",
+      "slug": "닭고기-청경채볶음",
+      "name": "닭고기 청경채볶음",
+      "categoryId": "diet",
+      "kcalPerServing": 280,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c46e7518-a8d3-566c-88a3-b2fe8480ac8e",
+        "e8bb80f9-c3d5-5875-9930-3e3eb476070a",
+        "6b45ea48-654f-50ac-b133-14579d683e48"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "닭고기는 한입 크기로 썰어 소금, 후추로 밑간해요. 청경채는 한 잎씩 떼고 마늘은 얇게 썰어요.",
+        "팬에 식용유를 두르고 마늘을 볶다가 닭고기를 넣어 속까지 익도록 5~6분 볶아요.",
+        "청경채를 넣어 센 불에서 1분 볶아요.",
+        "간장 1큰술로 간해요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "ad24274f-2b3c-5995-8e04-d34a9167e148",
+      "slug": "미역-오이냉국",
+      "name": "미역 오이냉국",
+      "categoryId": "diet",
+      "kcalPerServing": 40,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "1d0a0914-f1a0-512a-8bfc-c4cfeb1209da",
+        "66a822b2-f9c3-558d-b11f-e743c3d1657e",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "미역은 물에 10분 불려 끓는 물에 살짝 데친 뒤 찬물에 헹궈 잘라요.",
+        "오이는 채 썰고 양파는 얇게 채 썰어요.",
+        "찬물 2컵에 식초 2큰술, 설탕 1큰술, 국간장 1큰술, 소금 한 꼬집을 섞어 국물을 만들어요.",
+        "국물에 미역, 오이, 양파를 넣고 얼음을 띄워요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "5c59a302-6b4b-5c1a-bd68-11299e3b3207",
+      "slug": "과일-샐러드",
+      "name": "과일 샐러드",
+      "categoryId": "diet",
+      "kcalPerServing": 200,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c86eccee-07f1-54aa-9657-6bc254694af5",
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b",
+        "f60eb6e2-fe0d-58cb-b570-0fd95cc4cc92",
+        "4c8adb12-4986-50b7-bcc7-81db9f50f08c"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "사과는 깍둑 썰고 바나나는 둥글게 썰어요.",
+        "오렌지는 껍질을 벗겨 한입 크기로 잘라요.",
+        "그릇에 과일을 담고 요거트를 끼얹어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "774cd14e-a94a-53c9-8c34-165fb38f9034",
+      "slug": "부추-달걀볶음",
+      "name": "부추 달걀볶음",
+      "categoryId": "diet",
+      "kcalPerServing": 200,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "608889ee-b752-5890-a470-fdeee8ba02a5",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "부추는 4cm 길이로 썰고 달걀 3개는 소금을 넣어 풀어요.",
+        "팬에 식용유를 두르고 달걀을 크게 저어 반쯤 익혀요.",
+        "부추를 넣고 30초만 빠르게 볶아요. 오래 볶으면 물이 생겨요."
       ],
       "isActive": true
     },
@@ -2389,6 +3961,227 @@
         "체에 밭쳐 물기를 빼고, 받아 둔 물에 가라앉은 전분만 건더기에 다시 섞은 뒤 소금으로 간해요.",
         "중불로 달군 팬에 식용유를 넉넉히 두르고 반죽을 얇게 펴요.",
         "양면을 3분씩 노릇하게 부쳐요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "53d3bb07-cd21-5a08-82be-2f8b7786753f",
+      "slug": "콘치즈",
+      "name": "콘치즈",
+      "categoryId": "snack",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "790ee11a-c585-551b-a25f-defdbf4d277a",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "44842884-99cb-5de8-b07b-32b09a8f16ce"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "옥수수는 체에 밭쳐 물기를 빼요.",
+        "옥수수에 마요네즈 2큰술과 설탕 반 큰술을 섞어요.",
+        "작은 팬에 담고 치즈를 덮어요.",
+        "뚜껑을 덮고 약불에서 치즈가 녹을 때까지 4~5분 익혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "d93b4426-9c59-5af1-9f55-7cd380e6019d",
+      "slug": "피자-토스트",
+      "name": "피자 토스트",
+      "categoryId": "snack",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "2ca3a970-194e-5a91-8b6e-b4c163021301",
+        "8a4bfe2a-c2e1-5c0d-a4b4-00dd919b2838",
+        "23ad7d86-fc57-54ad-86fa-cdaf72ba6faf"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "식빵에 토마토소스를 펴 바르고 잘게 썬 햄과 치즈를 올려요.",
+        "팬에 올려 뚜껑을 덮고 약불에서 치즈가 녹을 때까지 4~5분 구워요.",
+        "오븐이나 에어프라이어는 180도에서 5분이에요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "f5f213b9-e84e-5874-8583-faf234a7888d",
+      "slug": "군만두",
+      "name": "군만두",
+      "categoryId": "snack",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "c8da824d-a77d-5274-8783-d24129cae0fc"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "팬에 식용유를 넉넉히 두르고 얼어 있는 만두를 그대로 올려요.",
+        "중불에서 바닥이 노릇해질 때까지 2~3분 구워요.",
+        "물 3큰술을 붓고 바로 뚜껑을 덮어 3분 쪄요. 기름이 튀니 조심해요.",
+        "뚜껑을 열고 물기가 날아갈 때까지 1분 더 구워요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "0037ddbd-bb86-5c23-bfb2-29b0b1da2be8",
+      "slug": "땅콩버터-바나나-토스트",
+      "name": "땅콩버터 바나나 토스트",
+      "categoryId": "snack",
+      "kcalPerServing": 400,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "ca6e65f3-da16-59cc-aeca-ef8bf0437d30",
+        "7fa0be7a-1588-55b4-8403-48f3c2d4cc7b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "식빵은 팬이나 토스터에 구워요.",
+        "땅콩버터를 펴 바르고 둥글게 썬 바나나를 올려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "b5677cb0-9221-5198-99f1-4594f0c788aa",
+      "slug": "땅콩버터-잼-샌드위치",
+      "name": "땅콩버터 잼 샌드위치",
+      "categoryId": "snack",
+      "kcalPerServing": 420,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "ca6e65f3-da16-59cc-aeca-ef8bf0437d30",
+        "70cd8be9-be39-5a29-8284-6196e649aa15"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "식빵 한 장에는 땅콩버터를, 다른 한 장에는 잼을 펴 발라요.",
+        "두 장을 맞붙여 반으로 잘라요. 팬에 살짝 구우면 더 고소해요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "6620c96d-ba8f-5239-9c88-d8873cbf3e1b",
+      "slug": "허니버터-토스트",
+      "name": "허니버터 토스트",
+      "categoryId": "snack",
+      "kcalPerServing": 350,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "e99d97cd-5d99-5afb-abbd-9ad28ef7ad40",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b",
+        "fd7c8826-21f7-542f-b580-be8ab57b788a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "약불로 달군 팬에 버터를 녹여요.",
+        "식빵을 올려 양면을 노릇하게 구워요.",
+        "접시에 담고 꿀을 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "50835722-cb7f-5d5b-806f-106c776c5c77",
+      "slug": "옥수수-버터구이",
+      "name": "옥수수 버터구이",
+      "categoryId": "snack",
+      "kcalPerServing": 250,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "790ee11a-c585-551b-a25f-defdbf4d277a",
+        "5c3f064c-c066-5825-bfb7-8456ce55938b"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "옥수수는 물기를 빼요. 통옥수수라면 삶아서 준비해요.",
+        "팬에 버터를 녹이고 옥수수를 넣어 중불에서 4~5분, 겉이 노릇해질 때까지 구워요.",
+        "소금을 한 꼬집 뿌려요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "b7f78e9d-dacc-55ab-9bd6-60c4db9cefe1",
+      "slug": "가래떡-구이",
+      "name": "가래떡 구이",
+      "categoryId": "snack",
+      "kcalPerServing": 300,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "fd7c8826-21f7-542f-b580-be8ab57b788a"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "떡이 딱딱하면 끓는 물에 1분 데쳐 물기를 닦아요.",
+        "기름을 두르지 않은 팬에 올려 약불에서 굴려 가며 겉이 노릇하고 속이 말랑해질 때까지 구워요.",
+        "꿀에 찍어 먹어요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "99ef2be7-3dc0-5929-9ee1-11aed9541238",
+      "slug": "초코-딸기",
+      "name": "초코 딸기",
+      "categoryId": "snack",
+      "kcalPerServing": 200,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "929fb576-069f-5ea7-b993-ed739a2e7776",
+        "dfeb74de-becb-59d0-b926-ce2e5dd690c6"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "딸기는 씻어 물기를 완전히 닦아요.",
+        "초콜릿은 잘게 부숴 중탕하거나 전자레인지에 30초씩 돌려 가며 녹여요.",
+        "딸기를 초콜릿에 반쯤 담갔다가 종이 포일 위에 올려요.",
+        "냉장고에 20분 넣어 굳혀요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "91d8b108-ce21-5357-97f8-2396013f1166",
+      "slug": "블루베리-팬케이크",
+      "name": "블루베리 팬케이크",
+      "categoryId": "snack",
+      "kcalPerServing": 480,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "2c0fbc32-5d51-5dd7-a3b4-c97b150b811d",
+        "0b13104f-2b68-5da1-9316-39cb0b223caf",
+        "bb56339e-588c-5ab1-ae05-961917121d7b",
+        "874fb616-b652-58e0-8eac-a3f8ad3246cb"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "밀가루 1컵, 설탕 2큰술, 소금 한 꼬집을 섞어요. 베이킹파우더가 있으면 1작은술 넣어요.",
+        "달걀 1개와 우유 3분의 2컵을 넣고 가볍게 섞어요.",
+        "약불로 달군 팬에 반죽을 한 국자 올리고 블루베리를 몇 알 얹어요.",
+        "윗면에 구멍이 생기면 뒤집어 1~2분 더 구워요."
+      ],
+      "isActive": true
+    },
+    {
+      "id": "d548fb59-5633-5e62-8392-c745f0775157",
+      "slug": "짜장-떡볶이",
+      "name": "짜장 떡볶이",
+      "categoryId": "snack",
+      "kcalPerServing": 500,
+      "kcalNote": null,
+      "keyIngredientIds": [
+        "cbffeb19-873f-5f4a-bcf3-5ec8a4cbff0b",
+        "3f7023c5-dd5f-5dd2-bdcb-af4b6c47d9e9",
+        "03d3abfe-640f-5dce-81d7-ff824e4b819e",
+        "9a2a5f52-d43a-5e9b-b6dc-29adc4a435be"
+      ],
+      "optionalIngredientIds": [],
+      "steps": [
+        "떡은 딱딱하면 물에 10분 담가 둬요. 어묵은 한입 크기로, 양파는 채 썰어요.",
+        "팬에 식용유 2큰술과 춘장 1큰술 반을 넣고 약불에서 1분 볶아요.",
+        "양파를 넣어 볶다가 물 1컵 반과 설탕 1큰술을 넣어 끓여요.",
+        "떡과 어묵을 넣고 저어 가며 6~7분 졸여요."
       ],
       "isActive": true
     }

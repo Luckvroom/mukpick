@@ -12,21 +12,22 @@ test('dishes that use every given ingredient, fewest ingredients first', () => {
   expect(tofu.map((d) => d.keyIngredientIds.length)).toEqual([...tofu.map((d) => d.keyIngredientIds.length)].sort((a, b) => a - b));
 
   const pair = dishesWith(cat, [byName('두부').id, byName('김치').id]);
-  expect(names(pair).sort()).toEqual(['김치찌개', '부대찌개', '참치김치찌개']);
+  expect(names(pair).sort()).toEqual(['김치찌개', '두부김치', '부대찌개', '참치김치찌개']);
 });
 
 test('inactive dishes are left out', () => {
   const c = cloneCat();
-  c.dishes.find((d) => d.name === '사과칩')!.isActive = false;
-  expect(dishesWith(c, [byName('사과').id])).toEqual([]);
-  expect(findWithPage(c, '사과')).toBeNull();
+  // 레몬이 들어가는 메뉴는 연어 스테이크 하나뿐이다
+  c.dishes.find((d) => d.name === '연어 스테이크')!.isActive = false;
+  expect(dishesWith(c, [byName('레몬').id])).toEqual([]);
+  expect(findWithPage(c, '레몬')).toBeNull();
 });
 
 test('one page per ingredient that has a dish, pairs only with enough dishes', () => {
   const pages = withPages(cat);
   const singles = pages.filter((p) => p.ingredients.length === 1);
   const pairs = pages.filter((p) => p.ingredients.length === 2);
-  expect(singles).toHaveLength(58);
+  expect(singles).toHaveLength(85);
   expect(pairs.length).toBeGreaterThan(20);
   expect(pairs.every((p) => p.dishes.length >= MIN_PAIR_DISHES)).toBe(true);
   expect(new Set(pages.map((p) => p.slug)).size).toBe(pages.length);
@@ -55,7 +56,7 @@ test('title picks the right particle', () => {
   expect(withParticle('밥')).toBe('으로');
   const tofu = findWithPage(cat, '두부')!;
   expect(withTitle(tofu)).toBe(`두부로 만드는 요리 ${tofu.dishes.length}가지`);
-  expect(withTitle(findWithPage(cat, '김치-두부')!)).toBe('두부, 김치로 만드는 요리 3가지');
+  expect(withTitle(findWithPage(cat, '김치-두부')!)).toBe('두부, 김치로 만드는 요리 4가지');
 });
 
 test('single page links to its pairs, pair page links back to both singles', () => {
@@ -71,6 +72,6 @@ test('single page links to its pairs, pair page links back to both singles', () 
 test('dish links only to ingredients that have another dish', () => {
   const pages = withPagesForDish(cat, dishByName('김치찌개'));
   expect(pages.map((p) => p.slug)).toEqual(['김치', '돼지고기', '두부', '대파', '양파']);
-  // 사과는 사과칩 하나뿐이다
-  expect(withPagesForDish(cat, dishByName('사과칩'))).toEqual([]);
+  // 순두부는 순두부찌개 하나뿐이라 빠지고, 다른 메뉴가 있는 재료만 남는다
+  expect(withPagesForDish(cat, dishByName('순두부찌개')).map((p) => p.slug)).toEqual(['달걀', '대파', '양파']);
 });

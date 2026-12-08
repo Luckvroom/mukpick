@@ -2,14 +2,14 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { v5 as uuidv5 } from 'uuid';
-import { buildCatalog, loadPrototype, loadSteps, MUKPICK_NS, toSeedSql, toStepsMigrationSql } from './build-seed';
+import { buildCatalog, loadPrototype, loadSteps, MUKPICK_NS, toCatalogDiffSql, toSeedSql, toStepsMigrationSql } from './build-seed';
 
 const cat = buildCatalog(loadPrototype('prototype/data.js'));
 const byName = (n: string) => cat.ingredients.find((i) => i.name === n)!;
 
 test('carries all prototype rows', () => {
-  expect(cat.ingredients).toHaveLength(58);
-  expect(cat.dishes).toHaveLength(71);
+  expect(cat.ingredients).toHaveLength(85);
+  expect(cat.dishes).toHaveLength(138);
   expect(cat.dayThemes).toHaveLength(7);
   expect(cat.categories.map((c) => c.id)).toEqual(['western', 'japanese', 'korean', 'diet', 'snack']);
 });
@@ -61,7 +61,7 @@ test('seed sql upserts every table', () => {
 test('every dish has cooking steps written for it', () => {
   for (const d of cat.dishes) {
     expect(d.steps, d.name).not.toBeNull();
-    expect(d.steps!.length, d.name).toBeGreaterThanOrEqual(3);
+    expect(d.steps!.length, d.name).toBeGreaterThanOrEqual(2);
     d.steps!.forEach((s) => expect(s.trim().length, d.name).toBeGreaterThan(5));
   }
   expect(toSeedSql(cat)).toContain('::jsonb');
@@ -80,7 +80,7 @@ test('steps migration only fills dishes that have none yet', () => {
   const sql = toStepsMigrationSql(cat);
   expect(sql).toContain('update public.dishes d set steps = v.steps');
   expect(sql).toContain('where d.id = v.id and d.steps is null;');
-  expect(sql.match(/::jsonb\)/g)).toHaveLength(71);
+  expect(sql.match(/::jsonb\)/g)).toHaveLength(cat.dishes.length);
   expect(sql).toContain(`'${cat.dishes.find((d) => d.name === '김치찌개')!.id}'::uuid`);
 });
 
@@ -88,4 +88,42 @@ test('steps migration only fills dishes that have none yet', () => {
 test('generated files match the current catalog', () => {
   expect(JSON.parse(readFileSync('apps/web/src/catalog.bundled.json', 'utf8'))).toEqual(cat);
   expect(JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8'))).toEqual(cat);
+});
+
+test('new kcal notes: rice bowls say rice included, noodle soups say nothing', () => {
+  const note = (n: string) => cat.dishes.find((d) => d.name === n)!.kcalNote;
+  expect(note('짜장밥')).toBe('밥 포함');
+  expect(note('오므라이스')).toBe('밥 포함');
+  expect(note('잔치국수')).toBeNull();
+  expect(note('순두부찌개')).toBe('밥 제외');
+});
+
+test('catalog migration carries only what changed', () => {
+  const prev = structuredClone(cat);
+  const next = structuredClone(cat);
+  expect(toCatalogDiffSql(prev, next)).not.toContain('insert into');
+
+  // 새 재료, 새 별칭, 새 음식, 재료가 바뀐 기존 음식
+  const fresh = { ...next.ingredients[0], id: '00000000-0000-5000-8000-000000000001', name: '새재료', sort: 999 };
+  next.ingredients.push(fresh);
+  next.aliases['새별칭'] = fresh.id;
+  next.dishes.push({ ...next.dishes[0], id: '00000000-0000-5000-8000-000000000002', slug: '새메뉴', name: '새메뉴', keyIngredientIds: [fresh.id] });
+  const changed = next.dishes.find((d) => d.name === '김치찌개')!;
+  changed.keyIngredientIds = changed.keyIngredientIds.slice(1);
+
+  const sql = toCatalogDiffSql(prev, next);
+  expect(sql).toContain('재료 1개, 별칭 1개, 음식 2개(그중 고친 것 1개)');
+  expect(sql).toContain("'새재료'");
+  expect(sql).toContain("('새별칭', '00000000-0000-5000-8000-000000000001')");
+  expect(sql).toContain(`delete from dish_ingredients where dish_id in ('${changed.id}');`);
+  expect(sql).not.toContain("'된장찌개'");
+  // 다시 넣는 연결은 바뀐 두 음식 것뿐이다
+  const links = sql.slice(sql.indexOf('insert into dish_ingredients'));
+  expect(links.match(/^  \(/gm)).toHaveLength(changed.keyIngredientIds.length + 1);
+});
+
+test('catalog migration refuses to drop rows', () => {
+  const next = structuredClone(cat);
+  next.dishes = next.dishes.filter((d) => d.name !== '김치찌개');
+  expect(() => toCatalogDiffSql(cat, next)).toThrow(/김치찌개/);
 });

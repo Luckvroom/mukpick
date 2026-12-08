@@ -22,7 +22,7 @@ test('shows ready verdict and missing chips', async () => {
   const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
   expect(within(jeyuk).getByText('1가지만 더 있으면 돼요')).toBeInTheDocument();
   expect(within(jeyuk).getByText('고추장 없음')).toBeInTheDocument();
-  expect(screen.getByText(/한식에서 \d+개, 지금 바로 만들 수 있는 메뉴 2개/)).toBeInTheDocument();
+  expect(screen.getByText(/한식에서 \d+개, 지금 바로 만들 수 있는 메뉴 5개/)).toBeInTheDocument();
 });
 
 test('more button loads next page', async () => {

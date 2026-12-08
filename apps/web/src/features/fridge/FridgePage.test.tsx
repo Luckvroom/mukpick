@@ -32,8 +32,8 @@ test('alias input adds canonical', async () => {
 test('custom input shows box on etc shelf', async () => {
   const user = userEvent.setup();
   renderApp(<FridgePage />);
-  await user.type(await screen.findByLabelText('재료 이름'), '당면{enter}');
-  expect(await within(shelf('직접 넣은 재료')).findByRole('button', { name: '당면 빼기' })).toBeInTheDocument();
+  await user.type(await screen.findByLabelText('재료 이름'), '쌈장{enter}');
+  expect(await within(shelf('직접 넣은 재료')).findByRole('button', { name: '쌈장 빼기' })).toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent('목록에 없는 재료라 반찬통 모양으로 보이고 칼로리 정보는 없어요.');
 });
 
@@ -76,10 +76,10 @@ test('custom input is counted once anonymously, known input is not', async () =>
   renderApp(<FridgePage />);
   const rpcCalls = () => vi.mocked(fetch).mock.calls.filter(([u]) => String(u).includes('/rpc/bump_custom_ingredient'));
   await user.type(await screen.findByLabelText('재료 이름'), '계란{enter}');
-  await user.type(screen.getByLabelText('재료 이름'), '당면{enter}');
-  await within(shelf('직접 넣은 재료')).findByRole('button', { name: '당면 빼기' });
+  await user.type(screen.getByLabelText('재료 이름'), '쌈장{enter}');
+  await within(shelf('직접 넣은 재료')).findByRole('button', { name: '쌈장 빼기' });
   await vi.waitFor(() => expect(rpcCalls()).toHaveLength(1));
-  expect(JSON.parse(String(rpcCalls()[0][1]?.body))).toEqual({ name: '당면' });
+  expect(JSON.parse(String(rpcCalls()[0][1]?.body))).toEqual({ name: '쌈장' });
   // 서버 호출이 실패해도(오프라인 대역) 사용자에게 오류를 보이지 않는다
   expect(screen.queryByRole('alert')).toBeNull();
 });
