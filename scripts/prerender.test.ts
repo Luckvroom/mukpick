@@ -134,4 +134,10 @@ test('dish page replaces the site description instead of adding a second one', (
 test('site verification tag is on the home page and carried to dish pages', () => {
   const real = readFileSync('apps/web/index.html', 'utf8');
   expect(real).toContain('<meta name="naver-site-verification" content="5467f6d84343313bc6ee710fab97fa8a5eca39bd" />');
+  expect(real).toContain('<meta name="google-site-verification" content="OAsIxWb3G545Ckbr0X_amxQTLX5148X8meFbdPSw5KA" />');
+  const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
+  writeFileSync(join(dist, 'index.html'), real);
+  prerender(dist, cat);
+  expect(dishHtml('김치찌개', dist)).toContain('google-site-verification');
+  expect(withHtml('두부', dist)).toContain('naver-site-verification');
 });
