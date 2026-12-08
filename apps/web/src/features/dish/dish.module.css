@@ -21,4 +21,3 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
 .actions button { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; }
 .actions button[aria-pressed="true"] { background: #FDE3E5; }
-.shareMsg { margin: 0; color: var(--herb); }

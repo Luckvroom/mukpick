@@ -39,9 +39,9 @@ test('unknown slug shows not found', async () => {
   expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
 });
 
-test('no save button while accounts are off, share stays', async () => {
+test('no save or share button', async () => {
   at('김치찌개');
   await screen.findByRole('heading', { level: 1, name: '김치찌개' });
   expect(screen.queryByRole('button', { name: /저장/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('button', { name: '공유하기' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: '공유하기' })).not.toBeInTheDocument();
 });

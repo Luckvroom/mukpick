@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ACCOUNT_ENABLED } from '../../app/features';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { recipeLinks } from '../../domain/links';
 import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
-import { share } from '../../platform';
 import { Shape } from '../../shapes/Shape';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
@@ -16,7 +14,6 @@ function DishScreen() {
   const { slug = '' } = useParams();
   const { catalog } = useCatalog();
   const fridge = useFridge();
-  const [shareMsg, setShareMsg] = useState('');
   const dish = catalog.dishes.find((d) => d.isActive && d.slug === decodeURIComponent(slug));
 
   if (!dish) {
@@ -34,10 +31,6 @@ function DishScreen() {
   const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
   const fav = favoriteFor(dish.id);
   const more = withPagesForDish(catalog, dish);
-  const onShare = async () => {
-    const r = await share({ title: `${dish.name} | 먹픽`, url: window.location.href });
-    setShareMsg(r === 'copied' ? '주소를 복사했어요' : r === 'failed' ? '공유하지 못했어요. 주소창의 주소를 복사해 주세요.' : '');
-  };
 
   return (
     <article className={styles.page}>
@@ -81,15 +74,13 @@ function DishScreen() {
         </>
       )}
 
-      <div className={styles.actions}>
-        {ACCOUNT_ENABLED && (
+      {ACCOUNT_ENABLED && (
+        <div className={styles.actions}>
           <button type="button" aria-pressed={fav.isFavorite} onClick={fav.onToggleFavorite}>
             <Shape kind="heart" color={fav.isFavorite ? '#E63946' : '#FFFFFF'} size={22} />{fav.isFavorite ? '저장됨' : '저장'}
           </button>
-        )}
-        <button type="button" onClick={onShare}>공유하기</button>
-        <p role="status" className={styles.shareMsg}>{shareMsg}</p>
-      </div>
+        </div>
+      )}
     </article>
   );
 }
