@@ -15,5 +15,8 @@
 .related a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
 .related a:hover { background: var(--glass); }
 .related a span { color: var(--muted); font-weight: 700; margin-left: 2px; }
-.cta { display: inline-block; margin-top: 28px; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 28px; }
+.plain { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.added { margin: 0; flex-basis: 100%; min-height: 1.5em; color: var(--herb); font-weight: 600; }
+.cta { display: inline-block; border: 0; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
 .cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }

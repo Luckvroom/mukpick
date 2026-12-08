@@ -79,3 +79,14 @@
   .fridge { padding: 14px 12px 16px; }
   .shelves { margin-right: 10px; }
 }
+
+.nextBuy { margin-top: 36px; padding: 20px 22px; background: #fff; border: 3px solid var(--ink); border-radius: 20px; }
+.nextBuy h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; }
+.nextBuyLead { margin: 4px 0 14px; color: var(--muted); font-size: .95rem; }
+.nextBuyList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 24px; }
+.nextBuyList li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nextBuyList li svg { flex: none; }
+.nextBuyName { margin: 0; color: var(--herb); font-weight: 700; }
+.nextBuyName strong { color: var(--ink); font-weight: 800; font-size: 1.1rem; margin-right: 6px; }
+.nextBuyDishes { margin: 0; font-size: .9rem; }
+.nextBuyDishes a { color: var(--ink); text-underline-offset: 3px; }

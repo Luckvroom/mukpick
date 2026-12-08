@@ -1,13 +1,18 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
+import { useSession } from '../../data/session';
 import { findWithPage, relatedWithPages, withPath, withTitle } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
+import { useFridge } from '../fridge/useFridge';
 import styles from './with.module.css';
 
 /** 재료별 페이지: 그 재료가 들어가는 메뉴 모음. 검색으로 들어온 사람이 처음 보는 화면이다 */
-export function WithPage() {
+function WithScreen() {
   const { slug = '' } = useParams();
   const { catalog } = useCatalog();
+  const fridge = useFridge();
+  const [added, setAdded] = useState('');
   const page = findWithPage(catalog, decodeURIComponent(slug));
 
   if (!page) {
@@ -24,6 +29,12 @@ export function WithPage() {
   const own = new Set(page.ingredients.map((i) => i.id));
   const catName = (id: string) => catalog.categories.find((c) => c.id === id)?.name ?? '';
   const related = relatedWithPages(catalog, page);
+  const toAdd = page.ingredients.filter((i) => !fridge.has(i.id));
+  const names = page.ingredients.map((i) => i.name).join(', ');
+  const addAll = () => {
+    toAdd.forEach((i) => fridge.toggle(i.id, i.name));
+    setAdded(`냉장고에 넣었어요: ${toAdd.map((i) => i.name).join(', ')}`);
+  };
 
   return (
     <article className={styles.page}>
@@ -60,7 +71,19 @@ export function WithPage() {
         </>
       )}
 
-      <Link className={styles.cta} to="/">내 냉장고 재료로 찾기</Link>
+      {/* 검색으로 들어온 사람이 이 재료를 냉장고에 넣고 바로 자기 재료로 찾아보게 한다 */}
+      <div className={styles.actions}>
+        {toAdd.length > 0
+          ? <button type="button" className={styles.cta} onClick={addAll}>{toAdd.map((i) => i.name).join(', ')} 냉장고에 넣기</button>
+          : <Link className={styles.cta} to="/">내 냉장고 재료로 찾기</Link>}
+        {toAdd.length > 0 && <Link className={styles.plain} to="/">냉장고로 가기</Link>}
+        <p role="status" className={styles.added}>{added || (toAdd.length === 0 ? `이미 냉장고에 있어요: ${names}` : '')}</p>
+      </div>
     </article>
   );
+}
+
+export function WithPage() {
+  const { loading } = useSession();
+  return loading ? <p>불러오는 중</p> : <WithScreen />;
 }

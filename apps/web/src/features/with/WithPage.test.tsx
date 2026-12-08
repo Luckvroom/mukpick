@@ -1,5 +1,8 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
+import { localRepos } from '../../data/localRepos';
+import { byName } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { WithPage } from './WithPage';
 
@@ -11,7 +14,29 @@ test('lists dishes for one ingredient with what else is needed', async () => {
   const list = screen.getByRole('list', { name: '메뉴' });
   expect(within(list).getByRole('link', { name: '미소시루' })).toHaveAttribute('href', `/dish/${encodeURIComponent('미소시루')}`);
   expect(within(list).getByText('더 필요한 재료: 된장, 대파')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: '내 냉장고 재료로 찾기' })).toHaveAttribute('href', '/');
+  expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
+});
+
+test('adds the page ingredients to the fridge, then offers to search with it', async () => {
+  const user = userEvent.setup();
+  at('김치-두부');
+  await user.click(await screen.findByRole('button', { name: '두부, 김치 냉장고에 넣기' }));
+  expect(await screen.findByRole('status')).toHaveTextContent('냉장고에 넣었어요: 두부, 김치');
+  expect(await screen.findByRole('link', { name: '내 냉장고 재료로 찾기' })).toHaveAttribute('href', '/');
+  expect(screen.queryByRole('button', { name: /냉장고에 넣기/ })).toBeNull();
+  const saved = await localRepos().fridge.list();
+  expect(saved.map((i) => i.name).sort()).toEqual(['김치', '두부']);
+});
+
+test('only offers what is not in the fridge yet', async () => {
+  await localRepos().fridge.add({ kind: 'known', ingredientId: byName('두부').id, name: '두부', addedAt: '' });
+  const first = at('김치-두부');
+  expect(await screen.findByRole('button', { name: '김치 냉장고에 넣기' })).toBeInTheDocument();
+  first.unmount();
+
+  at('두부');
+  expect(await screen.findByRole('link', { name: '내 냉장고 재료로 찾기' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('이미 냉장고에 있어요: 두부');
 });
 
 test('single page links to pair pages, pair page links back', async () => {

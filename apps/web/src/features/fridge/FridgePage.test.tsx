@@ -83,3 +83,16 @@ test('custom input is counted once anonymously, known input is not', async () =>
   // 서버 호출이 실패해도(오프라인 대역) 사용자에게 오류를 보이지 않는다
   expect(screen.queryByRole('alert')).toBeNull();
 });
+
+test('suggests one more ingredient once the fridge has something to build on', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await screen.findByRole('button', { name: /^양파, 100g당/ });
+  expect(screen.queryByRole('heading', { name: '하나만 더 있으면' })).toBeNull();
+
+  await user.type(screen.getByLabelText('재료 이름'), '된장{enter}');
+  await user.type(screen.getByLabelText('재료 이름'), '두부{enter}');
+  const box = (await screen.findByRole('heading', { name: '하나만 더 있으면' })).closest('section')!;
+  expect(within(box).getByText('대파')).toBeInTheDocument();
+  expect(within(box).getByRole('link', { name: '미소시루' })).toHaveAttribute('href', `/dish/${encodeURIComponent('미소시루')}`);
+});
