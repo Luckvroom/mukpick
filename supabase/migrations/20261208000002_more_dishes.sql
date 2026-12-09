@@ -1,6 +1,11 @@
 -- 생성 파일: scripts/build-seed.ts --catalog-migration (직접 고치지 마세요)
 -- 재료 66개, 별칭 23개, 음식 71개(그중 고친 것 4개)를 넣거나 고친다.
 
+do $catalog$
+begin
+-- 카탈로그가 아직 없는 빈 DB 에서는 건너뛴다(마이그레이션 뒤에 seed.sql 이 전체를 넣는다)
+if not exists (select 1 from ingredient_groups) then return; end if;
+
 insert into ingredients (id, name, group_id, shape, color, kcal_per_100g, nutrition_source, is_staple, is_active, sort) values
   ('bf97fd38-8815-53fe-be6e-394f7c7ad82e', '가지', 'veg', 'drop', '#6A3D9A', 25, 'prototype-estimate', false, true, 19),
   ('608889ee-b752-5890-a470-fdeee8ba02a5', '부추', 'veg', 'bar', '#2E8B57', 30, 'prototype-estimate', false, true, 20),
@@ -439,3 +444,5 @@ insert into dish_ingredients (dish_id, ingredient_id, is_key, sort) values
   ('d548fb59-5633-5e62-8392-c745f0775157', '9a2a5f52-d43a-5e9b-b6dc-29adc4a435be', true, 3)
 on conflict (dish_id, ingredient_id) do update set is_key = excluded.is_key, sort = excluded.sort;
 
+end
+$catalog$;

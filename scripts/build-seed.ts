@@ -154,8 +154,11 @@ export function toStepsMigrationSql(c: Catalog): string {
 /**
  * 이미 운영 중인 DB 를, 이전 카탈로그(prev)에서 지금 카탈로그(next)로 옮기는 마이그레이션.
  * 새로 생기거나 내용이 바뀐 재료·별칭·음식만 넣고 고친다. 지우는 일은 하지 않는다(지워진 것이 있으면 멈춘다).
+ * 빈 DB(로컬·CI)에서는 건너뛴다: 바뀐 행이 가리키는 재료 분류·음식 구분·기존 재료가 아직 없어 외래 키에 걸리고,
+ * 어차피 그 뒤 seed.sql 이 카탈로그 전체를 넣는다.
  * 실행: tsx scripts/build-seed.ts --catalog-migration <이전 catalog.json> supabase/migrations/<이름>.sql
  */
+const SKIP_TAG = '$catalog$';
 export function toCatalogDiffSql(prev: Catalog, next: Catalog): string {
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   for (const part of ['groups', 'categories', 'dayThemes'] as const)
@@ -177,11 +180,15 @@ export function toCatalogDiffSql(prev: Catalog, next: Catalog): string {
 
   let sql = '-- 생성 파일: scripts/build-seed.ts --catalog-migration (직접 고치지 마세요)\n';
   sql += `-- 재료 ${ingredients.length}개, 별칭 ${aliases.length}개, 음식 ${dishes.length}개(그중 고친 것 ${relinked.length}개)를 넣거나 고친다.\n\n`;
-  sql += ingredientsSql(ingredients);
-  sql += aliasesSql(aliases);
-  sql += dishesSql(dishes);
-  if (relinked.length) sql += `delete from dish_ingredients where dish_id in (${relinked.map((d) => q(d.id)).join(', ')});\n\n`;
-  sql += dishIngredientsSql(dishes);
+  let body = ingredientsSql(ingredients) + aliasesSql(aliases) + dishesSql(dishes);
+  if (relinked.length) body += `delete from dish_ingredients where dish_id in (${relinked.map((d) => q(d.id)).join(', ')});\n\n`;
+  body += dishIngredientsSql(dishes);
+  if (!body) return sql;
+  if (body.includes(SKIP_TAG)) throw new Error(`카탈로그에 ${SKIP_TAG} 가 들어 있어 마이그레이션으로 감쌀 수 없습니다`);
+  sql += `do ${SKIP_TAG}\nbegin\n`;
+  sql += '-- 카탈로그가 아직 없는 빈 DB 에서는 건너뛴다(마이그레이션 뒤에 seed.sql 이 전체를 넣는다)\n';
+  sql += 'if not exists (select 1 from ingredient_groups) then return; end if;\n\n';
+  sql += `${body}end\n${SKIP_TAG};\n`;
   return sql;
 }
 

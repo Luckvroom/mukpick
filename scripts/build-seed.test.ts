@@ -102,6 +102,7 @@ test('catalog migration carries only what changed', () => {
   const prev = structuredClone(cat);
   const next = structuredClone(cat);
   expect(toCatalogDiffSql(prev, next)).not.toContain('insert into');
+  expect(toCatalogDiffSql(prev, next)).not.toContain('do $catalog$');
 
   // 새 재료, 새 별칭, 새 음식, 재료가 바뀐 기존 음식
   const fresh = { ...next.ingredients[0], id: '00000000-0000-5000-8000-000000000001', name: '새재료', sort: 999 };
@@ -120,6 +121,17 @@ test('catalog migration carries only what changed', () => {
   // 다시 넣는 연결은 바뀐 두 음식 것뿐이다
   const links = sql.slice(sql.indexOf('insert into dish_ingredients'));
   expect(links.match(/^  \(/gm)).toHaveLength(changed.keyIngredientIds.length + 1);
+});
+
+test('catalog migration skips a database that has no catalog yet', () => {
+  const next = structuredClone(cat);
+  next.ingredients.push({ ...next.ingredients[0], id: '00000000-0000-5000-8000-000000000001', name: '새재료', sort: 999 });
+  const sql = toCatalogDiffSql(cat, next);
+  // 빈 DB 에서는 재료 분류가 없어 외래 키에 걸린다. 넣기 전에 확인하고 빠져나온다
+  const guard = sql.indexOf('if not exists (select 1 from ingredient_groups) then return; end if;');
+  expect(guard).toBeGreaterThan(sql.indexOf('do $catalog$\nbegin'));
+  expect(sql.indexOf('insert into ingredients')).toBeGreaterThan(guard);
+  expect(sql.trimEnd().endsWith('end\n$catalog$;')).toBe(true);
 });
 
 test('catalog migration refuses to drop rows', () => {
