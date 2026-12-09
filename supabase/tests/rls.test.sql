@@ -26,7 +26,7 @@ select lives_ok(
 select is((select count(*) from fridge_items)::int, 1, 'A reads own fridge');
 select throws_ok($$update profiles set role = 'admin' where id = auth.uid()$$, '42501', null, 'user cannot self-promote');
 select lives_ok($$update profiles set nickname = '냉장고지기' where id = auth.uid()$$, 'user renames self');
-select is((select count(*) from dishes)::int, 71, 'authenticated reads catalog');
+select is((select count(*) from dishes)::int, 138, 'authenticated reads catalog');
 select throws_ok(
   $$insert into dishes (slug, name, category_id, kcal_per_serving) values ('x', 'x', 'korean', 1)$$,
   '42501', null, 'non-admin cannot write catalog');
@@ -34,7 +34,7 @@ select throws_ok(
 -- 비회원
 reset role;
 set local role anon;
-select is((select count(*) from ingredients)::int, 58, 'anon reads catalog');
+select is((select count(*) from ingredients)::int, 85, 'anon reads catalog');
 
 -- 관리자
 reset role;

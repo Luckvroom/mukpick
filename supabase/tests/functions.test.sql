@@ -25,7 +25,7 @@ select is(
   'offset');
 
 select is((select count(*) from weekly_plan('{}', '2026-11-30', 's'))::int, 7, 'seven days');
-select ok((select (get_catalog() -> 'dishes') is not null and jsonb_array_length(get_catalog() -> 'dishes') = 71), 'catalog json');
+select ok((select (get_catalog() -> 'dishes') is not null and jsonb_array_length(get_catalog() -> 'dishes') = 138), 'catalog json');
 
 select * from finish();
 rollback;
