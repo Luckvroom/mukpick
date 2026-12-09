@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ALL_CATEGORIES, useUiStore } from '../../app/uiStore';
 import { useCatalog } from '../../data/catalog';
-import { pickRandomCategory } from '../../domain/randomCategory';
+import { newSeed } from '../../domain/randomDishes';
 import styles from './search.module.css';
 
-export function CategoryPicker({ fridgeCount, ingredientIds = [] }: { fridgeCount: number; ingredientIds?: string[] }) {
+export function CategoryPicker({ fridgeCount }: { fridgeCount: number }) {
   const { catalog } = useCatalog();
   const { cats, random, toggleCat, toggleRandom } = useUiStore();
   const [error, setError] = useState('');
@@ -16,7 +16,8 @@ export function CategoryPicker({ fridgeCount, ingredientIds = [] }: { fridgeCoun
     if (fridgeCount === 0) return setError('냉장고에 재료를 하나 이상 넣어 주세요.');
     if (!random && cats.length === 0) return setError('음식 구분을 하나 이상 골라 주세요.');
     setError('');
-    navigate(random ? `/results?cats=${pickRandomCategory(catalog, ingredientIds)}&random=1` : `/results?cats=${cats.join(',')}`);
+    // 랜덤은 구분을 가리지 않고 전체 메뉴에서 뽑는다. 씨앗을 주소에 넣어 같은 목록이 유지되게 한다
+    navigate(random ? `/results?random=${newSeed()}` : `/results?cats=${cats.join(',')}`);
   };
 
   return (

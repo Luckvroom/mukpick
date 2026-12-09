@@ -1,11 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ACCOUNT_ENABLED } from '../../app/features';
 import { parseCats } from '../../app/uiStore';
 import { useCatalog } from '../../data/catalog';
+import { PAGE_SIZE } from '../../data/search';
 import { useSession } from '../../data/session';
-import { matchDishes } from '../../domain/match';
-import { pickRandomCategory } from '../../domain/randomCategory';
+import { matchDishes, type DishMatch } from '../../domain/match';
+import { newSeed, parseSeed, randomDishes } from '../../domain/randomDishes';
 import type { CategoryId } from '../../domain/types';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
@@ -13,15 +14,35 @@ import { DishRow } from './DishRow';
 import styles from './search.module.css';
 import { useSearch } from './useSearch';
 
-/** 받침이 있으면 '이', 없으면 '가' (한글이 아니면 '이') */
-const subjectParticle = (word: string) => {
-  const code = word.charCodeAt(word.length - 1) - 0xac00;
-  return code >= 0 && code <= 11171 && code % 28 === 0 ? '가' : '이';
-};
-
-function Results({ ids, cats, random }: { ids: string[]; cats: CategoryId[]; random: boolean }) {
-  const navigate = useNavigate();
+function ResultsView({ summary, action, notice, empty, items, left, loadingMore, onMore }: {
+  summary: string; action?: ReactNode; notice?: string; empty: string;
+  items: DishMatch[]; left: number; loadingMore?: boolean; onMore(): void;
+}) {
   const { favoriteFor } = useFavorites();
+  return (
+    <section className={styles.results} aria-labelledby="results-title">
+      <div className={styles.resultsHead}>
+        <h2 id="results-title">찾은 메뉴</h2>
+        <p>{summary}</p>
+        <div className={styles.headActions}>
+          <Link className={styles.backBtn} to="/">재료 다시 고르기</Link>
+          {action}
+        </div>
+      </div>
+      {notice && <p role="status" className={styles.offline}>{notice}</p>}
+      {items.length === 0
+        ? <p className={styles.noResult}>{empty}</p>
+        : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={ACCOUNT_ENABLED ? favoriteFor(m.dish.id) : undefined} />)}</ol>}
+      {left > 0 && (
+        <button className={styles.moreBtn} type="button" disabled={loadingMore} onClick={onMore}>
+          메뉴 {Math.min(left, PAGE_SIZE)}개 더 보기
+        </button>
+      )}
+    </section>
+  );
+}
+
+function Results({ ids, cats }: { ids: string[]; cats: CategoryId[] }) {
   const { catalog } = useCatalog();
   const q = useSearch(ids, cats);
   const items = q.data.pages.flatMap((p) => p.items);
@@ -29,52 +50,59 @@ function Results({ ids, cats, random }: { ids: string[]; cats: CategoryId[]; ran
   const catNames = catalog.categories.filter((c) => cats.includes(c.id)).map((c) => c.name).join(', ');
   // 바로 만들 수 있는 수는 기기에서 센다(서버는 페이지만 돌려준다)
   const ready = useMemo(() => matchDishes(catalog, ids, cats).filter((m) => m.missIds.length === 0).length, [catalog, ids, cats]);
-  const left = total - items.length;
-  const offline = q.data.pages[0]?.source === 'device';
 
   return (
-    <section className={styles.results} aria-labelledby="results-title">
-      <div className={styles.resultsHead}>
-        <h2 id="results-title">찾은 메뉴</h2>
-        <p>{random
-          ? `랜덤으로 ${catNames}${subjectParticle(catNames)} 나왔어요.${total ? ` ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : ''}`
-          : total ? `${catNames}에서 ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : catNames}</p>
-        <div className={styles.headActions}>
-          <Link className={styles.backBtn} to="/">재료 다시 고르기</Link>
-          {random && (
-            <button className={styles.redrawBtn} type="button"
-              onClick={() => navigate(`/results?cats=${pickRandomCategory(catalog, ids, cats[0])}&random=1`, { replace: true })}>
-              다른 구분 뽑기
-            </button>
-          )}
-        </div>
-      </div>
-      {offline && <p role="status" className={styles.offline}>인터넷 연결이 없어 이 기기에서 찾았어요.</p>}
-      {total === 0
-        ? <p className={styles.noResult}>넣은 재료로 만들 수 있는 {catNames} 메뉴를 찾지 못했어요. 구분을 더 고르거나 재료를 더 넣어 보세요.</p>
-        : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={ACCOUNT_ENABLED ? favoriteFor(m.dish.id) : undefined} />)}</ol>}
-      {q.hasNextPage && (
-        <button className={styles.moreBtn} type="button" disabled={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>
-          메뉴 {Math.min(left, 8)}개 더 보기
+    <ResultsView
+      summary={total ? `${catNames}에서 ${total}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : catNames}
+      notice={q.data.pages[0]?.source === 'device' ? '인터넷 연결이 없어 이 기기에서 찾았어요.' : undefined}
+      empty={`넣은 재료로 만들 수 있는 ${catNames} 메뉴를 찾지 못했어요. 구분을 더 고르거나 재료를 더 넣어 보세요.`}
+      items={items}
+      left={q.hasNextPage ? total - items.length : 0}
+      loadingMore={q.isFetchingNextPage}
+      onMore={() => q.fetchNextPage()}
+    />
+  );
+}
+
+/** 랜덤: 음식 구분 없이 전체 메뉴에서, 냉장고 재료가 들어가는 메뉴를 무작위 순서로 보여 준다(기기에서 계산) */
+function RandomResults({ ids, seed }: { ids: string[]; seed: number }) {
+  const navigate = useNavigate();
+  const { catalog } = useCatalog();
+  const all = useMemo(() => randomDishes(catalog, ids, seed), [catalog, ids, seed]);
+  const ready = useMemo(() => all.filter((m) => m.missIds.length === 0).length, [all]);
+  const [shown, setShown] = useState(PAGE_SIZE);
+
+  return (
+    <ResultsView
+      summary={all.length ? `전체 음식에서 랜덤으로 뽑았어요. ${all.length}개, 지금 바로 만들 수 있는 메뉴 ${ready}개` : '전체 음식에서 랜덤으로 뽑았어요.'}
+      action={all.length > 1 && (
+        <button className={styles.redrawBtn} type="button" onClick={() => navigate(`/results?random=${newSeed(seed)}`, { replace: true })}>
+          다시 뽑기
         </button>
       )}
-    </section>
+      empty="넣은 재료로 만들 수 있는 메뉴를 찾지 못했어요. 재료를 더 넣어 보세요."
+      items={all.slice(0, shown)}
+      left={all.length - Math.min(shown, all.length)}
+      onMore={() => setShown((n) => n + PAGE_SIZE)}
+    />
   );
 }
 
 function ResultsScreen() {
   const [params] = useSearchParams();
   const cats = parseCats(params.get('cats'));
+  const seed = parseSeed(params.get('random'));
   const fridge = useFridge();
-  if (fridge.ingredientIds.length === 0 || cats.length === 0) {
+  if (fridge.ingredientIds.length === 0 || (seed === null && cats.length === 0)) {
     return (
       <section className={styles.results}>
-        <p className={styles.noResult}>{cats.length === 0 ? '음식 구분을 하나 이상 골라 주세요.' : '냉장고에 재료를 하나 이상 넣어 주세요.'}</p>
+        <p className={styles.noResult}>{fridge.ingredientIds.length === 0 ? '냉장고에 재료를 하나 이상 넣어 주세요.' : '음식 구분을 하나 이상 골라 주세요.'}</p>
         <Link to="/">냉장고로 가기</Link>
       </section>
     );
   }
-  return <Results ids={fridge.ingredientIds} cats={cats} random={params.get('random') === '1' && cats.length === 1} />;
+  // 다시 뽑으면(씨앗이 바뀌면) 더 보기로 늘린 개수를 처음으로 되돌린다
+  return seed === null ? <Results ids={fridge.ingredientIds} cats={cats} /> : <RandomResults key={seed} ids={fridge.ingredientIds} seed={seed} />;
 }
 
 export function ResultsPage() {

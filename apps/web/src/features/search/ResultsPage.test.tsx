@@ -1,8 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { set } from 'idb-keyval';
 import { useLocation } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
-import { byName } from '../../test/catalog';
+import { randomDishes } from '../../domain/randomDishes';
+import { byName, cat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { ResultsPage } from './ResultsPage';
 
@@ -65,25 +67,57 @@ test('offline search says results came from this device', async () => {
 
 function Where() { const l = useLocation(); return <p data-testid="where">{l.pathname + l.search}</p>; }
 
-test('random result says which category came up and can draw another', async () => {
+const FRIDGE = ['양파', '대파', '마늘', '달걀', '감자'];
+const rowNames = () => screen.getAllByRole('listitem', { name: /메뉴$/ }).map((r) => within(r).getByRole('heading').textContent);
+
+test('random result draws from every category in a random order', async () => {
+  await stock(...FRIDGE);
+  renderApp(<ResultsPage />, { route: '/results?random=42' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  const expected = randomDishes(cat, FRIDGE.map((n) => byName(n).id), 42);
+  expect(new Set(expected.map((m) => m.dish.categoryId)).size).toBeGreaterThan(1);
+  expect(rowNames()).toHaveLength(8);
+  expect(screen.getByText(`전체 음식에서 랜덤으로 뽑았어요. ${expected.length}개, 지금 바로 만들 수 있는 메뉴 ${expected.filter((m) => m.missIds.length === 0).length}개`)).toBeInTheDocument();
+  expect(screen.getAllByRole('listitem', { name: /메뉴$/ }).map((r) => r.getAttribute('aria-label'))).toEqual(expected.slice(0, 8).map((m) => `${m.dish.name} 메뉴`));
+});
+
+test('random result can show more and draw again', async () => {
   const user = userEvent.setup();
-  await stock('양파', '대파', '마늘', '달걀', '감자');
-  renderApp(<><ResultsPage /><Where /></>, { route: '/results?cats=korean&random=1' });
+  await stock(...FRIDGE);
+  renderApp(<><ResultsPage /><Where /></>, { route: '/results?random=42' });
   await screen.findAllByRole('listitem', { name: /메뉴$/ });
-  expect(screen.getByText(/랜덤으로 한식이 나왔어요\. \d+개, 지금 바로 만들 수 있는 메뉴 \d+개/)).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: '다른 구분 뽑기' }));
-  // 새 구분의 결과를 불러온 뒤에 주소가 바뀐다
-  await waitFor(() => expect(screen.getByTestId('where').textContent).toMatch(/^\/results\?cats=(western|japanese|diet|snack)&random=1$/));
+  const first = rowNames();
+  await user.click(screen.getByRole('button', { name: /메뉴 \d+개 더 보기/ }));
+  expect(rowNames().length).toBeGreaterThan(8);
+  expect(rowNames().slice(0, 8)).toEqual(first);
+  await user.click(screen.getByRole('button', { name: '다시 뽑기' }));
+  await waitFor(() => expect(screen.getByTestId('where').textContent).toMatch(/^\/results\?random=(?!42$)[1-9]\d*$/));
+  expect(rowNames()).toHaveLength(8);
+  expect(rowNames()).not.toEqual(first);
+});
+
+test('an old random link with a category still draws from the whole menu', async () => {
+  await stock(...FRIDGE);
+  renderApp(<ResultsPage />, { route: '/results?cats=korean&random=1' });
   await screen.findAllByRole('listitem', { name: /메뉴$/ });
-  expect(screen.queryByText(/랜덤으로 한식이 나왔어요/)).not.toBeInTheDocument();
-  expect(screen.getByText(/랜덤으로 .+이 나왔어요/)).toBeInTheDocument();
+  expect(screen.getByText(/^전체 음식에서 랜덤으로 뽑았어요\./)).toBeInTheDocument();
+});
+
+test('random result with nothing to make says so', async () => {
+  // 초콜릿이 들어가는 메뉴가 하나도 없는 카탈로그
+  const choco = byName('초콜릿').id;
+  await set('catalog.v1', { ...cat, dishes: cat.dishes.filter((d) => !d.keyIngredientIds.includes(choco)) });
+  await stock('초콜릿');
+  renderApp(<ResultsPage />, { route: '/results?random=42' });
+  expect(await screen.findByText('넣은 재료로 만들 수 있는 메뉴를 찾지 못했어요. 재료를 더 넣어 보세요.')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: '다시 뽑기' })).not.toBeInTheDocument();
 });
 
 test('a normal search has no redraw button', async () => {
   await stock('김치', '돼지고기');
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   await screen.findAllByRole('listitem', { name: /메뉴$/ });
-  expect(screen.queryByRole('button', { name: '다른 구분 뽑기' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: '다시 뽑기' })).not.toBeInTheDocument();
   expect(screen.queryByText(/랜덤으로/)).not.toBeInTheDocument();
 });
 
@@ -96,7 +130,7 @@ test('results have a link back to picking ingredients', async () => {
 
 test('the link back is there when nothing matched too', async () => {
   await stock('초콜릿');
-  renderApp(<ResultsPage />, { route: '/results?cats=korean&random=1' });
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   await screen.findByText(/메뉴를 찾지 못했어요/);
   expect(screen.getByRole('link', { name: '재료 다시 고르기' })).toHaveAttribute('href', '/');
 });

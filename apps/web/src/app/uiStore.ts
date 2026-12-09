@@ -6,7 +6,7 @@ export const ALL_CATEGORIES: CategoryId[] = ['western', 'japanese', 'korean', 'd
 
 interface UiState {
   cats: CategoryId[];
-  /** '랜덤'을 골랐는지. 켜져 있는 동안 cats 는 쓰지 않고 그대로 둔다(끄면 돌아온다) */
+  /** '랜덤'을 골랐는지(구분 없이 전체 메뉴에서 뽑는다). 켜져 있는 동안 cats 는 쓰지 않고 그대로 둔다(끄면 돌아온다) */
   random: boolean;
   toggleCat(id: CategoryId): void;
   toggleRandom(): void;

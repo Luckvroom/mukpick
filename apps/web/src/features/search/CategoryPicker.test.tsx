@@ -3,14 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { renderApp } from '../../test/render';
 import { ALL_CATEGORIES, useUiStore } from '../../app/uiStore';
-import { matchDishes } from '../../domain/match';
-import { byName, cat } from '../../test/catalog';
 import { CategoryPicker } from './CategoryPicker';
 
 function Where() { const l = useLocation(); return <p data-testid="where">{l.pathname + l.search}</p>; }
-const ui = (count: number, ingredientIds?: string[]) => (
+const ui = (count: number) => (
   <Routes>
-    <Route path="/" element={<CategoryPicker fridgeCount={count} ingredientIds={ingredientIds} />} />
+    <Route path="/" element={<CategoryPicker fridgeCount={count} />} />
     <Route path="/results" element={<Where />} />
   </Routes>
 );
@@ -64,15 +62,13 @@ test('random is off by default and replaces the category choice when picked', as
   for (const n of CATS) expect(screen.getByRole('button', { name: n })).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('random search goes to one category that has a menu for the fridge', async () => {
+test('random search asks for a draw from the whole menu, not one category', async () => {
   const user = userEvent.setup();
-  const fridge = [byName('김치').id, byName('돼지고기').id];
-  const withMenu = ALL_CATEGORIES.filter((id) => matchDishes(cat, fridge, [id]).length > 0);
-  vi.spyOn(Math, 'random').mockReturnValue(0.999);
-  renderApp(ui(2, fridge));
+  vi.spyOn(Math, 'random').mockReturnValue(0.5);
+  renderApp(ui(2));
   await user.click(await screen.findByRole('button', { name: '랜덤' }));
   await user.click(screen.getByRole('button', { name: '메뉴 찾기' }));
-  expect(screen.getByTestId('where')).toHaveTextContent(`/results?cats=${withMenu[withMenu.length - 1]}&random=1`);
+  expect(screen.getByTestId('where')).toHaveTextContent('/results?random=500000001');
 });
 
 test('random search works even when no category is selected', async () => {
@@ -81,7 +77,7 @@ test('random search works even when no category is selected', async () => {
   renderApp(ui(2));
   await user.click(await screen.findByRole('button', { name: '랜덤' }));
   await user.click(screen.getByRole('button', { name: '메뉴 찾기' }));
-  expect(screen.getByTestId('where').textContent).toMatch(/^\/results\?cats=(western|japanese|korean|diet|snack)&random=1$/);
+  expect(screen.getByTestId('where').textContent).toMatch(/^\/results\?random=[1-9]\d*$/);
 });
 
 test('picking a category turns random off and selects just that one', async () => {
