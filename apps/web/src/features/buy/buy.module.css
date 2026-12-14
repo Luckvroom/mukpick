@@ -1,0 +1,5 @@
+.link { display: inline-block; margin-top: 6px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .85rem; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+.link:hover { background: var(--ink); color: #fff; }
+.compact { margin-left: auto; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .8rem; padding: 2px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; }
+.compact:hover { background: var(--ink); color: #fff; }
+.notice { margin: 10px 0 0; color: var(--muted); font-size: .78rem; }
