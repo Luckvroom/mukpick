@@ -77,9 +77,8 @@
 - 링크 만들기: 쿠팡 파트너스 → 링크 생성에서 재료에 맞는 상품(또는 검색 결과) 링크를 만든다. `https://link.coupang.com/…` 로
   시작하는 단축 링크만 받는다(일반 쿠팡 상품 주소는 수수료가 안 붙어 DB 가 거부한다). 300자 이하.
 - 링크 넣기:
-  - 관리자 화면 → 재료 → 수정 → "쿠팡 링크". 비우고 저장하면 링크가 빠진다. (관리자 화면은 로그인이 필요해서
-    `ACCOUNT_ENABLED` 가 꺼져 있는 동안은 아래 방법을 쓴다.)
-  - Supabase 대시보드 → Table Editor → `ingredients` → 재료 줄의 `buy_url` 칸에 붙여 넣고 저장. 같은 규칙으로 검사하고,
+  - 관리자 화면 → 재료 → 수정 → "쿠팡 링크". 비우고 저장하면 링크가 빠진다(관리자 이메일 로그인, 아래 "관리자 지정").
+  - 또는 Supabase 대시보드 → Table Editor → `ingredients` → 재료 줄의 `buy_url` 칸에 붙여 넣고 저장. 같은 규칙으로 검사하고,
     저장하면 카탈로그 버전이 올라 사용자 화면에 반영된다.
 - 클릭·주문·수익은 쿠팡 파트너스 리포트에서 본다(먹픽은 클릭을 따로 세지 않는다).
 - 방문 통계: Cloudflare → Pages 프로젝트 `mukpick` → Metrics → Web Analytics 켜기. 켠 뒤 배포한 페이지에 통계 스크립트가
@@ -88,13 +87,18 @@
 
 ## 관리자 지정
 
-사이트에서 로그인을 한 번 한 뒤, Supabase → Authentication → Users 에서 내 계정의 User UID 를 복사해 SQL 편집기에서:
+관리자 화면 `https://mukpick-1n0.pages.dev/admin` 은 일반 로그인(`ACCOUNT_ENABLED`)과 상관없이 **이메일·비밀번호**로 들어간다.
+사이트에는 가입 화면이 없고, 계정은 대시보드에서만 만든다.
+
+1. Supabase → Authentication → Users → Add user → Create new user. 이메일·비밀번호를 넣고 **Auto Confirm User** 를 켠다.
+2. SQL 편집기에서(계정을 만들면 `profiles` 줄이 저절로 생긴다):
 
 ```sql
-update profiles set role = 'admin' where id = '<User UID>';
+update profiles set role = 'admin'
+where id = (select id from auth.users where email = '<관리자 이메일>');
 ```
 
-관리자 화면: `https://mukpick-1n0.pages.dev/admin`.
+3. `/admin` 에서 그 이메일·비밀번호로 로그인한다. 관리자가 아닌 계정은 "관리자만 볼 수 있어요"와 로그아웃 버튼만 보인다.
 
 ## 식약처 칼로리 반영(출시 전 한 번)
 

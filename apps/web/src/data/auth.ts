@@ -20,6 +20,17 @@ export async function signInWithProvider(provider: Provider, next: string): Prom
   if (error) throw error;
 }
 
+/** 관리자 전용 이메일 로그인(/admin). 계정은 Supabase 대시보드에서만 만든다 — 사이트에 가입 화면은 없다 */
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+/** 관리자 화면에서 로그아웃. 이 기기의 냉장고(비로그인 데이터)는 그대로 둔다 */
+export async function signOutAdmin(): Promise<void> {
+  await supabase.auth.signOut({ scope: 'local' });
+}
+
 /** 로그인 직후 한 번: 14세 확인을 저장 */
 export async function recordAgeConfirmation(userId: string): Promise<void> {
   if (sessionStorage.getItem(AGE_FLAG) !== '1') return;

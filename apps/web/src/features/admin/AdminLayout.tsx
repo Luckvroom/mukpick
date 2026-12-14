@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { Suspense } from 'react';
+import { Suspense, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import { signInWithPassword, signOutAdmin } from '../../data/auth';
 import { useSession } from '../../data/session';
 import { AdminProvider } from './AdminContext';
 import { supabaseAdminApi, type AdminApi } from './adminApi';
@@ -22,21 +23,50 @@ function Usage({ api }: { api: AdminApi }) {
   return <><UsageBanner usage={q.data} /><UsageLine usage={q.data} /></>;
 }
 
-export function AdminLayout({ api = defaultApi }: { api?: AdminApi }) {
-  const { profile, loading } = useSession();
+type SignIn = (email: string, password: string) => Promise<void>;
+
+/** 일반 로그인(카카오·구글)이 꺼져 있어도 관리자는 들어올 수 있게, /admin 에만 이메일 로그인을 둔다 */
+function AdminLogin({ signIn }: { signIn: SignIn }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setError('');
+    try { await signIn(email.trim(), password); } catch { setError('이메일이나 비밀번호가 맞지 않아요.'); } finally { setBusy(false); }
+  };
+  return (
+    <section className={styles.page}>
+      <h1>관리자 로그인</h1>
+      <form className={`${styles.form} ${styles.login}`} onSubmit={submit}>
+        <label>이메일<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label>비밀번호<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        <button type="submit" className={`${styles.btn} ${styles.primary}`} disabled={busy}>로그인</button>
+        {error && <p role="alert" className={styles.msg}>{error}</p>}
+      </form>
+      <Link to="/">홈으로</Link>
+    </section>
+  );
+}
+
+export function AdminLayout({ api = defaultApi, signIn = signInWithPassword, signOut = signOutAdmin }: { api?: AdminApi; signIn?: SignIn; signOut?: () => Promise<void> }) {
+  const { session, profile, loading } = useSession();
   if (loading) return <p>불러오는 중</p>;
+  if (!session) return <AdminLogin signIn={signIn} />;
+  const logout = <button type="button" className={styles.btn} onClick={() => { void signOut(); }}>로그아웃</button>;
   if (profile?.role !== 'admin') {
     return (
       <section className={styles.page}>
         <h1>관리자만 볼 수 있어요</h1>
-        <Link to="/">홈으로</Link>
+        <div className={styles.bar}><Link to="/">홈으로</Link>{logout}</div>
       </section>
     );
   }
   return (
     <AdminProvider api={api}>
       <section className={styles.page}>
-        <h1>카탈로그 관리</h1>
+        <div className={styles.bar}><h1>카탈로그 관리</h1>{logout}</div>
         <Usage api={api} />
         <nav aria-label="관리 메뉴" className={styles.nav}>
           {SECTIONS.map((s) => <NavLink key={s.to} to={s.to} end={s.end} className={({ isActive }) => (isActive ? styles.on : undefined)}>{s.label}</NavLink>)}

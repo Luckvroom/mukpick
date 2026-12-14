@@ -28,3 +28,4 @@
 .msg[role="alert"] { color: var(--tomato); }
 .msg[role="status"] { color: var(--herb); }
 .hint { color: var(--muted); font-size: .88rem; }
+.login { max-width: 360px; }
