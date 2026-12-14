@@ -46,3 +46,17 @@ test('normal user cannot save', async () => {
   await expect(api.saveDish(NEW())).rejects.toThrow();
   await expect(api.usage()).rejects.toThrow();
 });
+
+test('admin saves a coupang link and the catalog exports it', async () => {
+  const api = supabaseAdminApi(await signedIn('admin'));
+  const pa = (await api.load()).ingredients.find((i) => i.name === '대파')!;
+  const input = { id: pa.id, name: pa.name, groupId: pa.groupId, shape: pa.shape, color: pa.color, kcalPer100g: pa.kcalPer100g, isStaple: pa.isStaple, isActive: pa.isActive };
+  try {
+    await api.saveIngredient({ ...input, buyUrl: 'https://link.coupang.com/a/abc' });
+    expect((await api.load()).ingredients.find((i) => i.id === pa.id)!.buyUrl).toBe('https://link.coupang.com/a/abc');
+    await expect(api.saveIngredient({ ...input, buyUrl: 'https://www.coupang.com/vp/products/1' })).rejects.toBeTruthy();
+  } finally {
+    await api.saveIngredient({ ...input, buyUrl: null });
+  }
+  expect((await api.load()).ingredients.find((i) => i.id === pa.id)).not.toHaveProperty('buyUrl');
+});

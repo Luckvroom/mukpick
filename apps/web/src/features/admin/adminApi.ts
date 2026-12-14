@@ -10,6 +10,8 @@ export interface DishInput {
 export interface IngredientInput {
   id: string | null; name: string; groupId: string; shape: ShapeKind; color: string; kcalPer100g: number | null;
   isStaple: boolean; isActive: boolean;
+  /** 쿠팡 파트너스 링크. 없으면 null */
+  buyUrl: string | null;
 }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
 
@@ -50,7 +52,7 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
     async saveIngredient(i) {
       const row: Database['public']['Tables']['ingredients']['Insert'] = {
         ...(i.id ? { id: i.id } : {}), name: i.name, group_id: i.groupId, shape: i.shape, color: i.color,
-        kcal_per_100g: i.kcalPer100g, is_staple: i.isStaple, is_active: i.isActive, updated_at: new Date().toISOString(),
+        kcal_per_100g: i.kcalPer100g, is_staple: i.isStaple, is_active: i.isActive, buy_url: i.buyUrl, updated_at: new Date().toISOString(),
       };
       return must(await client.from('ingredients').upsert(row).select('id').single()).id;
     },

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { Ingredient, ShapeKind } from '../../domain/types';
+import { normalizeBuyUrl } from '../../domain/buyLink';
 import { SHAPE_KINDS } from '../../shapes/kinds';
 import { Shape } from '../../shapes/Shape';
 import { SaveMessage, useAdminApi, useAdminCatalog, useSaver } from './AdminContext';
@@ -8,19 +9,23 @@ import styles from './admin.module.css';
 
 const toInput = (i: Ingredient): IngredientInput => ({
   id: i.id, name: i.name, groupId: i.groupId, shape: i.shape, color: i.color, kcalPer100g: i.kcalPer100g, isStaple: i.isStaple, isActive: i.isActive,
+  buyUrl: i.buyUrl ?? null,
 });
 
 function IngredientForm({ initial, onSave, onCancel }: { initial: IngredientInput; onSave(i: IngredientInput): void; onCancel(): void }) {
   const catalog = useAdminCatalog();
   const [v, setV] = useState(initial);
   const [error, setError] = useState('');
+  const [buyUrl, setBuyUrl] = useState(initial.buyUrl ?? '');
   const set = (p: Partial<IngredientInput>) => setV((x) => ({ ...x, ...p }));
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const name = v.name.trim();
     if (name.length < 1 || name.length > 12) { setError('이름은 1~12자로 적어 주세요.'); return; }
+    const link = normalizeBuyUrl(buyUrl);
+    if (link === 'invalid') { setError('쿠팡 파트너스 링크(https://link.coupang.com/…)만 넣을 수 있어요.'); return; }
     setError('');
-    onSave({ ...v, name });
+    onSave({ ...v, name, buyUrl: link });
   };
   return (
     <form className={styles.form} aria-label="재료 편집" onSubmit={submit} noValidate>
@@ -38,6 +43,7 @@ function IngredientForm({ initial, onSave, onCancel }: { initial: IngredientInpu
         </label>
         <label>색<input type="color" value={v.color} onChange={(e) => set({ color: e.target.value.toUpperCase() })} /></label>
         <label>100g당 kcal<input type="number" min={0} value={v.kcalPer100g ?? ''} onChange={(e) => set({ kcalPer100g: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) })} /></label>
+        <label>쿠팡 링크<input type="url" inputMode="url" placeholder="https://link.coupang.com/a/…" value={buyUrl} onChange={(e) => setBuyUrl(e.target.value)} /></label>
         <label className={styles.inline}><input type="checkbox" checked={v.isStaple} onChange={(e) => set({ isStaple: e.target.checked })} />기본 양념(검색에서 제외)</label>
         <label className={styles.inline}><input type="checkbox" checked={v.isActive} onChange={(e) => set({ isActive: e.target.checked })} />사용</label>
         <Shape kind={v.shape} color={v.color} size={56} label={`${v.name || '새 재료'} 모양 미리보기`} />
@@ -57,7 +63,7 @@ export function IngredientsAdmin() {
   const { msg, setMsg, run } = useSaver();
   const [editing, setEditing] = useState<IngredientInput | null>(null);
   const groupName = new Map(catalog.groups.map((g) => [g.id, g.name]));
-  const fresh = (): IngredientInput => ({ id: null, name: '', groupId: catalog.groups[0]?.id ?? 'etc', shape: 'circle', color: '#F4C430', kcalPer100g: null, isStaple: false, isActive: true });
+  const fresh = (): IngredientInput => ({ id: null, name: '', groupId: catalog.groups[0]?.id ?? 'etc', shape: 'circle', color: '#F4C430', kcalPer100g: null, isStaple: false, isActive: true, buyUrl: null });
 
   return (
     <div>
@@ -72,13 +78,14 @@ export function IngredientsAdmin() {
       )}
       <div className={styles.tableWrap}>
         <table className={styles.table}>
-          <thead><tr><th>모양</th><th>이름</th><th>칸</th><th>100g당</th><th>상태</th><th /></tr></thead>
+          <thead><tr><th>모양</th><th>이름</th><th>칸</th><th>100g당</th><th>상태</th><th>쿠팡</th><th /></tr></thead>
           <tbody>
             {catalog.ingredients.map((i) => (
               <tr key={i.id} aria-label={i.name} className={i.isActive ? undefined : styles.off}>
                 <td><Shape kind={i.shape} color={i.color} size={30} /></td>
                 <td>{i.name}{i.isStaple ? ' (기본 양념)' : ''}</td><td>{groupName.get(i.groupId)}</td>
                 <td>{i.kcalPer100g == null ? '정보 없음' : `${i.kcalPer100g}kcal`}</td><td>{i.isActive ? '사용' : '숨김'}</td>
+                <td>{i.buyUrl ? '링크 있음' : ''}</td>
                 <td><button type="button" className={styles.btn} onClick={() => { setMsg(null); setEditing(toInput(i)); }}>수정</button></td>
               </tr>
             ))}
