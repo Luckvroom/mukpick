@@ -50,6 +50,7 @@ test('admin sees sections', async () => {
   expect(nav).toHaveTextContent('재료');
   expect(nav).toHaveTextContent('음식');
   expect(nav).toHaveTextContent('직접 입력 재료');
+  expect(nav).toHaveTextContent('숏츠');
 });
 
 test('usage banner shows at 400MB', () => {

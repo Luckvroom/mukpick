@@ -5,3 +5,4 @@ export { CustomStatsAdmin } from './CustomStatsAdmin';
 export { DayThemesAdmin } from './DayThemesAdmin';
 export { DishesAdmin } from './DishesAdmin';
 export { IngredientsAdmin } from './IngredientsAdmin';
+export { ShortsAdmin } from './ShortsAdmin';

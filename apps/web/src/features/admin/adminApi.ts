@@ -14,6 +14,11 @@ export interface IngredientInput {
   buyUrl: string | null;
 }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
+/** 매주 숏츠 한 편(관리자 컴퓨터의 mukpick_shorts/scripts/weekly.mjs 가 올린다) */
+export interface WeeklyShort {
+  weekStart: string; videoPath: string; title: string; description: string; hashtags: string;
+  dishes: { dayName: string; name: string; slug: string; kcal: number }[]; createdAt: string;
+}
 
 /** 관리자 화면이 서버와 주고받는 것. 권한은 서버(RLS·is_admin)가 막고, 화면은 그 결과만 보여 준다. */
 export interface AdminApi {
@@ -25,6 +30,10 @@ export interface AdminApi {
   deleteAlias(alias: string): Promise<void>;
   saveDayTheme(t: DayTheme): Promise<void>;
   customStats(): Promise<{ name: string; count: number }[]>;
+  /** 최근 것부터 */
+  weeklyShorts(): Promise<WeeklyShort[]>;
+  /** 비공개 저장소의 영상을 잠깐(1시간) 열 수 있는 주소. download 를 주면 그 이름으로 내려받는다 */
+  shortUrl(videoPath: string, download?: string): Promise<string>;
 }
 
 const must = <T>(r: { data: T; error: unknown }): NonNullable<T> => {
@@ -68,5 +77,17 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
     },
     customStats: async () => must(await client.from('custom_ingredient_stats').select('name, count')
       .order('count', { ascending: false }).limit(200)),
+    async weeklyShorts() {
+      const rows = must(await client.from('weekly_shorts').select('*').order('week_start', { ascending: false }).limit(20));
+      return rows.map((r) => ({
+        weekStart: r.week_start, videoPath: r.video_path, title: r.title, description: r.description, hashtags: r.hashtags,
+        dishes: (Array.isArray(r.dishes) ? r.dishes : []) as unknown as WeeklyShort['dishes'], createdAt: r.created_at,
+      }));
+    },
+    async shortUrl(videoPath, download) {
+      const r = await client.storage.from('shorts').createSignedUrl(videoPath, 3600, download ? { download } : undefined);
+      if (r.error) throw r.error;
+      return r.data.signedUrl;
+    },
   };
 }

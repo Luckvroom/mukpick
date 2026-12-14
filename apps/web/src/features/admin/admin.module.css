@@ -50,3 +50,21 @@
   .form { padding: 12px; }
   .grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* 매주 숏츠 */
+.shortCard { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; padding: 16px; margin: 14px 0; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+.shortVideo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 9 / 16; background: var(--frost); border-radius: 10px; overflow: hidden; }
+.shortVideo video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.shortInfo { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.shortInfo h3 { margin: 0; font-size: 1.15rem; }
+.shortDishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: .9rem; }
+.shortDishes b { display: inline-block; width: 1.6em; }
+.shortDishes span { color: var(--muted); margin-left: 4px; }
+.copyField { display: grid; gap: 4px; }
+.copyHead { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: .9rem; }
+.copyHead .btn { padding: 3px 10px; font-size: .82rem; }
+.copyField textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 2px solid var(--glass); border-radius: 8px; font: inherit; font-size: .88rem; resize: vertical; background: var(--inside); }
+@media (max-width: 640px) {
+  .shortCard { grid-template-columns: 1fr; }
+  .shortVideo { max-width: 260px; margin: 0 auto; width: 100%; }
+}

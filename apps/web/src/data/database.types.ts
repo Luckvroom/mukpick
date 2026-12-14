@@ -273,6 +273,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"weekly_shorts": {
+                  Row: {
+                    "created_at": string,"description": string,"dishes": NonNullable<Json>,"hashtags": string,"title": string,"video_path": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description": string,"dishes"?: NonNullable<Json>,"hashtags": string,"title": string,"video_path": string,"week_start": string
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string,"dishes"?: NonNullable<Json>,"hashtags"?: string,"title"?: string,"video_path"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
