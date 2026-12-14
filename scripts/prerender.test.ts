@@ -30,9 +30,9 @@ test('writes one page per active dish', () => {
 
 test('dish page has title, description, og and canonical', () => {
   const html = dishHtml('김치찌개');
-  expect(html).toContain('<title>김치찌개 레시피와 칼로리 | 먹픽</title>');
+  expect(html).toContain('<title>김치찌개 레시피 · 만드는 법과 칼로리 | 먹픽</title>');
   expect(html).toContain('<meta name="description" content="김치찌개 1인분 약 350kcal. 필요한 재료: 김치, 돼지고기, 두부, 대파, 양파." />');
-  expect(html).toContain('<meta property="og:title" content="김치찌개 레시피와 칼로리 | 먹픽" />');
+  expect(html).toContain('<meta property="og:title" content="김치찌개 레시피 · 만드는 법과 칼로리 | 먹픽" />');
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C" />`);
 });
 
@@ -80,7 +80,7 @@ test('writes one page per ingredient and per pair with enough dishes', () => {
 test('ingredient page lists its dishes with links, calories and what else is needed', () => {
   const html = withHtml('두부');
   const n = cat.dishes.filter((d) => d.keyIngredientIds.includes(cat.ingredients.find((i) => i.name === '두부')!.id)).length;
-  expect(html).toContain(`<title>두부로 만드는 요리 ${n}가지 | 먹픽</title>`);
+  expect(html).toContain(`<title>두부 요리 ${n}가지 · 간단 레시피 모음 | 먹픽</title>`);
   expect(html).toContain(`<h1>두부로 만드는 요리 ${n}가지</h1>`);
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80" />`);
   expect(html.match(/<meta name="description"/g)).toHaveLength(1);
@@ -172,6 +172,15 @@ test('site verification tag is on the home page and carried to dish pages', () =
   expect(withHtml('두부', dist)).toContain('naver-site-verification');
 });
 
+test('pair page title uses the words people search, 계란 for 달걀', () => {
+  const dist = run();
+  const pair = withPages(cat).find((p) => p.ingredients.length === 2 && p.ingredients.some((i) => i.name === '달걀'))!;
+  const html = withHtml(pair.slug, dist);
+  const words = pair.ingredients.map((i) => (i.name === '달걀' ? '계란' : i.name)).join(' ');
+  expect(html).toContain(`<title>${words} 요리 ${pair.dishes.length}가지 · 간단 레시피 모음 | 먹픽</title>`);
+  expect(html).toContain('<h1>' + pair.ingredients.map((i) => i.name).join(', '));
+});
+
 test('today page lists every dish by category and links the collections', () => {
   const html = readFileSync(join(run(), 'today.html'), 'utf8');
   expect(html).toContain('<title>오늘 뭐 먹지? 저녁·점심 메뉴 추천 뽑기 | 먹픽</title>');
@@ -187,7 +196,7 @@ test('list pages: one per collection, with dishes, calories and ingredients', ()
   expect(readdirSync(join(dist, 'list'))).toHaveLength(listCount);
   const html = readFileSync(join(dist, 'list', '300kcal-이하.html'), 'utf8');
   const col = collections(cat).find((x) => x.slug === '300kcal-이하')!;
-  expect(html).toContain(`<title>300kcal 이하 요리 ${col.dishes.length}가지 | 먹픽</title>`);
+  expect(html).toContain(`<title>300kcal 이하 요리 ${col.dishes.length}가지 · 레시피와 칼로리 | 먹픽</title>`);
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}" />`);
   expect(html).toContain('<h2><a href="/dish/%EB%AF%B8%EC%86%8C%EC%8B%9C%EB%A3%A8">미소시루</a></h2><p>일식, 1인분 약 50kcal, 밥 제외</p><p>재료: 된장, 두부, 대파</p>');
   expect(html).not.toContain('>김치찌개<');

@@ -28,6 +28,15 @@ export const TODAY_URL = `${SITE_ORIGIN}/today`;
 
 const ROOT = '<div id="root"></div>';
 
+// 검색 결과·탭에 나오는 제목은 사람들이 치는 말("두부 요리", "김치찌개 만드는 법")에 맞춘다.
+// 화면의 큰 제목(h1)과 링크 글은 그대로 둔다. '달걀' 은 '계란' 으로 더 많이 찾으므로 제목에서만 바꾼다
+const SEARCH_WORD: Record<string, string> = { 달걀: '계란' };
+const searchWord = (name: string) => SEARCH_WORD[name] ?? name;
+export const dishSearchTitle = (d: Dish) => `${d.name} 레시피 · 만드는 법과 칼로리 | 먹픽`;
+export const withSearchTitle = (p: WithPage) =>
+  `${p.ingredients.map((i) => searchWord(i.name)).join(' ')} 요리 ${p.dishes.length}가지 · 간단 레시피 모음 | 먹픽`;
+export const listSearchTitle = (c: Collection) => `${c.title} · 레시피와 칼로리 | 먹픽`;
+
 interface PageParts { title: string; desc: string; url: string; type: 'article' | 'website'; body: string; data: unknown }
 
 function renderPage(template: string, p: PageParts): string {
@@ -97,7 +106,7 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     ...(steps.length ? { recipeInstructions: steps.map((text) => ({ '@type': 'HowToStep', text })) } : {}),
   };
 
-  return renderPage(template, { title: `${dish.name} 레시피와 칼로리 | 먹픽`, desc, url: dishUrl(dish), type: 'article', body, data });
+  return renderPage(template, { title: dishSearchTitle(dish), desc, url: dishUrl(dish), type: 'article', body, data });
 }
 
 export function renderWithHtml(template: string, page: WithPage, c: Catalog): string {
@@ -126,7 +135,7 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
     '</article>',
   ].filter(Boolean).join('');
 
-  return renderPage(template, { title: `${title} | 먹픽`, desc, url: withUrl(page), type: 'website', body, data: itemList(title, page.dishes) });
+  return renderPage(template, { title: withSearchTitle(page), desc, url: withUrl(page), type: 'website', body, data: itemList(title, page.dishes) });
 }
 
 const itemList = (name: string, dishes: Dish[]) => ({
@@ -156,7 +165,7 @@ export function renderListHtml(template: string, col: Collection, c: Catalog): s
     '<p><a href="/today">오늘 뭐 먹지?</a> <a href="/">냉장고 재료로 찾기</a></p>',
     '</article>',
   ].join('');
-  return renderPage(template, { title: `${col.title} | 먹픽`, desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes) });
+  return renderPage(template, { title: listSearchTitle(col), desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes) });
 }
 
 /** "오늘 뭐 먹지"(/today). 뽑기는 앱이 뜬 뒤에 되므로, 본문에는 뽑히는 메뉴 전체를 구분별로 적어 둔다 */
