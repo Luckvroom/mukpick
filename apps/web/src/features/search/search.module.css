@@ -48,7 +48,7 @@
 .need { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .need li { font-size: .85rem; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink); }
 .need li.have { background: var(--glass); }
-.need li.miss { border-style: dashed; color: var(--tomato); border-color: var(--tomato); }
+.need li.miss { border-style: dashed; color: var(--tomato); border-color: var(--tomato); display: inline-flex; align-items: center; gap: 6px; }
 .meter { height: 12px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; margin-bottom: 4px; }
 .meter i { display: block; height: 100%; background: var(--herb); }
 .meterLabel { font-size: .82rem; color: var(--muted); margin-bottom: 10px; }

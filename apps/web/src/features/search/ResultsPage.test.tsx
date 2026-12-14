@@ -3,8 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { set } from 'idb-keyval';
 import { useLocation } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
+import { defaultCatalogDeps } from '../../data/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
 import { randomDishes } from '../../domain/randomDishes';
-import { byName, cat } from '../../test/catalog';
+import { byName, cat, cloneCat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { ResultsPage } from './ResultsPage';
 
@@ -140,4 +142,27 @@ test('rows have no save button while accounts are off', async () => {
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   await screen.findAllByRole('listitem', { name: /메뉴$/ });
   expect(screen.queryByRole('button', { name: /즐겨찾기$/ })).not.toBeInTheDocument();
+});
+
+test('missing ingredients in found menus get a coupang link and one notice', async () => {
+  const c = cloneCat();
+  for (const i of c.ingredients) if (i.name === '고추장' || i.name === '돼지고기') i.buyUrl = `https://link.coupang.com/a/${i.name}`;
+  await defaultCatalogDeps.cache.set(c);
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
+  const link = await within(jeyuk).findByRole('link', { name: '고추장 쿠팡에서 보기' });
+  expect(link).toHaveAttribute('href', 'https://link.coupang.com/a/고추장');
+  expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  expect(within(jeyuk).queryByRole('link', { name: '돼지고기 쿠팡에서 보기' })).toBeNull();
+  expect(screen.getAllByText(COUPANG_NOTICE)).toHaveLength(1);
+});
+
+test('no coupang links or notice in found menus without links', async () => {
+  await stock('돼지고기', '양파', '대파', '마늘');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  expect(screen.queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
+  expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
 });

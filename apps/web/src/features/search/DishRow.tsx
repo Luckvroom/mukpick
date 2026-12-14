@@ -3,6 +3,7 @@ import { useCatalog } from '../../data/catalog';
 import { recipeLinks } from '../../domain/links';
 import type { DishMatch } from '../../domain/match';
 import { Shape } from '../../shapes/Shape';
+import { BuyLink } from '../buy/BuyLink';
 import styles from './search.module.css';
 
 export interface FavoriteProps { isFavorite: boolean; onToggleFavorite(): void }
@@ -31,7 +32,15 @@ export function DishRow({ m, favorite }: { m: DishMatch; favorite?: FavoriteProp
           : <p className={styles.verdict}>{m.missIds.length}가지만 더 있으면 돼요</p>}
         <ul className={styles.need} aria-label="필요한 재료">
           {m.hitIds.map((id) => <li key={id} className={styles.have}>{nameOf(id)}</li>)}
-          {m.missIds.map((id) => <li key={id} className={styles.miss}>{nameOf(id)} 없음</li>)}
+          {m.missIds.map((id) => {
+            const url = ing.get(id)?.buyUrl;
+            return (
+              <li key={id} className={styles.miss}>
+                {nameOf(id)} 없음
+                {url && <BuyLink compact url={url} ingredientName={nameOf(id)} />}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className={styles.dishSide}>

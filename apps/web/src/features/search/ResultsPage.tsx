@@ -10,6 +10,7 @@ import { newSeed, parseSeed, randomDishes } from '../../domain/randomDishes';
 import type { CategoryId } from '../../domain/types';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
+import { CoupangNotice } from '../buy/BuyLink';
 import { DishRow } from './DishRow';
 import styles from './search.module.css';
 import { useSearch } from './useSearch';
@@ -19,6 +20,10 @@ function ResultsView({ summary, action, notice, empty, items, left, loadingMore,
   items: DishMatch[]; left: number; loadingMore?: boolean; onMore(): void;
 }) {
   const { favoriteFor } = useFavorites();
+  const { catalog } = useCatalog();
+  // 쿠팡 링크가 하나라도 보이면 목록 아래에 파트너스 고지를 한 번 붙인다
+  const buyable = new Set(catalog.ingredients.filter((i) => i.buyUrl).map((i) => i.id));
+  const showsBuyLink = items.some((m) => m.missIds.some((id) => buyable.has(id)));
   return (
     <section className={styles.results} aria-labelledby="results-title">
       <div className={styles.resultsHead}>
@@ -33,6 +38,7 @@ function ResultsView({ summary, action, notice, empty, items, left, loadingMore,
       {items.length === 0
         ? <p className={styles.noResult}>{empty}</p>
         : <ol className={styles.dishList}>{items.map((m) => <DishRow key={m.dish.id} m={m} favorite={ACCOUNT_ENABLED ? favoriteFor(m.dish.id) : undefined} />)}</ol>}
+      {showsBuyLink && <CoupangNotice />}
       {left > 0 && (
         <button className={styles.moreBtn} type="button" disabled={loadingMore} onClick={onMore}>
           메뉴 {Math.min(left, PAGE_SIZE)}개 더 보기
