@@ -1,8 +1,10 @@
 import { render, screen, within } from '@testing-library/react';
 import { cloneCat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
+import { MemoryRouter } from 'react-router-dom';
 import { PrivacyPage } from './PrivacyPage';
 import { SourcesPage, SourcesTable } from './SourcesPage';
+import { TermsPage } from './TermsPage';
 
 test('sources page credits MFDS', async () => {
   renderApp(<SourcesPage />, { route: '/sources' });
@@ -22,7 +24,14 @@ test('table marks each ingredient source', () => {
 test('privacy lists what is collected and when deleted', () => {
   render(<PrivacyPage />);
   const text = document.body.textContent ?? '';
-  for (const s of ['닉네임', '소셜 로그인 식별자', '탈퇴하면 바로 지워요', '만 14세 미만', 'Supabase', 'Cloudflare', 'Sentry', '{{문의 이메일}}']) {
+  for (const s of ['닉네임', '소셜 로그인 식별자', '탈퇴하면 바로 지워요', '만 14세 미만', 'Supabase', 'Cloudflare', 'Sentry', 'makshorts.ai@gmail.com']) {
     expect(text).toContain(s);
   }
+});
+
+test('terms have no sign-up section and give the contact email', () => {
+  render(<MemoryRouter><TermsPage /></MemoryRouter>);
+  expect(screen.queryByRole('heading', { name: '가입' })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'makshorts.ai@gmail.com' })).toHaveAttribute('href', 'mailto:makshorts.ai@gmail.com');
+  expect(document.body.textContent).not.toContain('{{');
 });

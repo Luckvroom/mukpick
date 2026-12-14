@@ -1,6 +1,5 @@
 import styles from './legal.module.css';
 
-// 출시 전 확인: {{문의 이메일}} 을 실제 문의처로 바꾼다.
 export function PrivacyPage() {
   return (
     <article className={styles.doc}>
@@ -34,7 +33,7 @@ export function PrivacyPage() {
       </ul>
 
       <h2>문의</h2>
-      <p>개인정보 관련 문의: {'{{문의 이메일}}'}</p>
+      <p>개인정보 관련 문의: <a href="mailto:makshorts.ai@gmail.com">makshorts.ai@gmail.com</a></p>
     </article>
   );
 }

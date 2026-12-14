@@ -87,5 +87,16 @@
 }
 @media (max-width: 520px) {
   .search { padding: 20px 16px 14px; }
-  .links a { font-size: .82rem; padding: 7px 6px; }
+  .results:first-child { margin-top: 4px; }
+  .resultsHead { row-gap: 6px; }
+  .resultsHead h2 { font-size: 1.5rem; }
+  .resultsHead p { order: 3; flex-basis: 100%; font-size: .9rem; }
+  .dish { grid-template-columns: 72px minmax(0, 1fr); gap: 12px 14px; align-items: start; }
+  .plate { width: 72px; height: 72px; padding: 10px; box-shadow: inset 0 0 0 5px var(--frost), inset 0 0 0 7px var(--glass); }
+  .plate svg { width: 20px; height: 20px; }
+  .dishMain h3 { font-size: 1.2rem; }
+  /* 첫 버튼은 한 줄을 다 쓰고, 나머지 둘은 반씩: 글자가 두 줄로 꺾이지 않게 */
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .links a { font-size: .85rem; padding: 8px 6px; white-space: nowrap; }
+  .links a:first-child { grid-column: 1 / -1; }
 }

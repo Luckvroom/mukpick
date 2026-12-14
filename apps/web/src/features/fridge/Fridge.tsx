@@ -23,7 +23,7 @@ export function Fridge({ fridge }: { fridge: FridgeApi }) {
           {shelves.map((s) => {
             const items = fridge.display.filter((d) => d.groupId === s.id);
             return (
-              <section key={s.id} className={styles.shelf} aria-label={s.name}>
+              <section key={s.id} className={`${styles.shelf} ${items.length === 0 ? styles.shelfIsEmpty : ''}`} aria-label={s.name}>
                 <div className={styles.shelfName}>{s.name}</div>
                 <div className={styles.shelfItems}>
                   {items.length === 0 && <span className={styles.shelfEmpty}>비어 있음</span>}
