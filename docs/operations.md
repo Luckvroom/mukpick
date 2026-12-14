@@ -55,7 +55,7 @@
 - 웹사이트: `npm run deploy:web` → 빌드해서 `https://mukpick-1n0.pages.dev` 에 올린다. 푸시만으로는 사이트가 바뀌지 않는다.
 - 미리 보기(staging): `npm run deploy:preview` → `https://main.mukpick-1n0.pages.dev`.
   운영 DB 를 쓰므로 DB 를 바꾸는 변경은 화면만 확인한다.
-- 운영 DB: `npx supabase db push`(연결된 프로젝트에 새 마이그레이션 적용). DB 를 먼저 올리고 웹사이트를 올린다.
+- 운영 DB: `npx supabase db push --remote`(연결된 프로젝트에 새 마이그레이션 적용. CLI 3.x 는 `--remote` 가 없으면 로컬 DB 를 대상으로 하고, 에이전트가 실행하면 `--yes` 도 필요하다). DB 를 먼저 올리고 웹사이트를 올린다.
   `v*` 태그를 푸시하면 `deploy.yml` 이 같은 마이그레이션을 해 주지만(`PROD_DB_URL` 비밀값 필요), 웹사이트는 올리지 않는다.
 - 미리보기 주소에서 e2e 한 번 더: `cd apps/web && BASE_URL=https://main.mukpick-1n0.pages.dev npm run test:e2e`.
 
