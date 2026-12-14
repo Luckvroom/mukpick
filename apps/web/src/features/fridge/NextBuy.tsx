@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { suggestNextBuy } from '../../domain/nextBuy';
 import { Shape } from '../../shapes/Shape';
+import { BuyLink, CoupangNotice } from '../buy/BuyLink';
 import styles from './fridge.module.css';
 
 const SHOWN_DISHES = 3;
@@ -29,10 +30,12 @@ export function NextBuy({ ingredientIds }: { ingredientIds: string[] }) {
                 ))}
                 {dishes.length > SHOWN_DISHES && ` 외 ${dishes.length - SHOWN_DISHES}개`}
               </p>
+              {i.buyUrl && <BuyLink url={i.buyUrl} ingredientName={i.name} />}
             </div>
           </li>
         ))}
       </ul>
+      {suggestions.some((s) => s.ingredient.buyUrl) && <CoupangNotice />}
     </section>
   );
 }

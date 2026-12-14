@@ -6,6 +6,7 @@ import { categoryCollection, collectionPath } from '../../domain/collections';
 import { recipeLinks } from '../../domain/links';
 import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
+import { BuyLink, CoupangNotice } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
 import styles from './dish.module.css';
@@ -32,6 +33,7 @@ function DishScreen() {
   const catName = catalog.categories.find((c) => c.id === dish.categoryId)?.name ?? '';
   const fav = favoriteFor(dish.id);
   const more = withPagesForDish(catalog, dish);
+  const allIngredientIds = [...dish.keyIngredientIds, ...dish.optionalIngredientIds];
   const list = categoryCollection(catalog, dish.categoryId);
 
   return (
@@ -42,7 +44,7 @@ function DishScreen() {
 
       <h2>재료</h2>
       <ul className={styles.ingredients} aria-label="재료">
-        {[...dish.keyIngredientIds, ...dish.optionalIngredientIds].map((id) => {
+        {allIngredientIds.map((id) => {
           const i = ing.get(id);
           if (!i) return null;
           const ok = have.has(id);
@@ -50,10 +52,12 @@ function DishScreen() {
             <li key={id} className={ok ? styles.have : styles.miss}>
               <Shape kind={i.shape} color={i.color} size={30} />
               <span>{ok ? i.name : `${i.name} 없음`}</span>
+              {!ok && i.buyUrl && <BuyLink compact url={i.buyUrl} ingredientName={i.name} />}
             </li>
           );
         })}
       </ul>
+      {allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl) && <CoupangNotice />}
 
       {dish.steps && dish.steps.length > 0 && (
         <>

@@ -1,5 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { defaultCatalogDeps } from '../../data/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { cloneCat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { FridgePage } from './FridgePage';
 
@@ -95,4 +98,28 @@ test('suggests one more ingredient once the fridge has something to build on', a
   const box = (await screen.findByRole('heading', { name: '하나만 더 있으면' })).closest('section')!;
   expect(within(box).getByText('대파')).toBeInTheDocument();
   expect(within(box).getByRole('link', { name: '미소시루' })).toHaveAttribute('href', `/dish/${encodeURIComponent('미소시루')}`);
+});
+
+const nextBuyBox = async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  await screen.findByRole('button', { name: /^양파, 100g당/ });
+  await user.type(screen.getByLabelText('재료 이름'), '된장{enter}');
+  await user.type(screen.getByLabelText('재료 이름'), '두부{enter}');
+  return (await screen.findByRole('heading', { name: '하나만 더 있으면' })).closest('section')!;
+};
+
+test('next buy shows a coupang link and the notice when the ingredient has one', async () => {
+  const c = cloneCat();
+  c.ingredients.find((i) => i.name === '대파')!.buyUrl = 'https://link.coupang.com/a/x';
+  await defaultCatalogDeps.cache.set(c);
+  const box = await nextBuyBox();
+  expect(await within(box).findByRole('link', { name: '대파 쿠팡에서 보기' })).toHaveAttribute('href', 'https://link.coupang.com/a/x');
+  expect(within(box).getByText(COUPANG_NOTICE)).toBeInTheDocument();
+});
+
+test('next buy shows no coupang link or notice without links', async () => {
+  const box = await nextBuyBox();
+  expect(within(box).queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
+  expect(within(box).queryByText(COUPANG_NOTICE)).toBeNull();
 });

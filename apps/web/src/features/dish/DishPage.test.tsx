@@ -1,7 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
-import { byName, dishByName } from '../../test/catalog';
+import { defaultCatalogDeps } from '../../data/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { byName, cloneCat, dishByName } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { DishPage } from './DishPage';
 
@@ -44,4 +46,23 @@ test('no save or share button', async () => {
   await screen.findByRole('heading', { level: 1, name: '김치찌개' });
   expect(screen.queryByRole('button', { name: /저장/ })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: '공유하기' })).not.toBeInTheDocument();
+});
+
+test('missing ingredients with a link get a coupang link and the notice', async () => {
+  const c = cloneCat();
+  for (const i of c.ingredients) if (i.name === '대파' || i.name === '돼지고기') i.buyUrl = `https://link.coupang.com/a/${i.name}`;
+  await defaultCatalogDeps.cache.set(c);
+  await localRepos().fridge.add({ kind: 'known', ingredientId: byName('대파').id, name: '대파', addedAt: '' });
+  at('김치찌개');
+  const list = await screen.findByRole('list', { name: '재료' });
+  expect(await within(list).findByRole('link', { name: '돼지고기 쿠팡에서 보기' })).toHaveTextContent(/^쿠팡$/);
+  expect(within(list).queryByRole('link', { name: '대파 쿠팡에서 보기' })).toBeNull();
+  expect(screen.getByText(COUPANG_NOTICE)).toBeInTheDocument();
+});
+
+test('no coupang links or notice without links', async () => {
+  at('김치찌개');
+  expect(await screen.findByRole('list', { name: '재료' })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
+  expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
 });
