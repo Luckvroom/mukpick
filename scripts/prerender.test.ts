@@ -135,6 +135,32 @@ test('dish page replaces the site description instead of adding a second one', (
   expect(html).toContain('<h1>김치찌개</h1>');
 });
 
+test('home page names the site for search and sharing', () => {
+  const real = readFileSync('apps/web/index.html', 'utf8');
+  expect(real).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/" />`);
+  expect(real).toContain(`<meta property="og:url" content="${SITE_ORIGIN}/" />`);
+  expect(real).toContain('<meta property="og:site_name" content="먹픽" />');
+  expect(real).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/icons/icon-512.png" />`);
+  const site = JSON.parse(real.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  expect(site).toMatchObject({ '@type': 'WebSite', name: '먹픽', alternateName: ['MukPick'], url: `${SITE_ORIGIN}/` });
+});
+
+test('other pages keep shared tags but not the home address or site data', () => {
+  const real = readFileSync('apps/web/index.html', 'utf8');
+  const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
+  writeFileSync(join(dist, 'index.html'), real);
+  prerender(dist, cat);
+  for (const html of [dishHtml('김치찌개', dist), withHtml('두부', dist)]) {
+    expect(html.match(/<link rel="canonical"/g)).toHaveLength(1);
+    expect(html.match(/<meta property="og:url"/g)).toHaveLength(1);
+    expect(html).not.toContain(`href="${SITE_ORIGIN}/" />`);
+    expect(html).not.toContain('"@type":"WebSite"');
+    expect(html).toContain('<meta property="og:site_name" content="먹픽" />');
+    expect(html).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/icons/icon-512.png" />`);
+  }
+  expect(ldOf(dishHtml('김치찌개', dist))['@type']).toBe('Recipe');
+});
+
 test('site verification tag is on the home page and carried to dish pages', () => {
   const real = readFileSync('apps/web/index.html', 'utf8');
   expect(real).toContain('<meta name="naver-site-verification" content="5467f6d84343313bc6ee710fab97fa8a5eca39bd" />');

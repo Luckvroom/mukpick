@@ -47,7 +47,9 @@ function renderPage(template: string, p: PageParts): string {
   const shell = `<div id="root"><header><a href="/">먹픽</a> 냉장고에 있는 걸로 뭐 해 먹지?</header><main>${p.body}</main></div>`;
   // 사이트 공통 설명은 빼고 페이지 설명 하나만 남긴다(둘이면 검색엔진이 공통 설명을 쓸 수 있다).
   // 바꿔 넣는 글에 '$' 가 있어도 그대로 들어가도록 함수로 넘긴다
+  // 첫 화면 전용 묶음(대표 주소·공유 제목·사이트 구조화 데이터)도 빼야 페이지마다 자기 주소 하나만 남는다
   return template
+    .replace(/[ \t]*<!-- home-head:[\s\S]*?<!-- \/home-head -->\r?\n?/, '')
     .replace(/[ \t]*<meta name="description"[^>]*>\r?\n?/, '')
     .replace(/<title>[\s\S]*?<\/title>/, () => head)
     .replace(ROOT, () => shell);
