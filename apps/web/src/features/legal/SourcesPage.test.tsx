@@ -21,17 +21,22 @@ test('table marks each ingredient source', () => {
   expect(within(second).getByText('추정값')).toBeInTheDocument();
 });
 
-test('privacy lists what is collected and when deleted', () => {
+test('privacy says no sign-up, what is kept on the device, and who processes data', () => {
   render(<PrivacyPage />);
   const text = document.body.textContent ?? '';
-  for (const s of ['닉네임', '소셜 로그인 식별자', '탈퇴하면 바로 지워요', '만 14세 미만', 'Supabase', 'Cloudflare', 'Sentry', 'makshorts.ai@gmail.com']) {
+  for (const s of ['회원가입이나 로그인 없이', '이 기기(브라우저)에만 저장', '누가 적었는지는 저장하지 않아요', 'Supabase', 'Cloudflare', 'Sentry', 'makshorts.ai@gmail.com']) {
     expect(text).toContain(s);
+  }
+  for (const s of ['닉네임', '소셜 로그인', '탈퇴', '만 14세', '계정']) {
+    expect(text).not.toContain(s);
   }
 });
 
 test('terms have no sign-up section and give the contact email', () => {
   render(<MemoryRouter><TermsPage /></MemoryRouter>);
   expect(screen.queryByRole('heading', { name: '가입' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: '탈퇴' })).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/로그인|탈퇴|내 정보/);
   expect(screen.getByRole('link', { name: 'makshorts.ai@gmail.com' })).toHaveAttribute('href', 'mailto:makshorts.ai@gmail.com');
   expect(document.body.textContent).not.toContain('{{');
 });
