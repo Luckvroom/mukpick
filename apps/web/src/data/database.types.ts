@@ -221,14 +221,14 @@ isOneToOne: false
                   ]
                 },"ingredients": {
                   Row: {
-                    "color": string,"group_id": string,"id": string,"is_active": boolean,"is_staple": boolean,"kcal_per_100g": number | null,"name": string,"nutrition_source": string,"shape": string,"sort": number,"updated_at": string
+                    "buy_url": string | null,"color": string,"group_id": string,"id": string,"is_active": boolean,"is_staple": boolean,"kcal_per_100g": number | null,"name": string,"nutrition_source": string,"shape": string,"sort": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "color": string,"group_id": string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name": string,"nutrition_source"?: string,"shape": string,"sort"?: number,"updated_at"?: string
+                    "buy_url"?: string | null,"color": string,"group_id": string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name": string,"nutrition_source"?: string,"shape": string,"sort"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "color"?: string,"group_id"?: string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name"?: string,"nutrition_source"?: string,"shape"?: string,"sort"?: number,"updated_at"?: string
+                    "buy_url"?: string | null,"color"?: string,"group_id"?: string,"id"?: string,"is_active"?: boolean,"is_staple"?: boolean,"kcal_per_100g"?: number | null,"name"?: string,"nutrition_source"?: string,"shape"?: string,"sort"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {

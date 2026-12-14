@@ -7,6 +7,8 @@ export interface IngredientGroup { id: string; name: string; sort: number }
 export interface Ingredient {
   id: string; name: string; groupId: string; shape: ShapeKind; color: string;
   kcalPer100g: number | null; nutritionSource: string; isStaple: boolean; isActive: boolean; sort: number;
+  /** 쿠팡 파트너스 링크. 관리자가 넣은 재료만 있다(앱 내장 카탈로그에는 없다) */
+  buyUrl?: string | null;
 }
 export interface Category { id: CategoryId; name: string; sort: number }
 export interface Dish {
