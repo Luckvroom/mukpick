@@ -70,6 +70,22 @@
   내용은 앱 내장 카탈로그(`apps/web/src/catalog.bundled.json`) 기준이라, 관리자 화면에서만 고친 내용은 이 페이지들에 나오지 않는다.
 - 재료 페이지는 재료 하나마다, 그리고 메뉴가 2개 이상 나오는 두 재료 조합마다 만든다(`apps/web/src/domain/withPages.ts`).
 
+## 쿠팡 파트너스 구매 링크와 방문 통계
+
+- 링크가 보이는 곳: 냉장고 "하나만 더 있으면"의 재료, 메뉴 페이지에서 냉장고에 없는 재료. 링크를 넣은 재료에만 보이고,
+  링크가 보이는 구역 아래에 파트너스 고지 문구가 함께 나온다. 검색 노출용 미리 만든 페이지에는 나오지 않는다.
+- 링크 만들기: 쿠팡 파트너스 → 링크 생성에서 재료에 맞는 상품(또는 검색 결과) 링크를 만든다. `https://link.coupang.com/…` 로
+  시작하는 단축 링크만 받는다(일반 쿠팡 상품 주소는 수수료가 안 붙어 DB 가 거부한다). 300자 이하.
+- 링크 넣기:
+  - 관리자 화면 → 재료 → 수정 → "쿠팡 링크". 비우고 저장하면 링크가 빠진다. (관리자 화면은 로그인이 필요해서
+    `ACCOUNT_ENABLED` 가 꺼져 있는 동안은 아래 방법을 쓴다.)
+  - Supabase 대시보드 → Table Editor → `ingredients` → 재료 줄의 `buy_url` 칸에 붙여 넣고 저장. 같은 규칙으로 검사하고,
+    저장하면 카탈로그 버전이 올라 사용자 화면에 반영된다.
+- 클릭·주문·수익은 쿠팡 파트너스 리포트에서 본다(먹픽은 클릭을 따로 세지 않는다).
+- 방문 통계: Cloudflare → Pages 프로젝트 `mukpick` → Metrics → Web Analytics 켜기. 켠 뒤 배포한 페이지에 통계 스크립트가
+  붙었는지 확인한다: `curl -s https://mukpick-1n0.pages.dev/ | grep cloudflareinsights`. 아무것도 안 나오면 Cloudflare →
+  Web Analytics 에서 사이트를 추가하고 안내된 스크립트를 `apps/web/index.html` 에 넣는다(보안 헤더는 이미 허용).
+
 ## 관리자 지정
 
 사이트에서 로그인을 한 번 한 뒤, Supabase → Authentication → Users 에서 내 계정의 User UID 를 복사해 SQL 편집기에서:
