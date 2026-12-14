@@ -11,6 +11,13 @@ test('opens the partners link in a new tab as a sponsored link', () => {
   expect(a).toHaveTextContent(/^쿠팡에서 보기$/);
 });
 
+test('marks the link as leaving the site with a decorative icon', () => {
+  render(<BuyLink url="https://link.coupang.com/a/x" ingredientName="대파" />);
+  const icon = screen.getByRole('link', { name: '대파 쿠팡에서 보기' }).querySelector('svg');
+  expect(icon).not.toBeNull();
+  expect(icon).toHaveAttribute('aria-hidden', 'true');
+});
+
 test('compact link shows a short label', () => {
   render(<BuyLink url="https://link.coupang.com/a/x" ingredientName="대파" compact />);
   expect(screen.getByRole('link', { name: '대파 쿠팡에서 보기' })).toHaveTextContent(/^쿠팡$/);

@@ -1,5 +1,14 @@
-.link { display: inline-block; margin-top: 6px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .85rem; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
-.link:hover { background: var(--ink); color: #fff; }
-.compact { margin-left: auto; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .8rem; padding: 2px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; }
-.compact:hover { background: var(--ink); color: #fff; }
+/* 쿠팡 구매 링크: 앱의 다른 버튼(남색 테두리 · 흰 바탕)과 섞이지 않게 빨간 바탕 + 흰 글자 + 바깥 링크 아이콘.
+   흰 글자 대비: --tomato 약 4.6:1, hover #B42B22 약 6.3:1 */
+.link, .compact {
+  display: inline-flex; align-items: center; gap: 4px;
+  text-decoration: none; color: #fff; font-weight: 700; white-space: nowrap;
+  background: var(--tomato); border: 2px solid var(--tomato); border-radius: 999px;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.link { margin-top: 6px; font-size: .85rem; padding: 4px 12px; }
+.compact { margin-left: auto; font-size: .8rem; padding: 2px 9px; border-width: 1.5px; }
+.link:hover, .compact:hover { background: #B42B22; border-color: #B42B22; }
+.link:focus-visible, .compact:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.icon { flex: none; font-size: .95em; }
 .notice { margin: 10px 0 0; color: var(--muted); font-size: .78rem; }
