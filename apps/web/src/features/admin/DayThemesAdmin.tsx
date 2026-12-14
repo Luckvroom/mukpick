@@ -23,10 +23,13 @@ function ThemeForm({ initial }: { initial: DayTheme }) {
         <label>{DAY[t.weekday]}요일 테마<input value={t.theme} onChange={(e) => set({ theme: e.target.value })} /></label>
         <label>최대 kcal<input type="number" min={0} value={t.maxKcal ?? ''} placeholder="제한 없음"
           onChange={(e) => set({ maxKcal: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) })} /></label>
+      </div>
+      <fieldset className={styles.checks}>
+        <legend>음식 구분</legend>
         {catalog.categories.map((c) => (
           <label key={c.id} className={styles.inline}><input type="checkbox" checked={t.categoryIds.includes(c.id)} onChange={() => toggle(c.id)} />{c.name}</label>
         ))}
-      </div>
+      </fieldset>
       <div className={styles.bar}><button type="submit" className={`${styles.btn} ${styles.primary}`}>저장</button><SaveMessage msg={msg} className={styles.msg} /></div>
     </form>
   );

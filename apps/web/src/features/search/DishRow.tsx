@@ -15,6 +15,7 @@ export function DishRow({ m, favorite }: { m: DishMatch; favorite?: FavoriteProp
   const total = m.hitIds.length + m.missIds.length;
   const pct = Math.round(m.ratio * 100);
   const nameOf = (id: string) => ing.get(id)?.name ?? '';
+  const detail = `/dish/${encodeURIComponent(m.dish.slug)}`;
 
   return (
     <li className={styles.dish} aria-label={`${m.dish.name} 메뉴`}>
@@ -23,10 +24,16 @@ export function DishRow({ m, favorite }: { m: DishMatch; favorite?: FavoriteProp
       </div>
       <div className={styles.dishMain}>
         <h3>
-          <Link to={`/dish/${encodeURIComponent(m.dish.slug)}`}>{m.dish.name}</Link>
+          <Link to={detail}>{m.dish.name}</Link>
           <span className={styles.kcal}>약 {m.dish.kcalPerServing}kcal</span>
         </h3>
-        <span className={styles.dishCat}>{catName}, 1인분 기준</span>
+        <div className={styles.meta}>
+          <span className={styles.dishCat}>{catName}, 1인분 기준</span>
+          <Link className={styles.detail} to={detail} aria-label={`${m.dish.name} 자세히 보기`}>
+            레시피·칼로리 자세히
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </Link>
+        </div>
         {m.missIds.length === 0
           ? <p className={`${styles.verdict} ${styles.ready}`}>지금 있는 재료로 만들 수 있어요</p>
           : <p className={styles.verdict}>{m.missIds.length}가지만 더 있으면 돼요</p>}

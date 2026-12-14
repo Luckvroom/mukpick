@@ -6,26 +6,47 @@
 .nav a { border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; color: var(--ink); text-decoration: none; font-weight: 700; }
 .nav a.on { background: var(--ink); color: #fff; }
 .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.bar h2 { margin: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.head h1 { margin: 4px 0; }
+.page h2 { font-size: 1.3rem; margin: 8px 0 10px; }
+.grid .wide { grid-column: span 2; }
+.addRow { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
 .tableWrap { overflow-x: auto; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
 .table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.table th, .table td { padding: 8px 10px; border-bottom: 1px solid var(--glass); text-align: left; vertical-align: middle; }
+.table th, .table td { padding: 6px 10px; white-space: nowrap; border-bottom: 1px solid var(--glass); text-align: left; vertical-align: middle; }
 .table th { background: var(--frost); font-weight: 800; }
+.table td:last-child { text-align: right; width: 1%; }
+.table .btn { padding: 4px 12px; font-size: .85rem; }
 .table tr.off td { color: var(--muted); }
 .form { border: 2px solid var(--ink); border-radius: 14px; padding: 16px; margin: 14px 0; background: var(--inside); display: grid; gap: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-.form label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
-.form label.inline { display: flex; align-items: center; gap: 6px; }
-.form input, .form select { padding: 8px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font: inherit; }
-.form input[type="checkbox"] { width: 18px; height: 18px; padding: 0; }
-.form input[type="color"] { padding: 2px; height: 38px; }
+.form label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; min-width: 0; align-content: start; }
+.form label.inline { display: flex; align-items: center; gap: 8px; }
+.checks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; border: 0; margin: 0; padding: 0; }
+.checks legend { font-weight: 700; font-size: .9rem; padding: 0; margin-bottom: 6px; }
+.addRow label { min-width: 180px; }
+.form input, .form select { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font: inherit; }
+.form input:not([type="checkbox"]), .form select, .addRow .btn { height: 42px; }
+.form input[type="checkbox"] { width: 18px; height: 18px; padding: 0; flex: none; margin: 0; }
+.form input[type="color"] { padding: 2px; height: 40px; cursor: pointer; }
 .btn { padding: 8px 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; }
 .primary { background: var(--ink); color: #fff; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { display: flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 4px 3px 12px; background: #fff; }
 .chips button { border: 0; border-radius: 999px; padding: 3px 9px; font-size: .8rem; font-weight: 700; background: var(--frost); }
 .chips button.key { background: var(--yolk); }
-.msg { min-height: 1.4em; font-weight: 700; }
+.msg { margin: 0 0 10px; font-weight: 700; }
+.msg:empty { margin: 0; }
+.form .msg, .bar .msg { margin: 0; }
 .msg[role="alert"] { color: var(--tomato); }
 .msg[role="status"] { color: var(--herb); }
-.hint { color: var(--muted); font-size: .88rem; }
+.hint { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+.form .hint { margin: 0 0 8px; }
 .login { max-width: 360px; }
+
+@media (max-width: 640px) {
+  .page h1 { font-size: 1.6rem; }
+  .form { padding: 12px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}

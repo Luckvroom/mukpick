@@ -66,7 +66,7 @@ export function AdminLayout({ api = defaultApi, signIn = signInWithPassword, sig
   return (
     <AdminProvider api={api}>
       <section className={styles.page}>
-        <div className={styles.bar}><h1>카탈로그 관리</h1>{logout}</div>
+        <div className={styles.head}><h1>카탈로그 관리</h1>{logout}</div>
         <Usage api={api} />
         <nav aria-label="관리 메뉴" className={styles.nav}>
           {SECTIONS.map((s) => <NavLink key={s.to} to={s.to} end={s.end} className={({ isActive }) => (isActive ? styles.on : undefined)}>{s.label}</NavLink>)}

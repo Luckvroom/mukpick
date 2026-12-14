@@ -62,6 +62,8 @@ function DishForm({ initial, onSave, onCancel }: { initial: DishInput; onSave(d:
         </label>
         <label>1인분 kcal<input type="number" min={0} value={d.kcalPerServing} onChange={(e) => set({ kcalPerServing: Math.max(0, Number(e.target.value) || 0) })} /></label>
         <label>kcal 메모<input value={d.kcalNote ?? ''} placeholder="예: 밥 제외" onChange={(e) => set({ kcalNote: e.target.value })} /></label>
+      </div>
+      <div className={styles.checks}>
         <label className={styles.inline}><input type="checkbox" checked={d.isActive} onChange={(e) => set({ isActive: e.target.checked })} />사용</label>
       </div>
       <div>
@@ -71,7 +73,7 @@ function DishForm({ initial, onSave, onCancel }: { initial: DishInput; onSave(d:
           {d.optionalIngredientIds.map((id) => chip(id, false))}
         </ul>
       </div>
-      <div className={styles.bar}>
+      <div className={styles.addRow}>
         <label>재료 추가
           <select value={pick} onChange={(e) => setPick(e.target.value)}>
             <option value="">재료 고르기</option>

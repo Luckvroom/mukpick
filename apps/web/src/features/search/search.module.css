@@ -43,6 +43,13 @@
 .dishMain h3 a:hover { text-decoration: underline; }
 .kcal { font-size: .9rem; font-weight: 700; color: var(--herb); margin-left: 8px; white-space: nowrap; }
 .dishCat { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.detail {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: .82rem; font-weight: 800; color: var(--ink); text-decoration: none;
+  padding: 2px 8px 2px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff;
+}
+.detail:hover { background: var(--ink); color: #fff; }
 .verdict { margin: 6px 0 10px; font-weight: 700; }
 .ready { color: var(--herb); }
 .need { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }

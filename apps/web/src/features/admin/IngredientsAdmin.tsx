@@ -43,7 +43,9 @@ function IngredientForm({ initial, onSave, onCancel }: { initial: IngredientInpu
         </label>
         <label>색<input type="color" value={v.color} onChange={(e) => set({ color: e.target.value.toUpperCase() })} /></label>
         <label>100g당 kcal<input type="number" min={0} value={v.kcalPer100g ?? ''} onChange={(e) => set({ kcalPer100g: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) })} /></label>
-        <label>쿠팡 링크<input type="url" inputMode="url" placeholder="https://link.coupang.com/a/…" value={buyUrl} onChange={(e) => setBuyUrl(e.target.value)} /></label>
+        <label className={styles.wide}>쿠팡 링크<input type="url" inputMode="url" placeholder="https://link.coupang.com/a/…" value={buyUrl} onChange={(e) => setBuyUrl(e.target.value)} /></label>
+      </div>
+      <div className={styles.checks}>
         <label className={styles.inline}><input type="checkbox" checked={v.isStaple} onChange={(e) => set({ isStaple: e.target.checked })} />기본 양념(검색에서 제외)</label>
         <label className={styles.inline}><input type="checkbox" checked={v.isActive} onChange={(e) => set({ isActive: e.target.checked })} />사용</label>
         <Shape kind={v.shape} color={v.color} size={56} label={`${v.name || '새 재료'} 모양 미리보기`} />
