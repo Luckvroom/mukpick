@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { findWithPage, relatedWithPages, withPath, withTitle } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
+import { BuyLink, CoupangNotice } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
 import styles from './with.module.css';
 
@@ -29,6 +30,9 @@ function WithScreen() {
   const own = new Set(page.ingredients.map((i) => i.id));
   const catName = (id: string) => catalog.categories.find((c) => c.id === id)?.name ?? '';
   const related = relatedWithPages(catalog, page);
+  const othersOf = (keyIds: string[]) => keyIds.filter((id) => !own.has(id)).map((id) => ing.get(id)).filter((i) => !!i);
+  // 더 필요한 재료 중 쿠팡 링크가 하나라도 보이면 목록 아래에 파트너스 고지를 한 번 붙인다
+  const anyBuy = page.dishes.some((d) => othersOf(d.keyIngredientIds).some((i) => i.buyUrl));
   const toAdd = page.ingredients.filter((i) => !fridge.has(i.id));
   const names = page.ingredients.map((i) => i.name).join(', ');
   const addAll = () => {
@@ -46,7 +50,7 @@ function WithScreen() {
 
       <ol className={styles.dishes} aria-label="메뉴">
         {page.dishes.map((d) => {
-          const others = d.keyIngredientIds.filter((id) => !own.has(id)).map((id) => ing.get(id)?.name).filter(Boolean);
+          const others = othersOf(d.keyIngredientIds);
           return (
             <li key={d.id}>
               <h2>
@@ -54,11 +58,27 @@ function WithScreen() {
                 <span className={styles.kcal}>약 {d.kcalPerServing}kcal</span>
               </h2>
               <p className={styles.meta}>{catName(d.categoryId)}, 1인분 기준</p>
-              <p className={styles.need}>{others.length ? `더 필요한 재료: ${others.join(', ')}` : '다른 재료 없이 만들 수 있어요'}</p>
+              {others.length
+                ? (
+                  <p className={styles.need}>
+                    더 필요한 재료:{' '}
+                    {others.map((i, n) => (
+                      <Fragment key={i.id}>
+                        <span className={styles.needItem}>
+                          {i.name}
+                          {i.buyUrl && <BuyLink compact url={i.buyUrl} ingredientName={i.name} />}
+                        </span>
+                        {n < others.length - 1 && ', '}
+                      </Fragment>
+                    ))}
+                  </p>
+                )
+                : <p className={styles.need}>다른 재료 없이 만들 수 있어요</p>}
             </li>
           );
         })}
       </ol>
+      {anyBuy && <CoupangNotice />}
 
       {related.length > 0 && (
         <>

@@ -9,7 +9,8 @@
 .dishes h2 a:hover { text-decoration: underline; }
 .kcal { font-size: .9rem; font-weight: 700; color: var(--herb); margin-left: 8px; white-space: nowrap; }
 .meta { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 600; }
-.need { margin: 6px 0 0; }
+.need { margin: 6px 0 0; line-height: 1.9; }
+.needItem { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .sub { font-size: 1.15rem; margin: 28px 0 10px; }
 .related { display: flex; flex-wrap: wrap; gap: 8px; }
 .related a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }

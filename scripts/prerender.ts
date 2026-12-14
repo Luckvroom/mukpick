@@ -9,7 +9,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { categoryCollection, collectionPath, collections, type Collection } from '../apps/web/src/domain/collections';
-import type { Catalog, Dish } from '../apps/web/src/domain/types';
+import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
+import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import {
   relatedWithPages, withPages, withPagesForDish, withParticle, withPath, withTitle, type WithPage,
 } from '../apps/web/src/domain/withPages';
@@ -64,6 +65,15 @@ function renderPage(template: string, p: PageParts): string {
     .replace(ROOT, () => shell);
 }
 
+// 쿠팡 파트너스 링크. 화면(BuyLink)과 같이 광고 링크로 알리고(sponsored), 링크가 있는 페이지에는 고지를 붙인다
+const buyHref = (i: Ingredient | undefined) => {
+  const url = i?.buyUrl ? normalizeBuyUrl(i.buyUrl) : null;
+  return url && url !== 'invalid' ? url : null;
+};
+const buyLink = (url: string) => `<a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기</a>`;
+const withBuy = (i: Ingredient) => { const url = buyHref(i); return url ? `${esc(i.name)} ${buyLink(url)}` : esc(i.name); };
+const NOTICE = `<p>${esc(COUPANG_NOTICE)}</p>`;
+
 const list = (tag: 'ul' | 'ol', items: string[]) => `<${tag}>${items.map((i) => `<li>${i}</li>`).join('')}</${tag}>`;
 const kcalLine = (d: Dish) => `1인분 약 ${d.kcalPerServing}kcal${d.kcalNote ? `, ${d.kcalNote}` : ''}`;
 
@@ -77,10 +87,9 @@ const listDesc = (col: Collection) =>
   `${col.title}: ${col.dishes.slice(0, 5).map((d) => d.name).join(', ')}${col.dishes.length > 5 ? ' 등' : ''}. 재료와 1인분 칼로리를 함께 볼 수 있어요.`;
 
 export function renderDishHtml(template: string, dish: Dish, c: Catalog): string {
-  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
-  const names = (ids: string[]) => ids.map((id) => nameOf.get(id)).filter((n): n is string => !!n);
-  const key = names(dish.keyIngredientIds);
-  const all = [...key, ...names(dish.optionalIngredientIds)];
+  const byId = new Map(c.ingredients.map((i) => [i.id, i]));
+  const ings = [...dish.keyIngredientIds, ...dish.optionalIngredientIds].map((id) => byId.get(id)).filter((i): i is Ingredient => !!i);
+  const all = ings.map((i) => i.name);
   const catName = c.categories.find((x) => x.id === dish.categoryId)?.name ?? '';
   const steps = dish.steps ?? [];
   const more = withPagesForDish(c, dish);
@@ -93,7 +102,8 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     `<h1>${esc(dish.name)}</h1>`,
     `<p>${esc(kcalLine(dish))}</p>`,
     '<h2>재료</h2>',
-    list('ul', all.map(esc)),
+    list('ul', ings.map(withBuy)),
+    ings.some((i) => buyHref(i)) && NOTICE,
     steps.length > 0 && `<h2>만드는 순서</h2>${list('ol', steps.map(esc))}`,
     more.length > 0 && `<h2>같은 재료로 만드는 다른 메뉴</h2>${list('ul', more.map((p) =>
       `<a href="${withPath(p.slug)}">${esc(`${p.slug}${withParticle(p.slug)} 만드는 요리 ${p.dishes.length}가지`)}</a>`))}`,
@@ -119,8 +129,9 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
 }
 
 export function renderWithHtml(template: string, page: WithPage, c: Catalog): string {
-  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
+  const byId = new Map(c.ingredients.map((i) => [i.id, i]));
   const own = new Set(page.ingredients.map((i) => i.id));
+  let anyBuy = false;
   const catName = (id: string) => c.categories.find((x) => x.id === id)?.name ?? '';
   const names = page.ingredients.map((i) => i.name);
   const title = withTitle(page);
@@ -133,11 +144,13 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
     `<h1>${esc(title)}</h1>`,
     '<p>더 필요한 재료와 1인분 칼로리를 함께 정리했어요. 메뉴를 누르면 만드는 순서를 볼 수 있어요.</p>',
     list('ol', page.dishes.map((d) => {
-      const others = d.keyIngredientIds.filter((id) => !own.has(id)).map((id) => nameOf.get(id)).filter((n): n is string => !!n);
+      const others = d.keyIngredientIds.filter((id) => !own.has(id)).map((id) => byId.get(id)).filter((i): i is Ingredient => !!i);
+      if (others.some((i) => buyHref(i))) anyBuy = true;
       return `<h2><a href="${dishPath(d)}">${esc(d.name)}</a></h2>`
         + `<p>${esc([catName(d.categoryId), kcalLine(d)].filter(Boolean).join(', '))}</p>`
-        + `<p>${esc(others.length ? `더 필요한 재료: ${others.join(', ')}` : '다른 재료 없이 만들 수 있어요')}</p>`;
+        + `<p>${others.length ? `더 필요한 재료: ${others.map(withBuy).join(', ')}` : '다른 재료 없이 만들 수 있어요'}</p>`;
     })),
+    anyBuy && NOTICE,
     related.length > 0 && `<h2>${page.ingredients.length === 1 ? '다른 재료와 함께' : '재료 하나씩 보기'}</h2>${list('ul', related.map((p) =>
       `<a href="${withPath(p.slug)}">${esc(withTitle(p))}</a>`))}`,
     '<p><a href="/">내 냉장고 재료로 찾기</a></p>',
@@ -236,9 +249,47 @@ export function prerender(dist: string, c: Catalog) {
   return { dishes: active.length, withPages: pages.length, lists: lists.length };
 }
 
+/** 운영 DB 의 지금 카탈로그(get_catalog). 관리자 화면에서 넣은 재료·메뉴·쿠팡 링크가 배포 때 페이지에 들어간다 */
+export async function fetchLiveCatalog(url: string, anonKey: string, fetchFn: typeof fetch = fetch): Promise<Catalog> {
+  const res = await fetchFn(`${url.replace(/\/$/, '')}/rest/v1/rpc/get_catalog`, {
+    method: 'POST',
+    headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  if (!res.ok) throw new Error(`운영 카탈로그를 받지 못했습니다 (HTTP ${res.status})`);
+  const c = await res.json() as Catalog;
+  // 반쯤 빈 응답으로 페이지가 사라지지 않게, 재료·메뉴가 있는지 확인한다
+  if (!Array.isArray(c?.ingredients) || !Array.isArray(c?.dishes) || c.ingredients.length === 0 || c.dishes.length === 0) {
+    throw new Error('운영 카탈로그가 비어 있습니다');
+  }
+  return c;
+}
+
+// 실행: tsx scripts/prerender.ts <dist> [--live]
+// --live: 배포용 빌드. apps/web 의 .env.production(.local) 에 있는 VITE_SUPABASE_URL·ANON_KEY 로 운영 카탈로그를 받는다.
+//         받지 못하면 예전 내용으로 배포되지 않게 빌드를 멈춘다.
+// 없으면: 앱에 묶인 카탈로그(테스트·e2e 용).
+async function main() {
+  const args = process.argv.slice(2);
+  const dist = args.find((x) => !x.startsWith('--')) ?? 'apps/web/dist';
+  let catalog: Catalog;
+  let source: string;
+  if (args.includes('--live')) {
+    const { loadEnv } = await import('vite');
+    const env = { ...loadEnv('production', process.cwd(), 'VITE_'), ...process.env };
+    if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) {
+      throw new Error('--live 에는 VITE_SUPABASE_URL 과 VITE_SUPABASE_ANON_KEY 가 필요합니다 (apps/web/.env.production.local)');
+    }
+    catalog = await fetchLiveCatalog(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY);
+    source = `live catalog v${catalog.version}`;
+  } else {
+    catalog = JSON.parse(readFileSync(new URL('../apps/web/src/catalog.bundled.json', import.meta.url), 'utf8')) as Catalog;
+    source = 'bundled catalog';
+  }
+  const n = prerender(dist, catalog);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today`);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const dist = process.argv[2] ?? 'apps/web/dist';
-  const catalogPath = new URL('../apps/web/src/catalog.bundled.json', import.meta.url);
-  const n = prerender(dist, JSON.parse(readFileSync(catalogPath, 'utf8')) as Catalog);
-  console.log(`prerendered ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today`);
+  main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });
 }

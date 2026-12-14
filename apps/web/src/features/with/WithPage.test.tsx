@@ -1,8 +1,10 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
+import { defaultCatalogDeps } from '../../data/catalog';
 import { localRepos } from '../../data/localRepos';
-import { byName } from '../../test/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { byName, cloneCat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { WithPage } from './WithPage';
 
@@ -13,7 +15,8 @@ test('lists dishes for one ingredient with what else is needed', async () => {
   expect(await screen.findByRole('heading', { level: 1, name: /^두부로 만드는 요리 \d+가지$/ })).toBeInTheDocument();
   const list = screen.getByRole('list', { name: '메뉴' });
   expect(within(list).getByRole('link', { name: '미소시루' })).toHaveAttribute('href', `/dish/${encodeURIComponent('미소시루')}`);
-  expect(within(list).getByText('더 필요한 재료: 된장, 대파')).toBeInTheDocument();
+  expect(within(list).getByRole('link', { name: '미소시루' }).closest('li')).toHaveTextContent('더 필요한 재료: 된장, 대파');
+  expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
   expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
 });
 
@@ -54,7 +57,7 @@ test('single page links to pair pages, pair page links back', async () => {
 test('an ingredient with one dish still gets a page', async () => {
   at('레몬');
   await screen.findByRole('heading', { level: 1, name: '레몬으로 만드는 요리 1가지' });
-  expect(screen.getByText('더 필요한 재료: 연어, 버터, 브로콜리')).toBeInTheDocument();
+  expect(screen.getByRole('list', { name: '메뉴' })).toHaveTextContent('더 필요한 재료: 연어, 버터, 브로콜리');
 });
 
 test('a dish made from this ingredient alone says so', async () => {
@@ -67,4 +70,17 @@ test('unknown ingredient shows not found', async () => {
   at('없는재료');
   expect(await screen.findByText('찾는 재료가 없어요')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '냉장고로 가기' })).toHaveAttribute('href', '/');
+});
+
+test('needed ingredients with a link get a coupang link and the notice', async () => {
+  const c = cloneCat();
+  for (const i of c.ingredients) if (i.name === '된장') i.buyUrl = 'https://link.coupang.com/a/doenjang';
+  await defaultCatalogDeps.cache.set(c);
+  at('두부');
+  const list = await screen.findByRole('list', { name: '메뉴' });
+  const links = await within(list).findAllByRole('link', { name: '된장 쿠팡에서 보기' });
+  expect(links[0]).toHaveAttribute('href', 'https://link.coupang.com/a/doenjang');
+  expect(links[0]).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  expect(within(list).queryByRole('link', { name: '대파 쿠팡에서 보기' })).toBeNull();
+  expect(screen.getByText(COUPANG_NOTICE)).toBeInTheDocument();
 });

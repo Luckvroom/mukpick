@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import type { Catalog } from '../apps/web/src/domain/types';
 import { collections } from '../apps/web/src/domain/collections';
 import { withPages } from '../apps/web/src/domain/withPages';
-import { prerender, SITE_ORIGIN } from './prerender';
+import { COUPANG_NOTICE } from '../apps/web/src/domain/buyLink';
+import { fetchLiveCatalog, prerender, SITE_ORIGIN } from './prerender';
 
 const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as Catalog;
 const template = '<!doctype html><html lang="ko"><head><meta charset="UTF-8" /><title>먹픽 — 냉장고 재료로 메뉴 찾기</title></head><body><div id="root"></div></body></html>';
@@ -223,4 +224,52 @@ test('list pages: one per collection, with dishes, calories and ingredients', ()
 
 test('dish page links its category to the category list', () => {
   expect(dishHtml('김치찌개')).toContain(`<p><a href="/list/${encodeURIComponent('한식')}">한식</a></p>`);
+});
+
+// 쿠팡 링크: 관리자 화면에서 넣은 링크가 미리 만든 HTML 에도 들어가 검색으로 들어온 사람이 바로 볼 수 있다
+function withLinks(links: Record<string, string>): Catalog {
+  const c = structuredClone(cat);
+  for (const i of c.ingredients) if (links[i.name]) i.buyUrl = links[i.name];
+  return c;
+}
+const BUY = (url: string) => `<a href="${url}" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기</a>`;
+
+test('dish page links ingredients to coupang and shows the partners notice', () => {
+  const html = dishHtml('김치찌개', run(withLinks({ 두부: 'https://link.coupang.com/a/tofu' })));
+  expect(html).toContain(`<li>두부 ${BUY('https://link.coupang.com/a/tofu')}</li>`);
+  expect(html).toContain('<li>김치</li>');
+  expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
+});
+
+test('ingredient page links what else is needed to coupang and shows the notice', () => {
+  const html = withHtml('두부', run(withLinks({ 된장: 'https://link.coupang.com/a/doenjang' })));
+  expect(html).toContain(`더 필요한 재료: 된장 ${BUY('https://link.coupang.com/a/doenjang')}, 대파`);
+  expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
+});
+
+test('no coupang notice without links', () => {
+  const plain = run();
+  expect(dishHtml('김치찌개', plain)).not.toContain(COUPANG_NOTICE);
+  expect(withHtml('두부', plain)).not.toContain(COUPANG_NOTICE);
+});
+
+test('links that are not partners links are dropped', () => {
+  const html = dishHtml('김치찌개', run(withLinks({ 두부: 'https://evil.example/"><script>' })));
+  expect(html).toContain('<li>두부</li>');
+  expect(html).not.toContain('evil.example');
+  expect(html).not.toContain(COUPANG_NOTICE);
+});
+
+test('live catalog comes from get_catalog with the anon key', async () => {
+  const calls: [string, RequestInit][] = [];
+  const fake = (async (url: string, init: RequestInit) => { calls.push([url, init]); return new Response(JSON.stringify(cat)); }) as unknown as typeof fetch;
+  await expect(fetchLiveCatalog('https://x.supabase.co/', 'anon', fake)).resolves.toEqual(cat);
+  expect(calls[0][0]).toBe('https://x.supabase.co/rest/v1/rpc/get_catalog');
+  expect(calls[0][1]).toMatchObject({ method: 'POST', headers: { apikey: 'anon', Authorization: 'Bearer anon' } });
+});
+
+test('live catalog fails loudly on an error or an empty catalog', async () => {
+  const reply = (body: unknown, status = 200) => (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
+  await expect(fetchLiveCatalog('https://x', 'k', reply({}, 500))).rejects.toThrow('HTTP 500');
+  await expect(fetchLiveCatalog('https://x', 'k', reply({ ...cat, dishes: [] }))).rejects.toThrow('비어 있습니다');
 });

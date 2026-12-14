@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && tsx ../../scripts/prerender.ts dist",
+    "build": "tsc -b && vite build && tsx ../../scripts/prerender.ts dist --live",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run --exclude '**/*.int.test.ts' --exclude 'tests/**'",
