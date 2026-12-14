@@ -1,4 +1,4 @@
-// vite build 뒤에 검색 노출용 공개 페이지(음식별, 재료별)와 sitemap.xml 을 만든다.
+// vite build 뒤에 검색 노출용 공개 페이지(음식별, 재료별)와 sitemap.xml, rss.xml(네이버 RSS 제출용) 을 만든다.
 // 실행: tsx scripts/prerender.ts <dist 폴더>
 //
 // 페이지마다 제목·설명뿐 아니라 본문(재료, 만드는 순서, 메뉴 목록)도 HTML 에 넣는다.
@@ -67,6 +67,15 @@ function renderPage(template: string, p: PageParts): string {
 const list = (tag: 'ul' | 'ol', items: string[]) => `<${tag}>${items.map((i) => `<li>${i}</li>`).join('')}</${tag}>`;
 const kcalLine = (d: Dish) => `1인분 약 ${d.kcalPerServing}kcal${d.kcalNote ? `, ${d.kcalNote}` : ''}`;
 
+function dishDesc(dish: Dish, c: Catalog): string {
+  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
+  const key = dish.keyIngredientIds.map((id) => nameOf.get(id)).filter((n): n is string => !!n);
+  return `${dish.name} 1인분 약 ${dish.kcalPerServing}kcal. 필요한 재료: ${key.join(', ')}.`;
+}
+
+const listDesc = (col: Collection) =>
+  `${col.title}: ${col.dishes.slice(0, 5).map((d) => d.name).join(', ')}${col.dishes.length > 5 ? ' 등' : ''}. 재료와 1인분 칼로리를 함께 볼 수 있어요.`;
+
 export function renderDishHtml(template: string, dish: Dish, c: Catalog): string {
   const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
   const names = (ids: string[]) => ids.map((id) => nameOf.get(id)).filter((n): n is string => !!n);
@@ -76,7 +85,7 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
   const steps = dish.steps ?? [];
   const more = withPagesForDish(c, dish);
   const cats = categoryCollection(c, dish.categoryId);
-  const desc = `${dish.name} 1인분 약 ${dish.kcalPerServing}kcal. 필요한 재료: ${key.join(', ')}.`;
+  const desc = dishDesc(dish, c);
 
   const body = [
     '<article>',
@@ -151,8 +160,7 @@ const listLinks = (lists: Collection[]) => list('ul', lists.map((x) => `<a href=
 export function renderListHtml(template: string, col: Collection, c: Catalog): string {
   const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
   const catName = (id: string) => c.categories.find((x) => x.id === id)?.name ?? '';
-  const shown = col.dishes.slice(0, 5).map((d) => d.name).join(', ');
-  const desc = `${col.title}: ${shown}${col.dishes.length > 5 ? ' 등' : ''}. 재료와 1인분 칼로리를 함께 볼 수 있어요.`;
+  const desc = listDesc(col);
   const body = [
     '<article>',
     `<h1>${esc(col.title)}</h1>`,
@@ -196,6 +204,21 @@ export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Coll
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
+/** 네이버 서치어드바이저 'RSS 제출'용. 메뉴와 모음 페이지를 알린다(재료 페이지는 사이트맵으로 충분하다) */
+export function buildRss(c: Catalog, dishes: Dish[], lists: Collection[]): string {
+  const noSite = (t: string) => t.replace(/ \| 먹픽$/, '');
+  const item = (title: string, url: string, desc: string) =>
+    `<item><title>${esc(title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><description>${esc(desc)}</description></item>`;
+  const items = [
+    ...dishes.map((d) => item(noSite(dishSearchTitle(d)), dishUrl(d), dishDesc(d, c))),
+    ...lists.map((x) => item(noSite(listSearchTitle(x)), listUrl(x), listDesc(x))),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>`
+    + `<title>먹픽 — 냉장고 파먹기 레시피</title><link>${SITE_ORIGIN}/</link>`
+    + `<description>냉장고에 있는 재료로 만들 수 있는 메뉴와 레시피, 1인분 칼로리.</description><language>ko</language>\n`
+    + `${items.join('\n')}\n</channel></rss>\n`;
+}
+
 export function prerender(dist: string, c: Catalog) {
   const template = readFileSync(join(dist, 'index.html'), 'utf8');
   const active = c.dishes.filter((d) => d.isActive);
@@ -209,6 +232,7 @@ export function prerender(dist: string, c: Catalog) {
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists));
+  writeFileSync(join(dist, 'rss.xml'), buildRss(c, active, lists));
   return { dishes: active.length, withPages: pages.length, lists: lists.length };
 }
 

@@ -91,6 +91,22 @@ test('ingredient page lists its dishes with links, calories and what else is nee
   expect(ld.itemListElement).toHaveLength(n);
 });
 
+test('rss feed lists every dish and collection with title, link and description', () => {
+  const xml = readFileSync(join(run(), 'rss.xml'), 'utf8');
+  expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
+  expect(xml).toContain(`<link>${SITE_ORIGIN}/</link>`);
+  expect(xml).toContain('<language>ko</language>');
+  expect(xml.match(/<item>/g)).toHaveLength(dishCount + listCount);
+  const url = `${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C`;
+  expect(xml).toContain(`<item><title>김치찌개 레시피 · 만드는 법과 칼로리</title><link>${url}</link><guid isPermaLink="true">${url}</guid><description>김치찌개 1인분 약 350kcal. 필요한 재료: 김치, 돼지고기, 두부, 대파, 양파.</description></item>`);
+  expect(xml).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#)/);
+});
+
+test('home page points feed readers to the rss feed', () => {
+  expect(readFileSync('apps/web/index.html', 'utf8'))
+    .toContain('<link rel="alternate" type="application/rss+xml" title="먹픽" href="/rss.xml" />');
+});
+
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
   expect(xml.match(/<loc>/g)).toHaveLength(2 + listCount + dishCount + pageCount);
