@@ -2,7 +2,7 @@
 // 오늘 날짜로 메뉴 하나를 골라 구독한 모든 브라우저에 보내고, 더는 받을 수 없는 주소(404·410)는 지운다.
 // 필요한 값(GitHub 비밀): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY
 import { pathToFileURL } from 'node:url';
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 import type { Catalog, Dish } from '../apps/web/src/domain/types';
 import { fetchLiveCatalog } from './prerender';
 
@@ -107,7 +107,7 @@ function need(name: string): string {
 async function main() {
   const url = need('SUPABASE_URL');
   const key = need('SUPABASE_SERVICE_ROLE_KEY');
-  webpush.setVapidDetails(SITE, need('VAPID_PUBLIC_KEY'), need('VAPID_PRIVATE_KEY'));
+  setVapidDetails(SITE, need('VAPID_PUBLIC_KEY'), need('VAPID_PRIVATE_KEY'));
 
   const date = kstDate(new Date());
   const catalog = await fetchLiveCatalog(url, key);
@@ -115,7 +115,7 @@ async function main() {
   const subs = await fetchSubscriptions(url, key);
 
   const send: SendFn = async (s, body) => {
-    await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body,
+    await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body,
       { TTL: 3 * 60 * 60, urgency: 'normal', topic: 'dinner' });
   };
   const r = await sendAll(subs, payload, send);
