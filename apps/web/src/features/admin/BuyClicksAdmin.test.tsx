@@ -11,21 +11,36 @@ const setup = () => {
   return f;
 };
 
-test('shows totals by place and by ingredient for the last 30 days', async () => {
+test('shows a place review (ingredient + meal kit), ingredients and meal kits for the last 30 days', async () => {
   const f = setup();
-  expect(await screen.findByText('12', { selector: 'strong' })).toBeInTheDocument();
-  const places = screen.getByRole('table', { name: '화면별' });
-  const rows = within(places).getAllByRole('row').slice(1).map((r) => r.textContent);
-  expect(rows).toEqual(['찾은 메뉴542%', '요리 페이지433%', '장보기 목록325%']);
+  // 재료 12 + 밀키트 6
+  expect(await screen.findByText('18', { selector: 'strong' })).toBeInTheDocument();
+  const review = within(screen.getByRole('table', { name: '자리 점검' })).getAllByRole('row').slice(1).map((r) => r.textContent);
+  expect(review.slice(0, 4)).toEqual(['메뉴 월드컵0633%잘 눌림: 키우기', '찾은 메뉴5028%잘 눌림: 키우기', '요리 페이지4022%보통', '장보기 목록3017%보통']);
+  expect(review).toHaveLength(8);
+  expect(review.at(-1)).toMatch(/0%?안 눌림: 정리 후보$/);
   const ings = within(screen.getByRole('table', { name: '재료별' })).getAllByRole('row').slice(1).map((r) => r.textContent);
-  expect(ings).toEqual(['양파867%', '대파433%']);
+  expect(ings).toEqual(['양파844%', '대파422%']);
+  const kits = within(screen.getByRole('table', { name: '밀키트별' })).getAllByRole('row').slice(1).map((r) => r.textContent);
+  expect(kits).toEqual([`${f.catalog.dishes[0].name}633%`]);
+  expect(screen.getByText(/2026-12-01부터/)).toBeInTheDocument();
   expect(f.calls.find((c) => c.name === 'buyClicks')?.args).toEqual([30]);
+  expect(f.calls.find((c) => c.name === 'kitClicks')?.args).toEqual([30]);
+});
+
+test('with too few days it keeps collecting instead of judging', async () => {
+  const f = fakeAdminApi({ clicksSince: async () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10) });
+  renderApp(<AdminProvider api={f.api}><BuyClicksAdmin /></AdminProvider>, { auth: userAuth({ role: 'admin' }), route: '/admin/clicks' });
+  await screen.findByText('18', { selector: 'strong' });
+  const review = within(screen.getByRole('table', { name: '자리 점검' })).getAllByRole('row').slice(1).map((r) => r.textContent);
+  expect(review.every((r) => r?.endsWith('모으는 중'))).toBe(true);
+  expect(screen.getByText(/1일째 쌓이고 있어요/)).toHaveTextContent('14일치 이상 쌓이면 자리 점검 결과가 나와요');
 });
 
 test('switching the period asks again', async () => {
   const f = setup();
   const user = userEvent.setup();
-  await screen.findByText('12', { selector: 'strong' });
+  await screen.findByText('18', { selector: 'strong' });
   await user.click(screen.getByRole('button', { name: '최근 7일' }));
   expect(await screen.findByText('2', { selector: 'strong' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: '최근 7일' })).toHaveAttribute('aria-pressed', 'true');
@@ -33,7 +48,7 @@ test('switching the period asks again', async () => {
 });
 
 test('says so when nothing was clicked yet', async () => {
-  const f = fakeAdminApi({ buyClicks: async () => [] });
+  const f = fakeAdminApi({ buyClicks: async () => [], kitClicks: async () => [] });
   renderApp(<AdminProvider api={f.api}><BuyClicksAdmin /></AdminProvider>, { auth: userAuth({ role: 'admin' }), route: '/admin/clicks' });
   expect(await screen.findByText('이 기간에는 아직 눌린 적이 없어요.')).toBeInTheDocument();
 });

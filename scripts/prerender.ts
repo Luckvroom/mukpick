@@ -75,6 +75,12 @@ const buyHref = (i: Ingredient | undefined) => {
 const buyLink = (url: string) => `<a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기</a>`;
 const withBuy = (i: Ingredient) => { const url = buyHref(i); return url ? `${esc(i.name)} ${buyLink(url)}` : esc(i.name); };
 const NOTICE = `<p>${esc(COUPANG_NOTICE)}</p>`;
+// 메뉴 밀키트 링크(있을 때만)
+const kitHref = (d: Dish) => {
+  const url = d.kitUrl ? normalizeBuyUrl(d.kitUrl) : null;
+  return url && url !== 'invalid' ? url : null;
+};
+const kitLine = (d: Dish) => { const url = kitHref(d); return url ? `<p>밀키트로 한 번에: <a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer">${esc(d.name)} 밀키트 보기</a></p>` : ''; };
 
 const list = (tag: 'ul' | 'ol', items: string[]) => `<${tag}>${items.map((i) => `<li>${i}</li>`).join('')}</${tag}>`;
 const kcalLine = (d: Dish) => `1인분 약 ${d.kcalPerServing}kcal${d.kcalNote ? `, ${d.kcalNote}` : ''}`;
@@ -105,7 +111,8 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     `<p>${esc(kcalLine(dish))}</p>`,
     '<h2>재료</h2>',
     list('ul', ings.map(withBuy)),
-    ings.some((i) => buyHref(i)) && NOTICE,
+    kitLine(dish),
+    (ings.some((i) => buyHref(i)) || kitHref(dish)) && NOTICE,
     steps.length > 0 && `<h2>만드는 순서</h2>${list('ol', steps.map(esc))}`,
     more.length > 0 && `<h2>같은 재료로 만드는 다른 메뉴</h2>${list('ul', more.map((p) =>
       `<a href="${withPath(p.slug)}">${esc(`${p.slug}${withParticle(p.slug)} 만드는 요리 ${p.dishes.length}가지`)}</a>`))}`,

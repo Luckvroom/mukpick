@@ -147,14 +147,14 @@ isOneToOne: false
                   ]
                 },"dishes": {
                   Row: {
-                    "category_id": string,"id": string,"is_active": boolean,"kcal_note": string | null,"kcal_per_serving": number,"name": string,"slug": string,"steps": Json | null,"updated_at": string
+                    "category_id": string,"id": string,"is_active": boolean,"kcal_note": string | null,"kcal_per_serving": number,"kit_url": string | null,"name": string,"slug": string,"steps": Json | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving": number,"name": string,"slug": string,"steps"?: Json | null,"updated_at"?: string
+                    "category_id": string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving": number,"kit_url"?: string | null,"name": string,"slug": string,"steps"?: Json | null,"updated_at"?: string
                   }
                   Update: {
-                    "category_id"?: string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving"?: number,"name"?: string,"slug"?: string,"steps"?: Json | null,"updated_at"?: string
+                    "category_id"?: string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving"?: number,"kit_url"?: string | null,"name"?: string,"slug"?: string,"steps"?: Json | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -259,6 +259,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"kit_clicks": {
+                  Row: {
+                    "count": number,"day": string,"dish_id": string,"place": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"day": string,"dish_id": string,"place": string
+                  }
+                  Update: {
+                    "count"?: number,"day"?: string,"dish_id"?: string,"place"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "kit_clicks_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "dishes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "age_confirmed_at": string | null,"created_at": string,"id": string,"nickname": string,"role": string
@@ -332,6 +352,14 @@ isOneToOne: false
               "clicks": number,"ingredient_id": string,"place": string
             }[]
                            },
+"admin_clicks_since":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"admin_kit_clicks":
+{ Args: { "p_days"?: number }; Returns: {
+              "clicks": number,"dish_id": string,"place": string
+            }[]
+                           },
 "admin_save_dish":
 { Args: { "p_active": boolean,"p_category": string,"p_id"?: string,"p_kcal": number,"p_kcal_note"?: string,"p_key": (string)[],"p_name": string,"p_optional": (string)[],"p_slug": string }; Returns: string
                            },
@@ -345,6 +373,9 @@ isOneToOne: false
                            },
 "bump_custom_ingredient":
 { Args: { "name": string }; Returns: undefined
+                           },
+"bump_kit_click":
+{ Args: { "p_dish_id": string,"p_place": string }; Returns: undefined
                            },
 "dish_ratio":
 { Args: { "ingredient_ids": (string)[],"p_dish_id": string }; Returns: {

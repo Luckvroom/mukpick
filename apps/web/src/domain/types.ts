@@ -14,6 +14,8 @@ export interface Category { id: CategoryId; name: string; sort: number }
 export interface Dish {
   id: string; slug: string; name: string; categoryId: CategoryId; kcalPerServing: number;
   kcalNote: string | null; keyIngredientIds: string[]; optionalIngredientIds: string[]; steps: string[] | null; isActive: boolean;
+  /** 밀키트 쿠팡 파트너스 링크(있을 때만) */
+  kitUrl?: string | null;
 }
 export interface DayTheme { weekday: Weekday; name: string; theme: string; categoryIds: CategoryId[]; maxKcal: number | null }
 export interface Catalog {

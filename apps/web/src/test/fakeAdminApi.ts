@@ -16,6 +16,11 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
       for (const l of links) { const i = catalog.ingredients.find((x) => x.id === l.id); if (i) i.buyUrl = l.buyUrl; }
       catalog.version += 1;
     },
+    saveKitLinks: async (links) => {
+      calls.push({ name: 'saveKitLinks', args: [links] });
+      for (const l of links) { const d = catalog.dishes.find((x) => x.id === l.id); if (d) d.kitUrl = l.kitUrl; }
+      catalog.version += 1;
+    },
     saveAlias: rec('saveAlias', undefined),
     deleteAlias: rec('deleteAlias', undefined),
     saveDayTheme: rec('saveDayTheme', undefined),
@@ -31,6 +36,12 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
           { ingredientId: id('대파'), place: 'dish', clicks: 4 },
         ];
     },
+    kitClicks: async (days) => {
+      calls.push({ name: 'kitClicks', args: [days] });
+      const id = (n: string) => catalog.dishes.find((d) => d.name === n)!.id;
+      return days === 7 ? [] : [{ dishId: id(catalog.dishes[0].name), place: 'cup', clicks: 6 }];
+    },
+    clicksSince: async () => '2026-12-01',
     weeklyShorts: async () => [{
       weekStart: '2026-12-14', videoPath: '2026-12-14.mp4', title: '이번 주 냉장고 파먹기 식단 7가지 (12/14 – 12/20)',
       description: '냉장고에 있는 재료로 짜 본 이번 주 식단이에요.\n월 가볍게 시작 · 양배추 참치덮밥 (약 480kcal)',

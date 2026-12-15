@@ -19,3 +19,11 @@
 .missing li { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .missing li a { margin-left: 0; }
 .missing .notice { margin: 8px 0 6px; }
+
+/* 밀키트: 재료 링크 묶음 맨 위의 한 줄 */
+.kit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 0 0 10px; }
+.kit p { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kit strong { font-weight: 800; color: var(--ink); }
+.kit span { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.kit .link { margin-top: 0; }
+.separate { margin: 2px 0 8px; padding-top: 10px; border-top: 1px dashed var(--line, #d6d6d6); font-weight: 800; color: var(--ink); font-size: .9rem; }

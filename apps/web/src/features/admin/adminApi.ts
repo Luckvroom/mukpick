@@ -15,6 +15,8 @@ export interface IngredientInput {
 }
 /** 쿠팡 링크 클릭 합계(재료·화면별) */
 export interface BuyClickRow { ingredientId: string; place: string; clicks: number }
+/** 밀키트 링크 클릭 합계(메뉴·화면별) */
+export interface KitClickRow { dishId: string; place: string; clicks: number }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
 /** 매주 숏츠 한 편(관리자 컴퓨터의 mukpick_shorts/scripts/weekly.mjs 가 올린다) */
 export interface WeeklyShort {
@@ -30,12 +32,18 @@ export interface AdminApi {
   saveIngredient(i: IngredientInput): Promise<string>;
   /** 재료 여러 개의 쿠팡 링크만 바꾼다(한 번에 붙여 넣기) */
   saveBuyLinks(links: { id: string; buyUrl: string }[]): Promise<void>;
+  /** 메뉴 여러 개의 밀키트 링크만 바꾼다(null 이면 지움) */
+  saveKitLinks(links: { id: string; kitUrl: string | null }[]): Promise<void>;
   saveAlias(alias: string, ingredientId: string): Promise<void>;
   deleteAlias(alias: string): Promise<void>;
   saveDayTheme(t: DayTheme): Promise<void>;
   customStats(): Promise<{ name: string; count: number }[]>;
   /** 최근 days 일(1~180) 쿠팡 링크 클릭 합계 */
   buyClicks(days: number): Promise<BuyClickRow[]>;
+  /** 최근 days 일 밀키트 링크 클릭 합계 */
+  kitClicks(days: number): Promise<KitClickRow[]>;
+  /** 클릭이 처음 쌓인 날(YYYY-MM-DD). 아직 없으면 null */
+  clicksSince(): Promise<string | null>;
   /** 최근 것부터 */
   weeklyShorts(): Promise<WeeklyShort[]>;
   /** 비공개 저장소의 영상을 잠깐(1시간) 열 수 있는 주소. download 를 주면 그 이름으로 내려받는다 */
@@ -77,6 +85,9 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
         ok(await client.from('ingredients').update({ buy_url: l.buyUrl, updated_at: new Date().toISOString() }).eq('id', l.id));
       }
     },
+    async saveKitLinks(links) {
+      for (const l of links) ok(await client.from('dishes').update({ kit_url: l.kitUrl, updated_at: new Date().toISOString() }).eq('id', l.id));
+    },
     async saveAlias(alias, ingredientId) {
       ok(await client.from('ingredient_aliases').upsert({ alias, ingredient_id: ingredientId }));
     },
@@ -89,6 +100,13 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
     },
     buyClicks: async (days) => must(await client.rpc('admin_buy_clicks', { p_days: days }))
       .map((r) => ({ ingredientId: r.ingredient_id, place: r.place, clicks: Number(r.clicks) })),
+    kitClicks: async (days) => must(await client.rpc('admin_kit_clicks', { p_days: days }))
+      .map((r) => ({ dishId: r.dish_id, place: r.place, clicks: Number(r.clicks) })),
+    async clicksSince() {
+      const r = await client.rpc('admin_clicks_since');
+      if (r.error) throw r.error;
+      return r.data ?? null;
+    },
     customStats: async () => must(await client.from('custom_ingredient_stats').select('name, count')
       .order('count', { ascending: false }).limit(200)),
     async weeklyShorts() {

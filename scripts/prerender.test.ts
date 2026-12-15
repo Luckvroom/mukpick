@@ -242,6 +242,18 @@ test('dish page links ingredients to coupang and shows the partners notice', () 
   expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
 });
 
+test('dish page offers the meal kit link with the notice, and drops non-partners kit links', () => {
+  const c = structuredClone(cat);
+  c.dishes.find((d) => d.name === '김치찌개')!.kitUrl = 'https://link.coupang.com/a/kit';
+  c.dishes.find((d) => d.name === '된장찌개')!.kitUrl = 'https://evil.example/kit';
+  const html = dishHtml('김치찌개', run(c));
+  expect(html).toContain('<p>밀키트로 한 번에: <a href="https://link.coupang.com/a/kit" target="_blank" rel="sponsored noopener noreferrer">김치찌개 밀키트 보기</a></p>');
+  expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
+  const other = dishHtml('된장찌개', run(c));
+  expect(other).not.toContain('evil.example');
+  expect(other).not.toContain('밀키트');
+});
+
 test('ingredient page links what else is needed to coupang and shows the notice', () => {
   const html = withHtml('두부', run(withLinks({ 된장: 'https://link.coupang.com/a/doenjang' })));
   expect(html).toContain(`더 필요한 재료: 된장 ${BUY('https://link.coupang.com/a/doenjang')}, 대파`);

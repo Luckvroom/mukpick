@@ -60,3 +60,19 @@ test('admin saves a coupang link and the catalog exports it', async () => {
   }
   expect((await api.load()).ingredients.find((i) => i.id === pa.id)).not.toHaveProperty('buyUrl');
 });
+
+test('admin saves a meal kit link, the catalog exports it, and the click report starts', async () => {
+  const api = supabaseAdminApi(await signedIn('admin'));
+  const dish = (await api.load()).dishes.find((d) => d.name === '김치찌개')!;
+  try {
+    await api.saveKitLinks([{ id: dish.id, kitUrl: 'https://link.coupang.com/a/kimchikit' }]);
+    expect((await api.load()).dishes.find((d) => d.id === dish.id)!.kitUrl).toBe('https://link.coupang.com/a/kimchikit');
+    await expect(api.saveKitLinks([{ id: dish.id, kitUrl: 'https://www.coupang.com/vp/products/1' }])).rejects.toBeTruthy();
+    expect(Array.isArray(await api.kitClicks(30))).toBe(true);
+    const since = await api.clicksSince();
+    expect(since === null || /^\d{4}-\d{2}-\d{2}$/.test(since)).toBe(true);
+  } finally {
+    await api.saveKitLinks([{ id: dish.id, kitUrl: null }]);
+  }
+  expect((await api.load()).dishes.find((d) => d.id === dish.id)).not.toHaveProperty('kitUrl');
+});

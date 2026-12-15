@@ -51,7 +51,7 @@ function TodayScreen() {
             })}
           </ul>
           {have.size > 0 && <p className={styles.fridge}>냉장고에 재료 {hits}/{dish.keyIngredientIds.length}가지가 있어요.</p>}
-          <MissingBuyLinks place="today"
+          <MissingBuyLinks place="today" kit={dish}
             ingredients={dish.keyIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
           <div className={styles.actions}>
             <button type="button" className={styles.again} onClick={again}>다시 뽑기</button>
