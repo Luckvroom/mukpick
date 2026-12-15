@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { collectionPath, collections, pickDish } from '../../domain/collections';
+import { planPath, weekPlans } from '../../domain/plans';
 import type { CategoryId } from '../../domain/types';
 import { Shape } from '../../shapes/Shape';
 import { MissingBuyLinks } from '../buy/BuyLink';
@@ -66,6 +67,11 @@ function TodayScreen() {
       </Link>
 
       <DinnerAlert place="today" />
+
+      <h2 className={styles.sub}>일주일 식단</h2>
+      <div className={styles.lists}>
+        {weekPlans(catalog).map((p) => <Link key={p.slug} to={planPath(p.slug)}>{p.name}</Link>)}
+      </div>
 
       <h2 className={styles.sub}>모아 보기</h2>
       <div className={styles.lists}>

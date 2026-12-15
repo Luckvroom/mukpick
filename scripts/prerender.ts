@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { categoryCollection, collectionPath, collections, type Collection } from '../apps/web/src/domain/collections';
+import { planPath, weekPlans, type WeekPlan } from '../apps/web/src/domain/plans';
 import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import {
@@ -28,6 +29,7 @@ export const listUrl = (c: Collection) => `${SITE_ORIGIN}${collectionPath(c.slug
 export const TODAY_URL = `${SITE_ORIGIN}/today`;
 export const CUP_URL = `${SITE_ORIGIN}/cup`;
 export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
+export const planUrl = (p: WeekPlan) => `${SITE_ORIGIN}${planPath(p.slug)}`;
 
 const ROOT = '<div id="root"></div>';
 
@@ -39,6 +41,8 @@ export const dishSearchTitle = (d: Dish) => `${d.name} 레시피 · 만드는 �
 export const withSearchTitle = (p: WithPage) =>
   `${p.ingredients.map((i) => searchWord(i.name)).join(' ')} 요리 ${p.dishes.length}가지 · 간단 레시피 모음 | 먹픽`;
 export const listSearchTitle = (c: Collection) => `${c.title} · 레시피와 칼로리 | 먹픽`;
+// "다이어트 식단 일주일", "자취 일주일 식단" 처럼 찾는 말에 맞춘다
+export const planSearchTitle = (p: WeekPlan) => `${p.name}표 · 7일 저녁 메뉴와 장보기 목록 | 먹픽`;
 
 interface PageParts { title: string; desc: string; url: string; type: 'article' | 'website'; body: string; data: unknown }
 
@@ -198,6 +202,32 @@ export function renderListHtml(template: string, col: Collection, c: Catalog): s
   return renderPage(template, { title: listSearchTitle(col), desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes) });
 }
 
+const planLinks = (plans: WeekPlan[]) => list('ul', plans.map((x) => `<a href="${planPath(x.slug)}">${esc(x.name)}</a>`));
+
+/** 일주일 식단(/plan/다이어트-일주일-식단 …): 요일별 메뉴, 칼로리 합계, 장보기 목록(쿠팡), 밀키트 */
+export function renderPlanHtml(template: string, plan: WeekPlan, c: Catalog): string {
+  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
+  const kits = plan.kits.map((d) => ({ d, url: kitHref(d) })).filter((x): x is { d: Dish; url: string } => !!x.url);
+  const anyLink = plan.shopping.some((x) => buyHref(x.ingredient)) || kits.length > 0;
+  const body = [
+    '<article>',
+    `<h1>${esc(plan.title)}</h1>`,
+    `<p>${esc(plan.lead)}</p>`,
+    list('ol', plan.days.map(({ dayName, dish }) => `<h2>${esc(dayName)}요일 <a href="${dishPath(dish)}">${esc(dish.name)}</a></h2>`
+      + `<p>${esc(`약 ${dish.kcalPerServing}kcal, 재료: ${dish.keyIngredientIds.map((id) => nameOf.get(id)).filter(Boolean).join(', ')}`)}</p>`)),
+    `<p>${esc(`일주일 합계 약 ${plan.totalKcal.toLocaleString('ko-KR')}kcal, 하루 평균 약 ${plan.avgKcal}kcal (1인분, 저녁 기준)`)}</p>`,
+    `<h2>장보기 목록 ${plan.shopping.length}가지</h2>`,
+    list('ul', plan.shopping.map(({ ingredient, uses }) => `${withBuy(ingredient)} ${esc(`(${uses}번 써요)`)}`)),
+    kits.length > 0 && `<h2>밀키트로 한 번에</h2>${list('ul', kits.map(({ d, url }) => `${esc(d.name)} <a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer">밀키트 보기</a>`))}`,
+    anyLink && NOTICE,
+    '<h2>다른 일주일 식단</h2>',
+    planLinks(weekPlans(c).filter((x) => x.slug !== plan.slug)),
+    '<p><a href="/week">내 냉장고 재료로 이번 주 식단 짜기</a> <a href="/today">오늘 뭐 먹지?</a></p>',
+    '</article>',
+  ].filter(Boolean).join('');
+  return renderPage(template, { title: planSearchTitle(plan), desc: plan.lead, url: planUrl(plan), type: 'website', body, data: itemList(plan.title, plan.days.map((x) => x.dish)) });
+}
+
 /** "오늘 뭐 먹지"(/today). 뽑기는 앱이 뜬 뒤에 되므로, 본문에는 뽑히는 메뉴 전체를 구분별로 적어 둔다 */
 export function renderTodayHtml(template: string, c: Catalog): string {
   const lists = collections(c);
@@ -210,6 +240,8 @@ export function renderTodayHtml(template: string, c: Catalog): string {
     `<p>고민될 때 눌러 보세요. 메뉴 ${total}개 중에서 하나를 뽑아 드려요.</p>`,
     ...byCat.map((x) => `<h2><a href="${collectionPath(x.slug)}">${esc(x.title)}</a></h2>`
       + list('ul', x.dishes.map((d) => `<a href="${dishPath(d)}">${esc(d.name)}</a> ${esc(`약 ${d.kcalPerServing}kcal`)}`))),
+    '<h2>일주일 식단</h2>',
+    planLinks(weekPlans(c)),
     '<h2>모아 보기</h2>',
     listLinks(lists),
     '<p><a href="/">냉장고 재료로 찾기</a></p>',
@@ -258,19 +290,20 @@ export function renderShoppingHtml(template: string): string {
   });
 }
 
-export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = [], plans: WeekPlan[] = []): string {
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
 /** 네이버 서치어드바이저 'RSS 제출'용. 메뉴와 모음 페이지를 알린다(재료 페이지는 사이트맵으로 충분하다) */
-export function buildRss(c: Catalog, dishes: Dish[], lists: Collection[]): string {
+export function buildRss(c: Catalog, dishes: Dish[], lists: Collection[], plans: WeekPlan[] = []): string {
   const noSite = (t: string) => t.replace(/ \| 먹픽$/, '');
   const item = (title: string, url: string, desc: string) =>
     `<item><title>${esc(title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><description>${esc(desc)}</description></item>`;
   const items = [
     ...dishes.map((d) => item(noSite(dishSearchTitle(d)), dishUrl(d), dishDesc(d, c))),
     ...lists.map((x) => item(noSite(listSearchTitle(x)), listUrl(x), listDesc(x))),
+    ...plans.map((x) => item(noSite(planSearchTitle(x)), planUrl(x), x.lead)),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>`
     + `<title>먹픽 — 냉장고 파먹기 레시피</title><link>${SITE_ORIGIN}/</link>`
@@ -283,18 +316,21 @@ export function prerender(dist: string, c: Catalog) {
   const active = c.dishes.filter((d) => d.isActive);
   const pages = withPages(c);
   const lists = collections(c);
+  const plans = weekPlans(c);
   mkdirSync(join(dist, 'dish'), { recursive: true });
+  mkdirSync(join(dist, 'plan'), { recursive: true });
   mkdirSync(join(dist, 'with'), { recursive: true });
   mkdirSync(join(dist, 'list'), { recursive: true });
   for (const x of lists) writeFileSync(join(dist, 'list', `${x.slug}.html`), renderListHtml(template, x, c));
+  for (const x of plans) writeFileSync(join(dist, 'plan', `${x.slug}.html`), renderPlanHtml(template, x, c));
   writeFileSync(join(dist, 'today.html'), renderTodayHtml(template, c));
   writeFileSync(join(dist, 'cup.html'), renderCupHtml(template, c));
   writeFileSync(join(dist, 'shopping.html'), renderShoppingHtml(template));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
-  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists));
-  writeFileSync(join(dist, 'rss.xml'), buildRss(c, active, lists));
-  return { dishes: active.length, withPages: pages.length, lists: lists.length };
+  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists, plans));
+  writeFileSync(join(dist, 'rss.xml'), buildRss(c, active, lists, plans));
+  return { dishes: active.length, withPages: pages.length, lists: lists.length, plans: plans.length };
 }
 
 /** 운영 DB 의 지금 카탈로그(get_catalog). 관리자 화면에서 넣은 재료·메뉴·쿠팡 링크가 배포 때 페이지에 들어간다 */
@@ -335,7 +371,7 @@ async function main() {
     source = 'bundled catalog';
   }
   const n = prerender(dist, catalog);
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today, cup, shopping`);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

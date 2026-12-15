@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Catalog } from '../apps/web/src/domain/types';
 import { collections } from '../apps/web/src/domain/collections';
+import { weekPlans } from '../apps/web/src/domain/plans';
 import { withPages } from '../apps/web/src/domain/withPages';
 import { COUPANG_NOTICE } from '../apps/web/src/domain/buyLink';
 import { fetchLiveCatalog, prerender, SITE_ORIGIN } from './prerender';
@@ -12,6 +13,7 @@ const template = '<!doctype html><html lang="ko"><head><meta charset="UTF-8" /><
 const pageCount = withPages(cat).length;
 const dishCount = cat.dishes.length;
 const listCount = collections(cat).length;
+const planCount = weekPlans(cat).length;
 
 function run(c: Catalog = cat) {
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
@@ -97,7 +99,7 @@ test('rss feed lists every dish and collection with title, link and description'
   expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
   expect(xml).toContain(`<link>${SITE_ORIGIN}/</link>`);
   expect(xml).toContain('<language>ko</language>');
-  expect(xml.match(/<item>/g)).toHaveLength(dishCount + listCount);
+  expect(xml.match(/<item>/g)).toHaveLength(dishCount + listCount + planCount);
   const url = `${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C`;
   expect(xml).toContain(`<item><title>김치찌개 레시피 · 만드는 법과 칼로리</title><link>${url}</link><guid isPermaLink="true">${url}</guid><description>김치찌개 1인분 약 350kcal. 필요한 재료: 김치, 돼지고기, 두부, 대파, 양파.</description></item>`);
   expect(xml).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#)/);
@@ -110,7 +112,8 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(3 + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(3 + planCount + listCount + dishCount + pageCount);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/today</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/cup</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
@@ -303,3 +306,27 @@ test('shopping page has its own title for sharing', () => {
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/shopping" />`);
   expect(html).toContain('<h1>이번 주 장보기</h1>');
 });
+
+test('week plan pages: seven dinners, calorie total, shopping list with coupang links, kits and notice', () => {
+  const c = structuredClone(cat);
+  const plan = weekPlans(c).find((p) => p.slug === '자취-일주일-식단')!;
+  const first = plan.shopping[0].ingredient;
+  c.ingredients.find((i) => i.id === first.id)!.buyUrl = 'https://link.coupang.com/a/plan';
+  c.dishes.find((d) => d.id === plan.days[0].dish.id)!.kitUrl = 'https://link.coupang.com/a/plankit';
+  const dist = run(c);
+  expect(readdirSync(join(dist, 'plan')).sort()).toEqual(['다이어트-일주일-식단.html', '자취-일주일-식단.html']);
+  const html = readFileSync(join(dist, 'plan', '자취-일주일-식단.html'), 'utf8');
+  expect(html).toContain('<title>자취 일주일 식단표 · 7일 저녁 메뉴와 장보기 목록 | 먹픽</title>');
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/plan/${encodeURIComponent('자취-일주일-식단')}" />`);
+  for (const d of plan.days) expect(html).toContain(`<a href="/dish/${encodeURIComponent(d.dish.slug)}">${d.dish.name}</a>`);
+  expect(html).toContain(`<h2>장보기 목록 ${plan.shopping.length}가지</h2>`);
+  expect(html).toContain(`${first.name} <a href="https://link.coupang.com/a/plan" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기</a>`);
+  expect(html).toContain(`${plan.days[0].dish.name} <a href="https://link.coupang.com/a/plankit" target="_blank" rel="sponsored noopener noreferrer">밀키트 보기</a>`);
+  expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
+  expect(html).toContain(`<a href="/plan/${encodeURIComponent('다이어트-일주일-식단')}">다이어트 일주일 식단</a>`);
+  expect(ldOf(html).numberOfItems).toBe(7);
+  const today = readFileSync(join(dist, 'today.html'), 'utf8');
+  expect(today).toContain('<h2>일주일 식단</h2>');
+  // 링크가 없는 식단 페이지에는 고지가 없다
+  expect(readFileSync(join(run(), 'plan', '다이어트-일주일-식단.html'), 'utf8')).not.toContain(COUPANG_NOTICE);
+}, 30000);

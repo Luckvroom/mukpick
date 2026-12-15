@@ -20,6 +20,7 @@ const TodayPage = lazy(() => import('../features/today/TodayPage').then((m) => (
 const WithPage = lazy(() => import('../features/with/WithPage').then((m) => ({ default: m.WithPage })));
 const CupPage = lazy(() => import('../features/cup/CupPage').then((m) => ({ default: m.CupPage })));
 const ShoppingPage = lazy(() => import('../features/shopping/ShoppingPage').then((m) => ({ default: m.ShoppingPage })));
+const PlanPage = lazy(() => import('../features/plan/PlanPage').then((m) => ({ default: m.PlanPage })));
 const WeekPage = lazy(() => import('../features/week/WeekPage').then((m) => ({ default: m.WeekPage })));
 
 // 계정 기능이 꺼져 있으면 그 화면 대신 냉장고로 보낸다
@@ -48,6 +49,7 @@ export const routes: RouteObject[] = [
       { path: 'today', element: <TodayPage /> },
       { path: 'cup', element: <CupPage /> },
       { path: 'list/:slug', element: <ListPage /> },
+      { path: 'plan/:slug', element: <PlanPage /> },
       { path: 'week', element: <WeekPage /> },
       { path: 'shopping', element: <ShoppingPage /> },
       { path: 'favorites', element: account(<FavoritesPage />) },
