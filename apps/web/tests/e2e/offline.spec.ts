@@ -15,7 +15,7 @@ test('works offline after first visit', async ({ page, context }) => {
   await page.reload();
   await expect(page.getByRole('heading', { name: '내 냉장고' })).toBeVisible();
   await expect(page.getByRole('button', { name: '김치 빼기' })).toBeVisible();
-  await page.getByRole('button', { name: '메뉴 찾기' }).click();
+  await page.getByRole('button', { name: '메뉴 찾기', exact: true }).click();
   await expect(page.getByRole('listitem', { name: /메뉴$/ }).first().getByRole('heading')).toContainText('김치찌개');
   await expect(page.getByText('인터넷 연결이 없어 이 기기에서 찾았어요.')).toBeVisible();
 });

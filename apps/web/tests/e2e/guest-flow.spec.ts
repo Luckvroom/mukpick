@@ -4,7 +4,7 @@ import { fillFridge } from './helpers';
 test('guest flow: add ingredients, search, open recipe link', async ({ page }) => {
   await page.goto('/');
   await fillFridge(page);
-  await page.getByRole('button', { name: '메뉴 찾기' }).click();
+  await page.getByRole('button', { name: '메뉴 찾기', exact: true }).click();
   await expect(page).toHaveURL(/\/results\?cats=/);
   const first = page.getByRole('listitem', { name: /메뉴$/ }).first();
   await expect(first.getByRole('heading')).toContainText('김치찌개');
