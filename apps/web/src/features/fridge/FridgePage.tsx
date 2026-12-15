@@ -1,4 +1,6 @@
 import { useSession } from '../../data/session';
+import { DinnerAlert } from '../install/DinnerAlert';
+import { InstallCard } from '../install/InstallCard';
 import { CategoryPicker } from '../search/CategoryPicker';
 import { QuickSearch } from '../search/QuickSearch';
 import { WeekSection } from '../week/WeekPage';
@@ -16,6 +18,8 @@ function FridgeScreen() {
         <Fridge fridge={fridge} />
         <Pantry fridge={fridge} />
       </section>
+      <InstallCard />
+      <DinnerAlert place="home" />
       <NextBuy ingredientIds={fridge.ingredientIds} />
       <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
       <WeekSection />

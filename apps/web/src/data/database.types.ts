@@ -273,6 +273,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"p256dh": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"p256dh": string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"p256dh"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"weekly_picks": {
                   Row: {
                     "dish_id": string,"user_id": string,"week_start": string,"weekday": number
@@ -350,6 +364,15 @@ isOneToOne: false
 { Args: { "category_ids": (string)[],"ingredient_ids": (string)[],"lim"?: number,"off"?: number }; Returns: {
               "dish_id": string,"hit_ids": (string)[],"miss_ids": (string)[],"ratio": number,"total": number
             }[]
+                           },
+"push_endpoint_ok":
+{ Args: { "p_endpoint": string }; Returns: boolean
+                           },
+"push_subscribe":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_p256dh": string }; Returns: undefined
+                           },
+"push_unsubscribe":
+{ Args: { "p_endpoint": string }; Returns: undefined
                            },
 "weekly_plan":
 { Args: { "ingredient_ids": (string)[],"picks"?: Json,"seed": string,"week_start": string }; Returns: {
