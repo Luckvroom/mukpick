@@ -68,3 +68,11 @@ test('opened from the home screen shows nothing', () => {
     delete (navigator as { standalone?: boolean }).standalone;
   }
 });
+
+test('inside KakaoTalk the card offers to open Chrome', () => {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Linux; Android 17; SM-F766N; wv) AppleWebKit/537.36 Chrome/158.0 Mobile Safari/537.36 KAKAOTALK/26.10.1 (INAPP)');
+  cameBefore();
+  render(<InstallCard />);
+  expect(screen.getByRole('complementary', { name: '홈 화면에 추가' })).toHaveTextContent('크롬에서 열어 주세요');
+  expect(screen.getByRole('link', { name: '크롬에서 열기' }).getAttribute('href')).toMatch(/^kakaotalk:\/\/web\/openExternal\?url=/);
+});

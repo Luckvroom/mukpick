@@ -53,3 +53,23 @@ export function isIos(): boolean {
   const ua = navigator.userAgent;
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
+
+/** 카카오톡·네이버·인스타그램 같은 앱 안의 브라우저(알림을 받을 수 없고 홈 화면에 추가도 안 된다) */
+export function inAppBrowser(): 'kakao' | 'other' | null {
+  if (typeof navigator === 'undefined') return null;
+  const ua = navigator.userAgent;
+  if (/KAKAOTALK/i.test(ua)) return 'kakao';
+  if (/NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua)) return 'other';
+  return null;
+}
+
+/** 지금 화면을 바깥 브라우저(안드로이드는 크롬, 아이폰은 사파리)로 여는 주소. 열 방법이 없으면 null */
+export function externalBrowserHref(href: string): string | null {
+  const app = inAppBrowser();
+  if (app === 'kakao') return `kakaotalk://web/openExternal?url=${encodeURIComponent(href)}`;
+  if (app && !isIos()) {
+    const u = new URL(href);
+    return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(':', '')};package=com.android.chrome;end`;
+  }
+  return null;
+}

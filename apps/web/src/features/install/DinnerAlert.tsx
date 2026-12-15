@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import { deletePushSubscription, savePushSubscription } from '../../data/push';
-import { isIos, isStandalone } from '../../platform/install';
+import { inAppBrowser, isIos, isStandalone } from '../../platform/install';
 import { currentSubscription, DINNER_HOUR_LABEL, permission, pushSupported, subscribePush, toKeys, vapidKey } from '../../platform/push';
 import styles from './install.module.css';
+import { OpenOutside } from './OpenOutside';
 import { ShareIcon } from './ShareIcon';
 
-type Status = 'checking' | 'off' | 'on' | 'busy' | 'denied' | 'iosInstall' | 'hidden';
+type Status = 'checking' | 'off' | 'on' | 'unsaved' | 'busy' | 'denied' | 'iosInstall' | 'inApp' | 'hidden';
 
 export const HOME_DISMISS_KEY = 'dinner.homeDismissed';
 
 function initial(): Status {
+  // 카카오톡 같은 앱 안의 브라우저는 알림을 받을 수 없다(켜기를 눌러도 저장되지 않는다)
+  if (vapidKey() && inAppBrowser()) return 'inApp';
   if (pushSupported()) return permission() === 'denied' ? 'denied' : 'checking';
   // 아이폰 사파리는 홈 화면에 추가한 앱에서만 알림을 켤 수 있다
   return vapidKey() && isIos() && !isStandalone() ? 'iosInstall' : 'hidden';
@@ -29,13 +32,18 @@ export function DinnerAlert({ place }: { place: 'today' | 'home' }) {
   useEffect(() => {
     if (status !== 'checking') return;
     let live = true;
-    void currentSubscription().then((sub) => {
-      if (!live) return;
-      setStatus(sub ? 'on' : 'off');
-      // 브라우저가 주소를 바꿨을 수 있으니 켜져 있으면 서버에도 다시 적어 둔다(실패해도 조용히)
+    void (async () => {
+      const sub = await currentSubscription();
       const k = sub && toKeys(sub);
-      if (k) savePushSubscription(k).catch(() => undefined);
-    });
+      if (!k) { if (live) setStatus('off'); return; }
+      // 브라우저가 주소를 바꿨을 수 있으니 서버에도 다시 적는다. 서버에 없으면 '켜짐' 으로 보이지 않게 한다
+      try {
+        await savePushSubscription(k);
+        if (live) setStatus('on');
+      } catch {
+        if (live) setStatus('unsaved');
+      }
+    })();
     return () => { live = false; };
   }, [status]);
 
@@ -79,7 +87,7 @@ export function DinnerAlert({ place }: { place: 'today' | 'home' }) {
   };
 
   if (place === 'home') {
-    if (status !== 'off' || homeDismissed || !isStandalone()) return null;
+    if ((status !== 'off' && status !== 'unsaved') || homeDismissed || !isStandalone()) return null;
   }
   if (status === 'hidden' || status === 'checking') return null;
 
@@ -94,6 +102,8 @@ export function DinnerAlert({ place }: { place: 'today' | 'home' }) {
         <strong>저녁 메뉴 알림</strong>
         {status === 'on' && <p>매일 {DINNER_HOUR_LABEL}에 오늘 저녁 메뉴 하나를 알려 드려요.</p>}
         {(status === 'off' || status === 'busy') && <p>고민될 때를 위해 매일 {DINNER_HOUR_LABEL}에 저녁 메뉴 하나를 골라 알려 드려요.</p>}
+        {status === 'unsaved' && <p>알림 설정이 서버에 저장되지 않아 알림이 오지 않아요. 다시 켜 주세요.</p>}
+        {status === 'inApp' && <p>지금은 앱 안의 브라우저라 알림을 받을 수 없어요. {isIos() ? '사파리' : '크롬'}에서 열어 알림을 켜 주세요.</p>}
         {status === 'denied' && <p>이 기기에서 먹픽 알림이 꺼져 있어요. 브라우저나 휴대폰 설정에서 먹픽 알림을 허용하면 켤 수 있어요.</p>}
         {status === 'iosInstall' && (
           <p className={styles.how}>아이폰은 먹픽을 홈 화면에 추가한 뒤 그 앱에서 켤 수 있어요.
@@ -101,11 +111,12 @@ export function DinnerAlert({ place }: { place: 'today' | 'home' }) {
         )}
         {error && <p className={styles.error} role="alert">{error}</p>}
       </div>
-      {(status === 'off' || status === 'on' || status === 'busy') && (
+      {status === 'inApp' && <div className={styles.actions}><OpenOutside /></div>}
+      {(status === 'off' || status === 'on' || status === 'unsaved' || status === 'busy') && (
         <div className={styles.actions}>
           {status === 'on'
             ? <button type="button" className={styles.later} onClick={() => void turnOff()}>알림 끄기</button>
-            : <button type="button" className={styles.primary} disabled={status === 'busy'} onClick={() => void turnOn()}>알림 켜기</button>}
+            : <button type="button" className={styles.primary} disabled={status === 'busy'} onClick={() => void turnOn()}>{status === 'unsaved' ? '다시 켜기' : '알림 켜기'}</button>}
           {place === 'home' && status !== 'on' && <button type="button" className={styles.later} onClick={dismissHome}>괜찮아요</button>}
         </div>
       )}

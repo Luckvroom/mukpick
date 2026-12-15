@@ -12,6 +12,7 @@
 .error { color: var(--tomato) !important; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .primary {
+  display: inline-block; text-decoration: none; text-align: center;
   border: 0; color: var(--ink); font-weight: 800; padding: 11px 20px; border-radius: 14px;
   background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep);
 }

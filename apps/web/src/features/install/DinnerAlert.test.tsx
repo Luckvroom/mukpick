@@ -116,3 +116,28 @@ test('home screen card only in the installed app, and "no thanks" remembers', as
   await new Promise((r) => setTimeout(r, 0));
   expect(card()).toBeNull();
 });
+
+const KAKAO = 'Mozilla/5.0 (Linux; Android 17; SM-F766N Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.94 Mobile Safari/537.36 KAKAOTALK/26.10.1 (INAPP)';
+
+test('inside KakaoTalk it sends people to Chrome instead of offering a switch that cannot work', () => {
+  const b = browser();
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(KAKAO);
+  render(<DinnerAlert place="today" />);
+  expect(card()).toHaveTextContent('앱 안의 브라우저라 알림을 받을 수 없어요');
+  expect(screen.queryByRole('button', { name: '알림 켜기' })).toBeNull();
+  const link = screen.getByRole('link', { name: '크롬에서 열기' });
+  expect(link.getAttribute('href')).toBe(`kakaotalk://web/openExternal?url=${encodeURIComponent(window.location.href)}`);
+  expect(b.pushManager.getSubscription).not.toHaveBeenCalled();
+});
+
+test('a browser subscription the server does not have is not shown as on', async () => {
+  const sub = fakeSub();
+  browser({ existing: sub, perm: 'granted' });
+  push.savePushSubscription.mockRejectedValueOnce(new Error('down'));
+  render(<DinnerAlert place="today" />);
+  expect(await screen.findByText(/서버에 저장되지 않아 알림이 오지 않아요/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: '알림 끄기' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: '다시 켜기' }));
+  expect(await screen.findByRole('button', { name: '알림 끄기' })).toBeInTheDocument();
+  expect(push.savePushSubscription).toHaveBeenCalledTimes(2);
+});
