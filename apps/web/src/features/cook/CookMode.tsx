@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { clock, stepTimers, type StepTimer } from '../../domain/stepTimers';
 import type { Dish, Ingredient } from '../../domain/types';
 import { Shape } from '../../shapes/Shape';
+import { MissingBuyLinks } from '../buy/BuyLink';
 import styles from './cook.module.css';
 import { useWakeLock } from './useWakeLock';
 
@@ -166,6 +168,7 @@ export function CookMode({ dish, ingredients, have, onClose, now = () => Date.no
                 </li>
               ))}
             </ul>
+            <MissingBuyLinks place="cook" ingredients={ingredients.filter((i) => !checked.has(i.id))} title="준비 안 된 재료 사기" />
           </>
         )}
         {stepNo && (
@@ -185,7 +188,10 @@ export function CookMode({ dish, ingredients, have, onClose, now = () => Date.no
           <div className={styles.done}>
             <h2>다 됐어요!</h2>
             <p>맛있게 드세요. {dish.name} 1인분 약 {dish.kcalPerServing}kcal예요.</p>
-            <button type="button" className={styles.primary} onClick={onClose}>레시피로 돌아가기</button>
+            <div className={styles.doneActions}>
+              <button type="button" className={styles.primary} onClick={onClose}>레시피로 돌아가기</button>
+              <Link className={styles.plain} to="/shopping">이번 주 장보기 목록 보기</Link>
+            </div>
           </div>
         )}
       </main>

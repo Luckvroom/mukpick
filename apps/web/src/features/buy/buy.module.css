@@ -12,3 +12,10 @@
 .link:focus-visible, .compact:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .icon { flex: none; font-size: .95em; }
 .notice { margin: 10px 0 0; color: var(--muted); font-size: .78rem; }
+
+.missing { margin-top: 14px; padding: 12px 14px 4px; border: 2px dashed var(--tomato); border-radius: 14px; background: #fff; text-align: left; }
+.missingTitle { margin: 0 0 8px; font-weight: 800; color: var(--tomato); }
+.missing ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.missing li { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.missing li a { margin-left: 0; }
+.missing .notice { margin: 8px 0 6px; }

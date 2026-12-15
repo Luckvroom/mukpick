@@ -13,6 +13,8 @@ export interface IngredientInput {
   /** 쿠팡 파트너스 링크. 없으면 null */
   buyUrl: string | null;
 }
+/** 쿠팡 링크 클릭 합계(재료·화면별) */
+export interface BuyClickRow { ingredientId: string; place: string; clicks: number }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
 /** 매주 숏츠 한 편(관리자 컴퓨터의 mukpick_shorts/scripts/weekly.mjs 가 올린다) */
 export interface WeeklyShort {
@@ -32,6 +34,8 @@ export interface AdminApi {
   deleteAlias(alias: string): Promise<void>;
   saveDayTheme(t: DayTheme): Promise<void>;
   customStats(): Promise<{ name: string; count: number }[]>;
+  /** 최근 days 일(1~180) 쿠팡 링크 클릭 합계 */
+  buyClicks(days: number): Promise<BuyClickRow[]>;
   /** 최근 것부터 */
   weeklyShorts(): Promise<WeeklyShort[]>;
   /** 비공개 저장소의 영상을 잠깐(1시간) 열 수 있는 주소. download 를 주면 그 이름으로 내려받는다 */
@@ -83,6 +87,8 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
       ok(await client.from('day_themes').update({ name: t.name, theme: t.theme, category_ids: t.categoryIds, max_kcal: t.maxKcal })
         .eq('weekday', t.weekday));
     },
+    buyClicks: async (days) => must(await client.rpc('admin_buy_clicks', { p_days: days }))
+      .map((r) => ({ ingredientId: r.ingredient_id, place: r.place, clicks: Number(r.clicks) })),
     customStats: async () => must(await client.from('custom_ingredient_stats').select('name, count')
       .order('count', { ascending: false }).limit(200)),
     async weeklyShorts() {

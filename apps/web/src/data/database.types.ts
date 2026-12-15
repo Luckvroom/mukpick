@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "catalog_meta": {
+            "buy_clicks": {
+                  Row: {
+                    "count": number,"day": string,"ingredient_id": string,"place": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"day": string,"ingredient_id": string,"place": string
+                  }
+                  Update: {
+                    "count"?: number,"day"?: string,"ingredient_id"?: string,"place"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "buy_clicks_ingredient_id_fkey"
+      columns: ["ingredient_id"]
+isOneToOne: false
+      referencedRelation: "ingredients"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"catalog_meta": {
                   Row: {
                     "id": number,"version": number
                   }
@@ -293,13 +313,21 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_save_dish":
+            "admin_buy_clicks":
+{ Args: { "p_days"?: number }; Returns: {
+              "clicks": number,"ingredient_id": string,"place": string
+            }[]
+                           },
+"admin_save_dish":
 { Args: { "p_active": boolean,"p_category": string,"p_id"?: string,"p_kcal": number,"p_kcal_note"?: string,"p_key": (string)[],"p_name": string,"p_optional": (string)[],"p_slug": string }; Returns: string
                            },
 "admin_usage":
 { Args: Record<PropertyKey, never>; Returns: {
               "db_bytes": number,"monthly_active_users": number
             }[]
+                           },
+"bump_buy_click":
+{ Args: { "p_ingredient_id": string,"p_place": string }; Returns: undefined
                            },
 "bump_custom_ingredient":
 { Args: { "name": string }; Returns: undefined

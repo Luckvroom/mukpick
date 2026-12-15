@@ -63,7 +63,7 @@ function ShoppingList({ now }: { now?: Date }) {
         <strong>{x.ingredient.name}</strong>
         <span>{x.uses.map((u) => `${dayName(u.day.weekday)} ${u.dish.name}`).join(' · ')}</span>
       </div>
-      {!isDone && x.ingredient.buyUrl && <BuyLink compact url={x.ingredient.buyUrl} ingredientName={x.ingredient.name} />}
+      {!isDone && <BuyLink compact ingredient={x.ingredient} place="shopping" />}
     </li>
   );
 

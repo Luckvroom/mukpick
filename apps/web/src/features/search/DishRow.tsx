@@ -40,11 +40,11 @@ export function DishRow({ m, favorite }: { m: DishMatch; favorite?: FavoriteProp
         <ul className={styles.need} aria-label="필요한 재료">
           {m.hitIds.map((id) => <li key={id} className={styles.have}>{nameOf(id)}</li>)}
           {m.missIds.map((id) => {
-            const url = ing.get(id)?.buyUrl;
+            const i = ing.get(id);
             return (
               <li key={id} className={styles.miss}>
                 {nameOf(id)} 없음
-                {url && <BuyLink compact url={url} ingredientName={nameOf(id)} />}
+                {i && <BuyLink compact ingredient={i} place="results" />}
               </li>
             );
           })}

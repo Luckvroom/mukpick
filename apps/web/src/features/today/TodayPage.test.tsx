@@ -1,7 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { defaultCatalogDeps } from '../../data/catalog';
 import { localRepos } from '../../data/localRepos';
-import { byName, cat } from '../../test/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { byName, cat, cloneCat } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { TodayPage } from './TodayPage';
 
@@ -56,4 +58,15 @@ test('links to the collections and back to the fridge', async () => {
   renderApp(<TodayPage />);
   expect(await screen.findByRole('link', { name: /^300kcal 이하 요리 \d+$/ })).toHaveAttribute('href', `/list/${encodeURIComponent('300kcal-이하')}`);
   expect(screen.getByRole('link', { name: '냉장고 재료로 찾기' })).toHaveAttribute('href', '/');
+});
+
+test('missing ingredients of the picked dish get coupang links', async () => {
+  const c = cloneCat();
+  for (const i of c.ingredients) i.buyUrl = `https://link.coupang.com/a/${encodeURIComponent(i.name)}`;
+  await defaultCatalogDeps.cache.set(c);
+  renderApp(<TodayPage />, { route: '/today' });
+  const card = await screen.findByRole('region', { name: '뽑힌 메뉴' });
+  const group = within(card).getByRole('group', { name: '없는 재료 사기' });
+  expect(within(group).getAllByRole('link', { name: /쿠팡에서 보기$/ }).length).toBeGreaterThan(0);
+  expect(within(group).getByText(COUPANG_NOTICE)).toBeInTheDocument();
 });

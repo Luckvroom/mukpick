@@ -5,6 +5,7 @@ import { useSession } from '../../data/session';
 import { collectionPath, collections, pickDish } from '../../domain/collections';
 import type { CategoryId } from '../../domain/types';
 import { Shape } from '../../shapes/Shape';
+import { MissingBuyLinks } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
 import styles from './today.module.css';
 
@@ -49,6 +50,8 @@ function TodayScreen() {
             })}
           </ul>
           {have.size > 0 && <p className={styles.fridge}>냉장고에 재료 {hits}/{dish.keyIngredientIds.length}가지가 있어요.</p>}
+          <MissingBuyLinks place="today"
+            ingredients={dish.keyIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
           <div className={styles.actions}>
             <button type="button" className={styles.again} onClick={again}>다시 뽑기</button>
             <Link className={styles.open} to={`/dish/${encodeURIComponent(dish.slug)}`}>만드는 순서 보기</Link>

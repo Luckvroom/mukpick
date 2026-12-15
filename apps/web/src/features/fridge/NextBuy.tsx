@@ -30,7 +30,7 @@ export function NextBuy({ ingredientIds }: { ingredientIds: string[] }) {
                 ))}
                 {dishes.length > SHOWN_DISHES && ` 외 ${dishes.length - SHOWN_DISHES}개`}
               </p>
-              {i.buyUrl && <BuyLink url={i.buyUrl} ingredientName={i.name} />}
+              <BuyLink ingredient={i} place="nextbuy" />
             </div>
           </li>
         ))}

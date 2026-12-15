@@ -32,6 +32,7 @@ const AliasesAdmin = lazy(() => admin().then((m) => ({ default: m.AliasesAdmin }
 const DishesAdmin = lazy(() => admin().then((m) => ({ default: m.DishesAdmin })));
 const DayThemesAdmin = lazy(() => admin().then((m) => ({ default: m.DayThemesAdmin })));
 const CustomStatsAdmin = lazy(() => admin().then((m) => ({ default: m.CustomStatsAdmin })));
+const BuyClicksAdmin = lazy(() => admin().then((m) => ({ default: m.BuyClicksAdmin })));
 const ShortsAdmin = lazy(() => admin().then((m) => ({ default: m.ShortsAdmin })));
 
 export const routes: RouteObject[] = [
@@ -58,6 +59,7 @@ export const routes: RouteObject[] = [
           { path: 'dishes', element: <DishesAdmin /> },
           { path: 'themes', element: <DayThemesAdmin /> },
           { path: 'custom', element: <CustomStatsAdmin /> },
+          { path: 'clicks', element: <BuyClicksAdmin /> },
           { path: 'shorts', element: <ShortsAdmin /> },
         ],
       },

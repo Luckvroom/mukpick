@@ -1,8 +1,10 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
+import { defaultCatalogDeps } from '../../data/catalog';
 import { localRepos } from '../../data/localRepos';
-import { byName, dishByName } from '../../test/catalog';
+import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { byName, cloneCat, dishByName } from '../../test/catalog';
 import { renderApp } from '../../test/render';
 import { CupPage } from './CupPage';
 
@@ -68,4 +70,19 @@ test('play again starts a new bracket', async () => {
   await user.click(screen.getByRole('button', { name: '다시 하기' }));
   expect(screen.getByText('8강')).toBeInTheDocument();
   expect(screen.getByText('1/4')).toBeInTheDocument();
+});
+
+test('the winner offers coupang links for what the fridge lacks', async () => {
+  const user = userEvent.setup();
+  const c = cloneCat();
+  for (const i of c.ingredients) i.buyUrl = `https://link.coupang.com/a/${encodeURIComponent(i.name)}`;
+  await defaultCatalogDeps.cache.set(c);
+  at();
+  await screen.findByText('8강');
+  for (let n = 0; n < 7; n++) await user.click(picks()[0]);
+  const group = screen.getByRole('group', { name: '이 메뉴에 없는 재료 사기' });
+  const name = screen.getByRole('heading', { level: 1 }).textContent!;
+  const keys = dishByName(name).keyIngredientIds.length;
+  expect(within(group).getAllByRole('link', { name: /쿠팡에서 보기$/ })).toHaveLength(keys);
+  expect(within(group).getByText(COUPANG_NOTICE)).toBeInTheDocument();
 });

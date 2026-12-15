@@ -66,7 +66,7 @@ function WithScreen() {
                       <Fragment key={i.id}>
                         <span className={styles.needItem}>
                           {i.name}
-                          {i.buyUrl && <BuyLink compact url={i.buyUrl} ingredientName={i.name} />}
+                          <BuyLink compact ingredient={i} place="with" />
                         </span>
                         {n < others.length - 1 && ', '}
                       </Fragment>

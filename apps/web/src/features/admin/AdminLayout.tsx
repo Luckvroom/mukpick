@@ -15,6 +15,7 @@ const SECTIONS = [
   { to: '/admin/dishes', label: '음식' },
   { to: '/admin/themes', label: '요일 테마' },
   { to: '/admin/custom', label: '직접 입력 재료' },
+  { to: '/admin/clicks', label: '쿠팡 클릭' },
   { to: '/admin/shorts', label: '숏츠' },
 ];
 

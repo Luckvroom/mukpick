@@ -5,6 +5,7 @@ import { useSession } from '../../data/session';
 import { champion, choose, cupEntrants, currentPair, matchNo, roundName, startCup, type Cup } from '../../domain/cup';
 import type { Catalog, Dish } from '../../domain/types';
 import { Shape } from '../../shapes/Shape';
+import { MissingBuyLinks } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
 import styles from './cup.module.css';
 
@@ -74,6 +75,8 @@ function CupScreen() {
         <p className={styles.round}>오늘의 우승</p>
         <h1 className={styles.winnerName}>{winner.name}</h1>
         <p className={styles.lead}>1인분 약 {winner.kcalPerServing}kcal. 오늘 저녁은 이걸로 정했어요!</p>
+        <MissingBuyLinks place="cup" title="이 메뉴에 없는 재료 사기"
+          ingredients={winner.keyIngredientIds.filter((id) => !have.has(id)).map((id) => catalog.ingredients.find((i) => i.id === id)).filter((i) => !!i)} />
         <div className={styles.actions}>
           <Link className={styles.primary} to={`${dishPath(winner)}?cook=1`}>요리 모드로 바로 시작</Link>
           <Link className={styles.plain} to={dishPath(winner)}>재료와 만드는 순서 보기</Link>

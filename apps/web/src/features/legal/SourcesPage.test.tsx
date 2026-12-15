@@ -40,3 +40,9 @@ test('terms have no sign-up section and give the contact email', () => {
   expect(screen.getByRole('link', { name: 'makshorts.ai@gmail.com' })).toHaveAttribute('href', 'mailto:makshorts.ai@gmail.com');
   expect(document.body.textContent).not.toContain('{{');
 });
+
+test('privacy page tells that coupang link clicks are counted without who clicked', () => {
+  renderApp(<PrivacyPage />);
+  expect(screen.getByText(/쿠팡 링크를 누르면 어느 화면에서 어떤 재료의 링크가 눌렸는지 날짜별 횟수만 세요/)).toBeInTheDocument();
+  expect(screen.getByText(/180일이 지나면 지워요/)).toBeInTheDocument();
+});

@@ -64,7 +64,7 @@ function DishScreen() {
             <li key={id} className={ok ? styles.have : styles.miss}>
               <Shape kind={i.shape} color={i.color} size={30} />
               <span>{ok ? i.name : `${i.name} 없음`}</span>
-              {!ok && i.buyUrl && <BuyLink compact url={i.buyUrl} ingredientName={i.name} />}
+              {!ok && <BuyLink compact ingredient={i} place="dish" />}
             </li>
           );
         })}

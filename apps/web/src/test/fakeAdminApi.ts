@@ -20,6 +20,17 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
     deleteAlias: rec('deleteAlias', undefined),
     saveDayTheme: rec('saveDayTheme', undefined),
     customStats: async () => [{ name: '당면', count: 3 }],
+    buyClicks: async (days) => {
+      calls.push({ name: 'buyClicks', args: [days] });
+      const id = (n: string) => catalog.ingredients.find((i) => i.name === n)!.id;
+      return days === 7
+        ? [{ ingredientId: id('양파'), place: 'results', clicks: 2 }]
+        : [
+          { ingredientId: id('양파'), place: 'results', clicks: 5 },
+          { ingredientId: id('양파'), place: 'shopping', clicks: 3 },
+          { ingredientId: id('대파'), place: 'dish', clicks: 4 },
+        ];
+    },
     weeklyShorts: async () => [{
       weekStart: '2026-12-14', videoPath: '2026-12-14.mp4', title: '이번 주 냉장고 파먹기 식단 7가지 (12/14 – 12/20)',
       description: '냉장고에 있는 재료로 짜 본 이번 주 식단이에요.\n월 가볍게 시작 · 양배추 참치덮밥 (약 480kcal)',

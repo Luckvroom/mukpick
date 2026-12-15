@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import type { Dish } from '../../domain/types';
 import { byName, dishByName } from '../../test/catalog';
 import { CookMode } from './CookMode';
@@ -12,7 +13,7 @@ const ingredients = ['김치', '돼지고기', '두부'].map(byName);
 
 function setup({ have = new Set<string>(), now = () => Date.now() } = {}) {
   const onClose = vi.fn();
-  render(<CookMode dish={dish} ingredients={ingredients} have={have} onClose={onClose} now={now} />);
+  render(<MemoryRouter><CookMode dish={dish} ingredients={ingredients} have={have} onClose={onClose} now={now} /></MemoryRouter>);
   return { onClose };
 }
 
@@ -90,10 +91,23 @@ test('keeps the screen on while open and lets it go when closed', async () => {
   const request = vi.fn().mockResolvedValue({ release, addEventListener: vi.fn() });
   Object.defineProperty(navigator, 'wakeLock', { value: { request }, configurable: true });
   const onClose = vi.fn();
-  const view = render(<CookMode dish={dish} ingredients={ingredients} have={new Set()} onClose={onClose} />);
+  const view = render(<MemoryRouter><CookMode dish={dish} ingredients={ingredients} have={new Set()} onClose={onClose} /></MemoryRouter>);
   expect(await screen.findByText('요리하는 동안 화면이 꺼지지 않아요')).toBeInTheDocument();
   expect(request).toHaveBeenCalledWith('screen');
   view.unmount();
   expect(release).toHaveBeenCalled();
   Reflect.deleteProperty(navigator, 'wakeLock');
+});
+
+test('prep lists coupang links for ingredients not ready yet, and finishing points to the shopping list', async () => {
+  const user = userEvent.setup();
+  const linked = ingredients.map((i) => ({ ...i, buyUrl: `https://link.coupang.com/a/${encodeURIComponent(i.name)}` }));
+  render(<MemoryRouter><CookMode dish={dish} ingredients={linked} have={new Set([byName('김치').id])} onClose={() => undefined} /></MemoryRouter>);
+  const group = screen.getByRole('group', { name: '준비 안 된 재료 사기' });
+  expect(within(group).queryByRole('link', { name: '김치 쿠팡에서 보기' })).toBeNull();
+  expect(within(group).getByRole('link', { name: '두부 쿠팡에서 보기' })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '두부' }));
+  expect(within(screen.getByRole('group', { name: '준비 안 된 재료 사기' })).queryByRole('link', { name: '두부 쿠팡에서 보기' })).toBeNull();
+  for (let n = 0; n < 4; n++) fireEvent.keyDown(window, { key: 'ArrowRight' });
+  expect(screen.getByRole('link', { name: '이번 주 장보기 목록 보기' })).toHaveAttribute('href', '/shopping');
 });
