@@ -283,3 +283,10 @@ test('cup page explains the game for search and links the dish lists', () => {
   expect(html).toContain(`<a href="/list/${encodeURIComponent('한식')}">`);
   expect(ldOf(html)).toMatchObject({ '@type': 'WebApplication', name: '메뉴 월드컵', url: `${SITE_ORIGIN}/cup` });
 });
+
+test('shopping page has its own title for sharing', () => {
+  const html = readFileSync(join(run(), 'shopping.html'), 'utf8');
+  expect(html).toContain('<title>이번 주 장보기 목록 · 냉장고 파먹기 식단 | 먹픽</title>');
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/shopping" />`);
+  expect(html).toContain('<h1>이번 주 장보기</h1>');
+});

@@ -11,6 +11,11 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
     usage: async () => ({ dbBytes: 30 * 1024 * 1024, monthlyActiveUsers: 12 }),
     saveDish: async (d) => { calls.push({ name: 'saveDish', args: [d] }); catalog.version += 1; return d.id ?? 'new-id'; },
     saveIngredient: async (i) => { calls.push({ name: 'saveIngredient', args: [i] }); catalog.version += 1; return i.id ?? 'new-ing'; },
+    saveBuyLinks: async (links) => {
+      calls.push({ name: 'saveBuyLinks', args: [links] });
+      for (const l of links) { const i = catalog.ingredients.find((x) => x.id === l.id); if (i) i.buyUrl = l.buyUrl; }
+      catalog.version += 1;
+    },
     saveAlias: rec('saveAlias', undefined),
     deleteAlias: rec('deleteAlias', undefined),
     saveDayTheme: rec('saveDayTheme', undefined),

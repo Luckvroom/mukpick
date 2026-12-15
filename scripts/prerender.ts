@@ -27,6 +27,7 @@ export const withUrl = (p: WithPage) => `${SITE_ORIGIN}${withPath(p.slug)}`;
 export const listUrl = (c: Collection) => `${SITE_ORIGIN}${collectionPath(c.slug)}`;
 export const TODAY_URL = `${SITE_ORIGIN}/today`;
 export const CUP_URL = `${SITE_ORIGIN}/cup`;
+export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
 
 const ROOT = '<div id="root"></div>';
 
@@ -234,6 +235,22 @@ export function renderCupHtml(template: string, c: Catalog): string {
   });
 }
 
+/** 이번 주 장보기(/shopping). 목록은 기기의 냉장고로 앱이 만든다. 공유할 때 보일 제목·설명과 안내만 미리 둔다 */
+export function renderShoppingHtml(template: string): string {
+  const desc = '이번 주 식단에 필요한데 냉장고에 없는 재료만 모은 장보기 목록이에요. 산 재료는 표시하고, 목록은 카톡으로 보낼 수 있어요.';
+  const body = [
+    '<article>',
+    '<h1>이번 주 장보기</h1>',
+    `<p>${esc(desc)}</p>`,
+    '<p><a href="/week">이번 주 식단 보기</a> <a href="/">냉장고 재료 넣기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '이번 주 장보기 목록 · 냉장고 파먹기 식단 | 먹픽', desc, url: SHOPPING_URL, type: 'website', body,
+    data: { '@context': 'https://schema.org', '@type': 'WebPage', name: '이번 주 장보기', url: SHOPPING_URL, description: desc },
+  });
+}
+
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = []): string {
   const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
@@ -265,6 +282,7 @@ export function prerender(dist: string, c: Catalog) {
   for (const x of lists) writeFileSync(join(dist, 'list', `${x.slug}.html`), renderListHtml(template, x, c));
   writeFileSync(join(dist, 'today.html'), renderTodayHtml(template, c));
   writeFileSync(join(dist, 'cup.html'), renderCupHtml(template, c));
+  writeFileSync(join(dist, 'shopping.html'), renderShoppingHtml(template));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists));
@@ -310,7 +328,7 @@ async function main() {
     source = 'bundled catalog';
   }
   const n = prerender(dist, catalog);
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today, cup`);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today, cup, shopping`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

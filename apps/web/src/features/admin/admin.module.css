@@ -68,3 +68,23 @@
   .shortCard { grid-template-columns: 1fr; }
   .shortVideo { max-width: 260px; margin: 0 auto; width: 100%; }
 }
+
+/* 쿠팡 링크 한 번에 넣기 */
+.help { margin: 0 0 10px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.help code { background: var(--frost); padding: 1px 5px; border-radius: 5px; font-size: .85em; }
+.bulkText { width: 100%; min-width: 0; font: .85rem/1.5 ui-monospace, Consolas, monospace; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; resize: vertical; }
+.fileBtn { display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: 10px; padding: 7px 12px; font-weight: 700; background: #fff; cursor: pointer; }
+.fileBtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fileBtn:focus-within { outline: 3px solid var(--yolk-deep); outline-offset: 2px; }
+.note { color: var(--muted); font-size: .9rem; }
+.preview { margin: 12px 0 4px; padding: 12px 14px; background: var(--inside); border: 2px dashed var(--glass); border-radius: 12px; }
+.preview p { margin: 0 0 6px; }
+.previewList { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.previewList li { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 4px 2px 10px; font-weight: 600; }
+.tag, .tagNew { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+.tag { background: var(--yolk); }
+.tagNew { background: var(--glass); }
+.warn { color: var(--tomato); font-weight: 600; margin: 4px 0 0; }
+.searchLink { color: var(--ink); font-weight: 700; font-size: .85rem; white-space: nowrap; text-underline-offset: 3px; }
+.bar label.inline { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.bar label.inline input { width: auto; }

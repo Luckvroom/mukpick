@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import type { Ingredient, ShapeKind } from '../../domain/types';
 import { normalizeBuyUrl } from '../../domain/buyLink';
+import { coupangSearchUrl } from '../../domain/buyLinkImport';
 import { SHAPE_KINDS } from '../../shapes/kinds';
 import { Shape } from '../../shapes/Shape';
 import { SaveMessage, useAdminApi, useAdminCatalog, useSaver } from './AdminContext';
 import type { IngredientInput } from './adminApi';
+import { BulkLinks } from './BulkLinks';
 import styles from './admin.module.css';
 
 const toInput = (i: Ingredient): IngredientInput => ({
@@ -64,6 +66,10 @@ export function IngredientsAdmin() {
   const api = useAdminApi();
   const { msg, setMsg, run } = useSaver();
   const [editing, setEditing] = useState<IngredientInput | null>(null);
+  const [bulk, setBulk] = useState(false);
+  const [onlyMissing, setOnlyMissing] = useState(false);
+  const missing = catalog.ingredients.filter((i) => i.isActive && !i.buyUrl).length;
+  const rows = onlyMissing ? catalog.ingredients.filter((i) => !i.buyUrl) : catalog.ingredients;
   const groupName = new Map(catalog.groups.map((g) => [g.id, g.name]));
   const fresh = (): IngredientInput => ({ id: null, name: '', groupId: catalog.groups[0]?.id ?? 'etc', shape: 'circle', color: '#F4C430', kcalPer100g: null, isStaple: false, isActive: true, buyUrl: null });
 
@@ -72,8 +78,17 @@ export function IngredientsAdmin() {
       <div className={styles.bar}>
         <h2>재료 {catalog.ingredients.length}가지</h2>
         <button type="button" className={styles.btn} onClick={() => { setMsg(null); setEditing(fresh()); }}>새 재료</button>
+        <button type="button" className={styles.btn} aria-expanded={bulk} onClick={() => { setMsg(null); setBulk((b) => !b); }}>쿠팡 링크 한 번에 넣기</button>
+      </div>
+      <div className={styles.bar}>
+        <label className={styles.inline}>
+          <input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />
+          쿠팡 링크 없는 재료만 보기
+        </label>
+        <span className={styles.note}>사용 중인 재료 중 링크 없음 {missing}개</span>
       </div>
       <SaveMessage msg={msg} className={styles.msg} />
+      {bulk && <BulkLinks run={run} onClose={() => setBulk(false)} />}
       {editing && (
         <IngredientForm key={editing.id ?? 'new'} initial={editing} onCancel={() => setEditing(null)}
           onSave={async (i) => { if (await run(() => api.saveIngredient(i))) setEditing(null); }} />
@@ -82,12 +97,17 @@ export function IngredientsAdmin() {
         <table className={styles.table}>
           <thead><tr><th>모양</th><th>이름</th><th>칸</th><th>100g당</th><th>상태</th><th>쿠팡</th><th /></tr></thead>
           <tbody>
-            {catalog.ingredients.map((i) => (
+            {rows.map((i) => (
               <tr key={i.id} aria-label={i.name} className={i.isActive ? undefined : styles.off}>
                 <td><Shape kind={i.shape} color={i.color} size={30} /></td>
                 <td>{i.name}{i.isStaple ? ' (기본 양념)' : ''}</td><td>{groupName.get(i.groupId)}</td>
                 <td>{i.kcalPer100g == null ? '정보 없음' : `${i.kcalPer100g}kcal`}</td><td>{i.isActive ? '사용' : '숨김'}</td>
-                <td>{i.buyUrl ? '링크 있음' : ''}</td>
+                <td>
+                  {i.buyUrl ? '링크 있음' : (
+                    <a className={styles.searchLink} href={coupangSearchUrl(i.name)} target="_blank" rel="noopener noreferrer"
+                      aria-label={`${i.name} 쿠팡에서 찾기`}>쿠팡에서 찾기</a>
+                  )}
+                </td>
                 <td><button type="button" className={styles.btn} onClick={() => { setMsg(null); setEditing(toInput(i)); }}>수정</button></td>
               </tr>
             ))}

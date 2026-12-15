@@ -41,3 +41,9 @@
   .weekHead { gap: 6px; }
   .weekHead h2 { font-size: 1.5rem; }
 }
+
+.shopLink {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; text-decoration: none; color: var(--ink); font-weight: 800;
+  padding: 8px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--yolk); box-shadow: 0 3px 0 var(--yolk-deep);
+}
+.shopLink:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yolk-deep); }

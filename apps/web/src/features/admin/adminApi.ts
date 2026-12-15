@@ -26,6 +26,8 @@ export interface AdminApi {
   usage(): Promise<Usage>;
   saveDish(d: DishInput): Promise<string>;
   saveIngredient(i: IngredientInput): Promise<string>;
+  /** 재료 여러 개의 쿠팡 링크만 바꾼다(한 번에 붙여 넣기) */
+  saveBuyLinks(links: { id: string; buyUrl: string }[]): Promise<void>;
   saveAlias(alias: string, ingredientId: string): Promise<void>;
   deleteAlias(alias: string): Promise<void>;
   saveDayTheme(t: DayTheme): Promise<void>;
@@ -64,6 +66,12 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
         kcal_per_100g: i.kcalPer100g, is_staple: i.isStaple, is_active: i.isActive, buy_url: i.buyUrl, updated_at: new Date().toISOString(),
       };
       return must(await client.from('ingredients').upsert(row).select('id').single()).id;
+    },
+    async saveBuyLinks(links) {
+      // 링크 칸만 바꾸므로 재료마다 update 한 번씩(재료는 많아야 100개 남짓). 하나라도 실패하면 거기서 멈추고 알린다
+      for (const l of links) {
+        ok(await client.from('ingredients').update({ buy_url: l.buyUrl, updated_at: new Date().toISOString() }).eq('id', l.id));
+      }
     },
     async saveAlias(alias, ingredientId) {
       ok(await client.from('ingredient_aliases').upsert({ alias, ingredient_id: ingredientId }));
