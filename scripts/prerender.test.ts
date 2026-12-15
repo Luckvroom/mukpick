@@ -246,10 +246,11 @@ test('dish page offers the meal kit link with the notice, and drops non-partners
   const c = structuredClone(cat);
   c.dishes.find((d) => d.name === '김치찌개')!.kitUrl = 'https://link.coupang.com/a/kit';
   c.dishes.find((d) => d.name === '된장찌개')!.kitUrl = 'https://evil.example/kit';
-  const html = dishHtml('김치찌개', run(c));
+  const dist = run(c);
+  const html = dishHtml('김치찌개', dist);
   expect(html).toContain('<p>밀키트로 한 번에: <a href="https://link.coupang.com/a/kit" target="_blank" rel="sponsored noopener noreferrer">김치찌개 밀키트 보기</a></p>');
   expect(html).toContain(`<p>${COUPANG_NOTICE}</p>`);
-  const other = dishHtml('된장찌개', run(c));
+  const other = dishHtml('된장찌개', dist);
   expect(other).not.toContain('evil.example');
   expect(other).not.toContain('밀키트');
 });
