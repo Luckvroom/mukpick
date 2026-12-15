@@ -168,7 +168,7 @@ export function CookMode({ dish, ingredients, have, onClose, now = () => Date.no
                 </li>
               ))}
             </ul>
-            <MissingBuyLinks place="cook" kit={dish} ingredients={ingredients.filter((i) => !checked.has(i.id))} title="준비 안 된 재료 사기" />
+            <MissingBuyLinks place="cook" nextBar={false} kit={dish} ingredients={ingredients.filter((i) => !checked.has(i.id))} title="준비 안 된 재료 사기" />
           </>
         )}
         {stepNo && (

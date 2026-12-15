@@ -1,7 +1,10 @@
 import { bumpBuyClick, bumpKitClick, type BuyPlace, type KitPlace } from '../../data/stats';
+import { useEffect, useState } from 'react';
 import { COUPANG_NOTICE } from '../../domain/buyLink';
+import { buyProgress } from '../../domain/buySeen';
 import type { Dish, Ingredient } from '../../domain/types';
 import styles from './buy.module.css';
+import { markBuySeen, useBuySeen } from './useBuySeen';
 
 /** 다른 사이트로 나간다는 표시(새 탭). 링크 문구가 이미 말하므로 화면 읽기에서는 숨긴다 */
 function ExternalIcon() {
@@ -13,18 +16,74 @@ function ExternalIcon() {
   );
 }
 
+/** 오늘 이미 쿠팡에서 본 재료 표시(체크) */
+function SeenIcon() {
+  return (
+    <svg className={styles.icon} viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false">
+      <path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** 재료를 쿠팡에서 사러 가는 링크. 광고 링크라서 검색 엔진에 sponsored 로 알린다.
  *  앱 안의 다른 버튼(남색 테두리)과 한눈에 구분되도록 빨간 바탕 + 바깥 링크 아이콘으로 보여 준다.
  *  누르면 어느 화면(place)에서 눌렸는지 익명으로 센다. 링크가 없는 재료면 아무것도 그리지 않는다 */
+// 오늘 이미 본 재료는 흰 바탕 + 체크로 바뀌어, 쿠팡에서 돌아왔을 때 어디까지 봤는지 보인다(다시 눌러 볼 수는 있다)
 export function BuyLink({ ingredient, place, compact = false }: { ingredient: Ingredient; place: BuyPlace; compact?: boolean }) {
+  const seen = useBuySeen().has(ingredient.id);
   const url = ingredient.buyUrl;
   if (!url) return null;
   return (
-    <a className={compact ? styles.compact : styles.link} href={url} target="_blank" rel="sponsored noopener noreferrer"
-      aria-label={`${ingredient.name} 쿠팡에서 보기`} onClick={() => bumpBuyClick(ingredient.id, place)}>
-      {compact ? '쿠팡' : '쿠팡에서 보기'}
-      <ExternalIcon />
+    <a className={`${compact ? styles.compact : styles.link}${seen ? ` ${styles.seen}` : ''}`} href={url} target="_blank"
+      rel="sponsored noopener noreferrer" aria-label={`${ingredient.name} 쿠팡에서 보기${seen ? ', 오늘 봤어요' : ''}`}
+      onClick={() => { bumpBuyClick(ingredient.id, place); markBuySeen(ingredient.id); }}>
+      {compact ? '쿠팡' : seen ? '다시 보기' : '쿠팡에서 보기'}
+      {seen ? <SeenIcon /> : <ExternalIcon />}
     </a>
+  );
+}
+
+/**
+ * 화면 아래에 붙는 '다음 재료' 막대. 목록에서 하나라도 쿠팡에서 본 뒤에만 나타나,
+ * 돌아왔을 때 아직 안 본 다음 재료를 한 번에 열 수 있게 한다. 다 보면 '다 봤어요'로 바뀌고 닫을 수 있다.
+ * 링크가 있는 재료가 2개 이상인 목록에만 붙인다(하나뿐이면 다음이 없다)
+ */
+export function NextBuyBar({ ingredients, place }: { ingredients: Ingredient[]; place: BuyPlace }) {
+  const seenIds = useBuySeen();
+  const [closed, setClosed] = useState(false);
+  const linked = ingredients.filter((i) => i.buyUrl);
+  const { next, seen, total } = buyProgress(linked, seenIds);
+  const shown = !closed && total >= 2 && seen > 0;
+  // 막대가 떠 있는 동안 페이지 맨 아래에 여백을 둬서 마지막 버튼이 막대에 가리지 않게 한다
+  useEffect(() => {
+    if (!shown) return;
+    document.documentElement.dataset.nextBuyBar = '1';
+    return () => { delete document.documentElement.dataset.nextBuyBar; };
+  }, [shown]);
+  if (!shown) return null;
+  return (
+    <>
+      <div className={styles.bar} role="region" aria-label="다음에 살 재료">
+        <p className={styles.barText}>
+          {next
+            ? <><span>다음 재료 {seen + 1}/{total}</span><strong>{next.name}</strong></>
+            : <><span>장보기 {total}/{total}</span><strong>다 봤어요</strong></>}
+        </p>
+        {next?.buyUrl && (
+          <a className={styles.barBtn} href={next.buyUrl} target="_blank" rel="sponsored noopener noreferrer"
+            aria-label={`다음 재료 ${next.name} 쿠팡에서 보기`}
+            onClick={() => { bumpBuyClick(next.id, place); markBuySeen(next.id); }}>
+            쿠팡에서 보기
+            <ExternalIcon />
+          </a>
+        )}
+        <button type="button" className={styles.barClose} aria-label="다음 재료 막대 닫기" onClick={() => setClosed(true)}>
+          <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false">
+            <path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -73,8 +132,10 @@ export function CoupangNotice() {
  * kit 에 밀키트 링크가 있는 메뉴를 주면 "밀키트로 한 번에 / 재료 따로 사기" 두 가지를 함께 보여 준다.
  * 링크 있는 재료도 밀키트도 없으면 아무것도 그리지 않는다
  */
-export function MissingBuyLinks({ ingredients, place, title = '없는 재료 사기', kit }: {
+export function MissingBuyLinks({ ingredients, place, title = '없는 재료 사기', kit, nextBar = true }: {
   ingredients: Ingredient[]; place: BuyPlace; title?: string; kit?: Dish;
+  /** 화면 아래 '다음 재료' 막대를 붙일지(요리 모드처럼 화면을 덮는 곳에서는 끈다) */
+  nextBar?: boolean;
 }) {
   const linked = ingredients.filter((i) => i.buyUrl);
   const kitPlace = KIT_PLACES.has(place) ? place as KitPlace : null;
@@ -93,6 +154,7 @@ export function MissingBuyLinks({ ingredients, place, title = '없는 재료 사
         </>
       )}
       <CoupangNotice />
+      {nextBar && <NextBuyBar ingredients={linked} place={place} />}
     </div>
   );
 }

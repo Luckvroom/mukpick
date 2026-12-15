@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { findPlan, planPath, weekPlans } from '../../domain/plans';
-import { BuyLink, CoupangNotice, KitLink } from '../buy/BuyLink';
+import { BuyLink, CoupangNotice, KitLink, NextBuyBar } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
 import styles from './plan.module.css';
 
@@ -84,6 +84,7 @@ function PlanScreen() {
         </section>
       )}
       {anyLink && <CoupangNotice />}
+      <NextBuyBar place="plan" ingredients={toBuy.map((x) => x.ingredient)} />
 
       {others.length > 0 && (
         <>

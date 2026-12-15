@@ -6,7 +6,7 @@ import { categoryCollection, collectionPath } from '../../domain/collections';
 import { recipeLinks } from '../../domain/links';
 import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
-import { BuyLink, CoupangNotice, KitBox } from '../buy/BuyLink';
+import { BuyLink, CoupangNotice, KitBox, NextBuyBar } from '../buy/BuyLink';
 import { CookMode } from '../cook/CookMode';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
@@ -72,6 +72,7 @@ function DishScreen() {
       {/* 재료 쿠팡 링크 아래 고지가 이미 있으면 밀키트 상자에는 다시 붙이지 않는다 */}
       <KitBox dish={dish} place="dish" notice={!allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl)} />
       {allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl) && <CoupangNotice />}
+      <NextBuyBar place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
 
       {steps.length > 0 && (
         <>

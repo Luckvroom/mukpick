@@ -27,3 +27,36 @@
 .kit span { color: var(--muted); font-size: .85rem; font-weight: 600; }
 .kit .link { margin-top: 0; }
 .separate { margin: 2px 0 8px; padding-top: 10px; border-top: 1px dashed var(--line, #d6d6d6); font-weight: 800; color: var(--ink); font-size: .9rem; }
+
+/* 오늘 이미 쿠팡에서 본 재료: 흰 바탕 + 빨간 테두리·글자 + 체크(다시 누를 수는 있다). 흰 바탕 위 --tomato 약 4.6:1 */
+.link.seen, .compact.seen { background: #fff; color: var(--tomato); }
+.link.seen:hover, .compact.seen:hover { background: #FDECEA; color: #B42B22; border-color: #B42B22; }
+
+/* '다음 재료' 막대: 휴대폰은 아래 탭 바로 위, 넓은 화면은 화면 아래 가운데 */
+:global(html[data-next-buy-bar]) body { padding-bottom: 84px; }
+.bar {
+  position: fixed; z-index: 9; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+  width: min(520px, calc(100% - 20px)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px;
+  background: #fff; border: 3px solid var(--tomato); border-radius: 18px; box-shadow: 0 6px 18px rgba(24, 34, 58, .22);
+  animation: barIn .3s cubic-bezier(.2, .8, .2, 1);
+}
+@media (max-width: 920px) {
+  .bar { bottom: calc(62px + env(safe-area-inset-bottom)); }
+}
+.barText { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.barText span { font-size: .8rem; color: var(--muted); font-weight: 700; }
+.barText strong { font-weight: 800; font-size: 1.05rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barBtn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; white-space: nowrap;
+  background: var(--tomato); color: #fff; font-weight: 800; font-size: .98rem; padding: 11px 14px; border-radius: 12px;
+}
+.barBtn:hover { background: #B42B22; }
+.barBtn:focus-visible, .barClose:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.barClose {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted); font-size: 1.1rem; cursor: pointer;
+}
+.barClose:hover { background: #F1F3F7; color: var(--ink); }
+@keyframes barIn { from { transform: translate(-50%, 24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }

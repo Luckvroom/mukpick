@@ -5,7 +5,7 @@ import { useSession } from '../../data/session';
 import { dayName, shoppingList, shoppingText } from '../../domain/shopping';
 import { kstWeekStart } from '../../domain/week';
 import { Shape } from '../../shapes/Shape';
-import { BuyLink, CoupangNotice } from '../buy/BuyLink';
+import { BuyLink, CoupangNotice, NextBuyBar } from '../buy/BuyLink';
 import { useWeek } from '../week/useWeek';
 import styles from './shopping.module.css';
 
@@ -74,6 +74,7 @@ function ShoppingList({ now }: { now?: Date }) {
       </p>
       <ul className={styles.list} aria-label="살 재료">{left.map((x) => row(x, false))}</ul>
       {anyLink && <CoupangNotice />}
+      <NextBuyBar place="shopping" ingredients={left.map((x) => x.ingredient)} />
       {done.length > 0 && (
         <>
           <h2 className={styles.sub}>샀어요</h2>
