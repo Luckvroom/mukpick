@@ -13,7 +13,7 @@
     "typecheck": "npm -w apps/web run typecheck",
     "lint": "npm -w apps/web run lint",
     "seed:build": "tsx scripts/build-seed.ts",
-    "deploy:web": "npm run build && npx wrangler pages deploy apps/web/dist --project-name mukpick --branch production",
+    "deploy:web": "npm run build && npx wrangler pages deploy apps/web/dist --project-name mukpick --branch production && npx tsx scripts/indexnow.ts",
     "deploy:preview": "npm run build && npx wrangler pages deploy apps/web/dist --project-name mukpick --branch main",
     "test:scripts": "vitest run --root ."
   },

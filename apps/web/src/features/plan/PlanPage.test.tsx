@@ -20,8 +20,9 @@ test('shows seven dinners, the calorie total and the shopping list', async () =>
   const shop = screen.getByRole('region', { name: '장보기 목록' });
   expect(within(shop).getByRole('heading', { name: `장보기 목록 ${plan.shopping.length}가지` })).toBeInTheDocument();
   expect(within(shop).getAllByRole('listitem')).toHaveLength(plan.shopping.length);
-  // 번들 카탈로그에는 쿠팡 링크가 없다: 고지도 없다
-  expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
+  // 번들 카탈로그에는 재료 쿠팡 링크가 없지만 '함께 사면 좋은 것' 링크가 있어 고지는 한 번 보인다
+  expect(screen.getAllByText(COUPANG_NOTICE)).toHaveLength(1);
+  expect(screen.getByRole('region', { name: '함께 사면 좋은 것' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '자취 일주일 식단' })).toHaveAttribute('href', `/plan/${encodeURIComponent('자취-일주일-식단')}`);
 });
 

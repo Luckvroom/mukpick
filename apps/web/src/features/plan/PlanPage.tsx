@@ -3,6 +3,7 @@ import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { findPlan, planPath, weekPlans } from '../../domain/plans';
 import { BuyLink, CoupangNotice, KitLink, NextBuyBar } from '../buy/BuyLink';
+import { ShopMore } from '../buy/ShopMore';
 import { useFridge } from '../fridge/useFridge';
 import styles from './plan.module.css';
 
@@ -83,6 +84,7 @@ function PlanScreen() {
           </ul>
         </section>
       )}
+      <ShopMore notice={!anyLink} />
       {anyLink && <CoupangNotice />}
       <NextBuyBar place="plan" ingredients={toBuy.map((x) => x.ingredient)} />
 

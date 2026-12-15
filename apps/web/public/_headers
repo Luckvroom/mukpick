@@ -6,9 +6,11 @@
 #   *.sentry.io                      오류 기록(VITE_SENTRY_DSN 을 넣었을 때만 쓴다)
 #   static.cloudflareinsights.com,
 #   cloudflareinsights.com           Cloudflare Web Analytics(Pages 가 넣는 방문 통계 스크립트)
+#   coupa.ng, ads-partners.coupang.com,
+#   partners.coupangcdn.com          쿠팡 파트너스 검색 위젯(iframe, frame-src: coupa.ng → ads-partners → coupangcdn 으로 넘어간다)
 # 새 바깥 서비스를 붙이면 여기에 주소를 더해야 한다. 안 더하면 브라우저가 막는다.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; media-src 'self' https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co https://*.sentry.io https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; media-src 'self' https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co https://*.sentry.io https://cloudflareinsights.com; frame-src https://coupa.ng https://ads-partners.coupang.com https://partners.coupangcdn.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

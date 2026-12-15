@@ -10,3 +10,4 @@ test-results/
 .superpowers/
 *.log
 !.env.e2e
+.indexnow-state.json

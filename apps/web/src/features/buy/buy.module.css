@@ -60,3 +60,16 @@
 .barClose:hover { background: #F1F3F7; color: var(--ink); }
 @keyframes barIn { from { transform: translate(-50%, 24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+
+/* 장보기 목록 아래: 함께 사면 좋은 것 + 쿠팡 검색창 */
+.more { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; }
+.moreTitle { margin: 0; font-size: 1.1rem; }
+.moreHint { margin: 4px 0 10px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.extras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.extras li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border: 2px solid var(--line, #d6d6d6); border-radius: 14px; }
+.extras li > span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.extras strong { font-weight: 800; }
+.extras small { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.extras .compact { margin-left: 0; }
+.widget { display: block; width: 100%; height: 36px; margin-top: 8px; border: 0; }
+.more .notice { margin-top: 0; }

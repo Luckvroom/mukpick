@@ -9,9 +9,11 @@ import { initMonitoring } from './app/monitoring';
 import { routes } from './app/routes';
 import { SessionProvider } from './data/session';
 import { listenInstallPrompt } from './platform/install';
+import { reloadOnNewVersion } from './platform/swUpdate';
 
 void initMonitoring();
 listenInstallPrompt();
+reloadOnNewVersion();
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 const router = createBrowserRouter(routes);
