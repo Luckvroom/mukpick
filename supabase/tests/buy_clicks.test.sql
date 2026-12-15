@@ -1,10 +1,13 @@
 begin;
-select plan(13);
+select plan(15);
 
 insert into auth.users (id, email) values
   ('88888888-8888-8888-8888-888888888888', 'clicker@test.local'),
   ('99999999-9999-9999-9999-999999999999', 'boss@test.local');
 update profiles set role = 'admin' where id = '99999999-9999-9999-9999-999999999999';
+
+select ok(not has_function_privilege('anon', 'public.admin_buy_clicks(int)', 'execute'), 'anon cannot call the admin report at all');
+select ok(has_function_privilege('anon', 'public.bump_buy_click(uuid,text)', 'execute'), 'anon can count clicks');
 
 -- 링크가 있는 재료 하나, 없는 재료 하나
 update ingredients set buy_url = 'https://link.coupang.com/a/test' where name = '양파';
