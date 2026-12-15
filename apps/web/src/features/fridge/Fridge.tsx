@@ -11,7 +11,7 @@ export function Fridge({ fridge }: { fridge: FridgeApi }) {
 
   return (
     <div className={styles.fridgeWrap}>
-      <div className={styles.fridge}>
+      <div className={`${styles.fridge} ${fridge.display.length === 0 ? styles.fridgeEmpty : ''}`}>
         <div className={styles.fridgeHead}>
           <h1>내 냉장고</h1>
           <span className={styles.count} aria-live="polite">{fridge.display.length}가지</span>

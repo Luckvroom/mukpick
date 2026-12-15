@@ -1,27 +1,21 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { ALL_CATEGORIES, useUiStore } from '../../app/uiStore';
 import { useCatalog } from '../../data/catalog';
-import { newSeed } from '../../domain/randomDishes';
+import { SEARCH_SECTION_ID } from './QuickSearch';
 import styles from './search.module.css';
+import { useMenuSearch } from './useMenuSearch';
 
 export function CategoryPicker({ fridgeCount }: { fridgeCount: number }) {
   const { catalog } = useCatalog();
   const { cats, random, toggleCat, toggleRandom } = useUiStore();
   const [error, setError] = useState('');
-  const navigate = useNavigate();
+  const find = useMenuSearch();
   const names = new Map(catalog.categories.map((c) => [c.id, c.name]));
 
-  const search = () => {
-    if (fridgeCount === 0) return setError('냉장고에 재료를 하나 이상 넣어 주세요.');
-    if (!random && cats.length === 0) return setError('음식 구분을 하나 이상 골라 주세요.');
-    setError('');
-    // 랜덤은 구분을 가리지 않고 전체 메뉴에서 뽑는다. 씨앗을 주소에 넣어 같은 목록이 유지되게 한다
-    navigate(random ? `/results?random=${newSeed()}` : `/results?cats=${cats.join(',')}`);
-  };
+  const search = () => setError(find(fridgeCount));
 
   return (
-    <section className={styles.search} aria-labelledby="search-title">
+    <section id={SEARCH_SECTION_ID} className={styles.search} aria-labelledby="search-title">
       <h2 id="search-title">어떤 음식이 당기세요?</h2>
       <div className={styles.cats} role="group" aria-label="음식 구분">
         {ALL_CATEGORIES.map((id) => (

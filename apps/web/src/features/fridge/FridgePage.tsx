@@ -1,5 +1,6 @@
 import { useSession } from '../../data/session';
 import { CategoryPicker } from '../search/CategoryPicker';
+import { QuickSearch } from '../search/QuickSearch';
 import { WeekSection } from '../week/WeekPage';
 import { Fridge } from './Fridge';
 import { NextBuy } from './NextBuy';
@@ -18,6 +19,7 @@ function FridgeScreen() {
       <NextBuy ingredientIds={fridge.ingredientIds} />
       <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
       <WeekSection />
+      <QuickSearch names={fridge.display.map((d) => d.name)} />
     </>
   );
 }

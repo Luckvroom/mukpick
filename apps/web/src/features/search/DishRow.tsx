@@ -54,7 +54,11 @@ export function DishRow({ m, favorite }: { m: DishMatch; favorite?: FavoriteProp
         <div className={styles.meter} role="img" aria-label={`재료 ${pct}% 준비됨`}><i style={{ width: `${pct}%` }} /></div>
         <div className={styles.meterLabel}>재료 {m.hitIds.length}/{total} 준비</div>
         <div className={styles.links}>
-          {recipeLinks(m.dish.name).map((l) => <a key={l.provider} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+          {recipeLinks(m.dish.name).map((l) => (
+            <a key={l.provider} href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.label}>
+              <span className={styles.linkLong}>{l.label}</span><span className={styles.linkShort} aria-hidden="true">{l.short}</span>
+            </a>
+          ))}
         </div>
         {favorite && (
           <button type="button" className={styles.fav} aria-pressed={favorite.isFavorite} onClick={favorite.onToggleFavorite}
