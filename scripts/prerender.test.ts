@@ -314,7 +314,8 @@ test('week plan pages: seven dinners, calorie total, shopping list with coupang 
   c.ingredients.find((i) => i.id === first.id)!.buyUrl = 'https://link.coupang.com/a/plan';
   c.dishes.find((d) => d.id === plan.days[0].dish.id)!.kitUrl = 'https://link.coupang.com/a/plankit';
   const dist = run(c);
-  expect(readdirSync(join(dist, 'plan')).sort()).toEqual(['다이어트-일주일-식단.html', '자취-일주일-식단.html']);
+  expect(readdirSync(join(dist, 'plan')).sort()).toEqual(weekPlans(c).map((p) => `${p.slug}.html`).sort());
+  expect(planCount).toBe(9);
   const html = readFileSync(join(dist, 'plan', '자취-일주일-식단.html'), 'utf8');
   expect(html).toContain('<title>자취 일주일 식단표 · 7일 저녁 메뉴와 장보기 목록 | 먹픽</title>');
   expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/plan/${encodeURIComponent('자취-일주일-식단')}" />`);
