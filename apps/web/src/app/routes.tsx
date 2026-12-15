@@ -18,6 +18,7 @@ const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => (
 const ListPage = lazy(() => import('../features/list/ListPage').then((m) => ({ default: m.ListPage })));
 const TodayPage = lazy(() => import('../features/today/TodayPage').then((m) => ({ default: m.TodayPage })));
 const WithPage = lazy(() => import('../features/with/WithPage').then((m) => ({ default: m.WithPage })));
+const CupPage = lazy(() => import('../features/cup/CupPage').then((m) => ({ default: m.CupPage })));
 const WeekPage = lazy(() => import('../features/week/WeekPage').then((m) => ({ default: m.WeekPage })));
 
 // 계정 기능이 꺼져 있으면 그 화면 대신 냉장고로 보낸다
@@ -43,6 +44,7 @@ export const routes: RouteObject[] = [
       { path: 'dish/:slug', element: <DishPage /> },
       { path: 'with/:slug', element: <WithPage /> },
       { path: 'today', element: <TodayPage /> },
+      { path: 'cup', element: <CupPage /> },
       { path: 'list/:slug', element: <ListPage /> },
       { path: 'week', element: <WeekPage /> },
       { path: 'favorites', element: account(<FavoritesPage />) },

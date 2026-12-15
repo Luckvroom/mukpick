@@ -21,6 +21,14 @@
 .open { text-decoration: none; color: var(--ink); font-weight: 700; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
 .open:hover { background: var(--glass); }
 
+.cup {
+  display: flex; flex-direction: column; gap: 2px; margin-top: 18px; text-decoration: none; color: var(--ink);
+  background: var(--inside); border: 3px solid var(--ink); border-radius: 20px; padding: 16px 20px; box-shadow: 0 4px 0 var(--ink);
+}
+.cup strong { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--tomato); }
+.cup span { color: var(--muted); font-weight: 600; }
+.cup:hover { background: #fff; }
+.cup:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .sub { font-size: 1.15rem; margin: 30px 0 10px; }
 .lists { display: flex; flex-wrap: wrap; gap: 8px; }
 .lists a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }

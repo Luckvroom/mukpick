@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { localRepos } from '../../data/localRepos';
 import { defaultCatalogDeps } from '../../data/catalog';
@@ -65,4 +66,23 @@ test('no coupang links or notice without links', async () => {
   expect(await screen.findByRole('list', { name: '재료' })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
   expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
+});
+
+test('cooking mode opens from the steps and closes back to the recipe', async () => {
+  const user = userEvent.setup();
+  at('김치찌개');
+  await user.click(await screen.findByRole('button', { name: '요리 모드' }));
+  expect(screen.getByRole('dialog', { name: '김치찌개 요리 모드' })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '닫기' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('heading', { level: 1, name: '김치찌개' })).toBeInTheDocument();
+});
+
+test('a link with ?cook=1 opens cooking mode right away, and closing stays on the recipe', async () => {
+  const user = userEvent.setup();
+  renderApp(<Routes><Route path="/dish/:slug" element={<DishPage />} /></Routes>, { route: `/dish/${encodeURIComponent('김치찌개')}?cook=1` });
+  expect(await screen.findByRole('dialog', { name: '김치찌개 요리 모드' })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '닫기' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('heading', { level: 1, name: '김치찌개' })).toBeInTheDocument();
 });

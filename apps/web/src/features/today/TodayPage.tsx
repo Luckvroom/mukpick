@@ -56,6 +56,11 @@ function TodayScreen() {
         </section>
       ) : <p className={styles.lead}>이 구분에는 아직 메뉴가 없어요.</p>}
 
+      <Link className={styles.cup} to="/cup">
+        <strong>메뉴 월드컵</strong>
+        <span>두 메뉴 중 더 끌리는 쪽을 골라 오늘 저녁을 정해요</span>
+      </Link>
+
       <h2 className={styles.sub}>모아 보기</h2>
       <div className={styles.lists}>
         {collections(catalog).map((c) => <Link key={c.slug} to={collectionPath(c.slug)}>{c.name} <span>{c.dishes.length}</span></Link>)}

@@ -110,8 +110,9 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(2 + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(3 + listCount + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/today</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/cup</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
@@ -272,4 +273,13 @@ test('live catalog fails loudly on an error or an empty catalog', async () => {
   const reply = (body: unknown, status = 200) => (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
   await expect(fetchLiveCatalog('https://x', 'k', reply({}, 500))).rejects.toThrow('HTTP 500');
   await expect(fetchLiveCatalog('https://x', 'k', reply({ ...cat, dishes: [] }))).rejects.toThrow('비어 있습니다');
+});
+
+test('cup page explains the game for search and links the dish lists', () => {
+  const html = readFileSync(join(run(), 'cup.html'), 'utf8');
+  expect(html).toContain('<title>메뉴 월드컵 · 오늘 저녁 메뉴 정하기 | 먹픽</title>');
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/cup" />`);
+  expect(html).toContain('<h1>메뉴 월드컵</h1>');
+  expect(html).toContain(`<a href="/list/${encodeURIComponent('한식')}">`);
+  expect(ldOf(html)).toMatchObject({ '@type': 'WebApplication', name: '메뉴 월드컵', url: `${SITE_ORIGIN}/cup` });
 });

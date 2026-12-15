@@ -11,6 +11,13 @@
 .ingredients li.have { background: var(--glass); }
 .ingredients li.miss { border-style: dashed; border-color: var(--tomato); color: var(--tomato); }
 .steps { padding-left: 1.4em; line-height: 1.7; }
+.stepsHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 10px; }
+.stepsHead h2 { margin: 0; }
+.cookBtn {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--yolk); color: var(--ink);
+  font-weight: 800; padding: 9px 16px; border-radius: 12px; box-shadow: 0 3px 0 var(--yolk-deep);
+}
+.cookBtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yolk-deep); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .links a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
 .links a:first-child { background: var(--yolk); }

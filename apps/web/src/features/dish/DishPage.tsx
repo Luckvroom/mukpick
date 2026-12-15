@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ACCOUNT_ENABLED } from '../../app/features';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
@@ -7,6 +7,7 @@ import { recipeLinks } from '../../domain/links';
 import { withPagesForDish, withParticle, withPath } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
 import { BuyLink, CoupangNotice } from '../buy/BuyLink';
+import { CookMode } from '../cook/CookMode';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
 import styles from './dish.module.css';
@@ -17,6 +18,9 @@ function DishScreen() {
   const { catalog } = useCatalog();
   const fridge = useFridge();
   const dish = catalog.dishes.find((d) => d.isActive && d.slug === decodeURIComponent(slug));
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   if (!dish) {
     return (
@@ -35,6 +39,14 @@ function DishScreen() {
   const more = withPagesForDish(catalog, dish);
   const allIngredientIds = [...dish.keyIngredientIds, ...dish.optionalIngredientIds];
   const list = categoryCollection(catalog, dish.categoryId);
+  // 요리 모드는 주소(?cook=1)에 남겨, 휴대폰의 뒤로 가기로도 닫히고 월드컵 결과에서 바로 열 수 있게 한다
+  const steps = dish.steps ?? [];
+  const cooking = params.get('cook') === '1' && steps.length > 0;
+  const openCook = () => navigate({ search: '?cook=1' }, { state: { cookFromDish: true } });
+  const closeCook = () => {
+    if ((location.state as { cookFromDish?: boolean } | null)?.cookFromDish) navigate(-1);
+    else setParams({}, { replace: true });
+  };
 
   return (
     <article className={styles.page}>
@@ -59,11 +71,23 @@ function DishScreen() {
       </ul>
       {allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl) && <CoupangNotice />}
 
-      {dish.steps && dish.steps.length > 0 && (
+      {steps.length > 0 && (
         <>
-          <h2>만드는 순서</h2>
-          <ol className={styles.steps}>{dish.steps.map((s, n) => <li key={n}>{s}</li>)}</ol>
+          <div className={styles.stepsHead}>
+            <h2>만드는 순서</h2>
+            <button type="button" className={styles.cookBtn} onClick={openCook}>
+              <svg viewBox="0 0 20 20" width="1.1em" height="1.1em" aria-hidden="true" focusable="false">
+                <path d="M3 9h14v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9Zm-1 0h16M7 3.5c0 1.2 1 1.3 1 2.5M11 3.5c0 1.2 1 1.3 1 2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              요리 모드
+            </button>
+          </div>
+          <ol className={styles.steps}>{steps.map((s, n) => <li key={n}>{s}</li>)}</ol>
         </>
+      )}
+      {cooking && (
+        <CookMode dish={dish} have={have} onClose={closeCook}
+          ingredients={allIngredientIds.map((id) => ing.get(id)).filter((i) => !!i)} />
       )}
 
       <h2>레시피 보기</h2>

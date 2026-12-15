@@ -26,6 +26,7 @@ export const dishUrl = (d: Dish) => `${SITE_ORIGIN}${dishPath(d)}`;
 export const withUrl = (p: WithPage) => `${SITE_ORIGIN}${withPath(p.slug)}`;
 export const listUrl = (c: Collection) => `${SITE_ORIGIN}${collectionPath(c.slug)}`;
 export const TODAY_URL = `${SITE_ORIGIN}/today`;
+export const CUP_URL = `${SITE_ORIGIN}/cup`;
 
 const ROOT = '<div id="root"></div>';
 
@@ -212,8 +213,29 @@ export function renderTodayHtml(template: string, c: Catalog): string {
   });
 }
 
+/** 메뉴 월드컵(/cup). 대진은 앱이 뜬 뒤 냉장고 재료로 짜므로, 본문에는 하는 법과 겨루는 메뉴 구분을 적는다 */
+export function renderCupHtml(template: string, c: Catalog): string {
+  const lists = collections(c);
+  const byCat = lists.filter((x) => c.categories.some((k) => k.name === x.slug));
+  const total = c.dishes.filter((d) => d.isActive).length;
+  const desc = `저녁 메뉴 고민될 때 메뉴 월드컵으로 정해요. 두 메뉴 중 더 끌리는 쪽을 고르다 보면 오늘 메뉴가 나와요. 냉장고 재료로 만들 수 있는 메뉴로 겨루고, 우승 메뉴는 레시피와 칼로리를 바로 볼 수 있어요.`;
+  const body = [
+    '<article>',
+    '<h1>메뉴 월드컵</h1>',
+    `<p>메뉴 두 개 중 더 먹고 싶은 쪽을 골라요. 8강, 4강, 결승을 거치면 오늘 메뉴가 정해져요. 메뉴 ${total}가지 중에서 겨루고, 냉장고에 재료를 넣으면 그 재료로 만들 수 있는 메뉴끼리 겨뤄요.</p>`,
+    '<h2>겨루는 메뉴</h2>',
+    listLinks(byCat),
+    '<p><a href="/today">오늘 뭐 먹지?</a> <a href="/">냉장고 재료로 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '메뉴 월드컵 · 오늘 저녁 메뉴 정하기 | 먹픽', desc, url: CUP_URL, type: 'website', body,
+    data: { '@context': 'https://schema.org', '@type': 'WebApplication', name: '메뉴 월드컵', url: CUP_URL, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } },
+  });
+}
+
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL] : []), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -242,6 +264,7 @@ export function prerender(dist: string, c: Catalog) {
   mkdirSync(join(dist, 'list'), { recursive: true });
   for (const x of lists) writeFileSync(join(dist, 'list', `${x.slug}.html`), renderListHtml(template, x, c));
   writeFileSync(join(dist, 'today.html'), renderTodayHtml(template, c));
+  writeFileSync(join(dist, 'cup.html'), renderCupHtml(template, c));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists));
@@ -287,7 +310,7 @@ async function main() {
     source = 'bundled catalog';
   }
   const n = prerender(dist, catalog);
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today`);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, today, cup`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
