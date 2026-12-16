@@ -67,7 +67,7 @@
 .kcalNote { margin: 10px 2px 0; font-size: .82rem; color: var(--muted); }
 
 @media (max-width: 920px) {
-  .kitchen { grid-template-columns: 1fr; gap: 26px; }
+  .kitchen { grid-template-columns: minmax(0, 1fr); gap: 26px; } /* 1fr 은 입력칸 글꼴 폭만큼 화면 밖으로 넓어질 수 있다 */
   .fridgeWrap { position: static; }
   .fridge { min-height: 0; }
   /* 빈 칸은 한 줄로 접어 냉장고가 화면을 다 차지하지 않게 */
