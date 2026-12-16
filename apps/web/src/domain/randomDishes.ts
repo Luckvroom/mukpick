@@ -2,7 +2,7 @@ import { matchDishes, type DishMatch } from './match';
 import type { Catalog } from './types';
 
 /** 씨앗이 같으면 같은 수열을 내는 난수(mulberry32) */
-function seeded(seed: number): () => number {
+export function seeded(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

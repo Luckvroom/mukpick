@@ -17,7 +17,7 @@ test('shows a place review (ingredient + meal kit), ingredients and meal kits fo
   expect(await screen.findByText('18', { selector: 'strong' })).toBeInTheDocument();
   const review = within(screen.getByRole('table', { name: '자리 점검' })).getAllByRole('row').slice(1).map((r) => r.textContent);
   expect(review.slice(0, 4)).toEqual(['메뉴 월드컵0633%잘 눌림: 키우기', '찾은 메뉴5028%잘 눌림: 키우기', '요리 페이지4022%잘 눌림: 키우기', '장보기 목록3017%보통']);
-  expect(review).toHaveLength(9);
+  expect(review).toHaveLength(10);
   expect(review.at(-1)).toMatch(/0%?안 눌림: 정리 후보$/);
   const ings = within(screen.getByRole('table', { name: '재료별' })).getAllByRole('row').slice(1).map((r) => r.textContent);
   expect(ings).toEqual(['양파844%', '대파422%']);

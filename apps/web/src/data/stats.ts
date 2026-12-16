@@ -11,7 +11,7 @@ export function bumpCustomIngredient(name: string): void {
 export type BuyPlace = 'results' | 'dish' | 'with' | 'nextbuy' | 'shopping' | 'cup' | 'today' | 'cook' | 'plan';
 
 /** 밀키트 링크가 보이는 화면(서버 함수가 정해 둔 이름만 받는다) */
-export type KitPlace = 'dish' | 'cook' | 'cup' | 'today' | 'plan';
+export type KitPlace = 'dish' | 'cook' | 'cup' | 'today' | 'plan' | 'home';
 
 /** 밀키트 링크 클릭을 익명으로 센다(메뉴·화면·날짜별 횟수만) */
 export function bumpKitClick(dishId: string, place: KitPlace): void {

@@ -88,13 +88,13 @@ export function NextBuyBar({ ingredients, place }: { ingredients: Ingredient[]; 
 }
 
 /** 메뉴의 밀키트를 쿠팡에서 보는 링크. 링크가 없는 메뉴면 아무것도 그리지 않는다 */
-export function KitLink({ dish, place }: { dish: Dish; place: KitPlace }) {
+export function KitLink({ dish, place, label = '밀키트 보기', className }: { dish: Dish; place: KitPlace; label?: string; className?: string }) {
   const url = dish.kitUrl;
   if (!url) return null;
   return (
-    <a className={styles.link} href={url} target="_blank" rel="sponsored noopener noreferrer"
+    <a className={className ? `${styles.link} ${className}` : styles.link} href={url} target="_blank" rel="sponsored noopener noreferrer"
       aria-label={`${dish.name} 밀키트 쿠팡에서 보기`} onClick={() => bumpKitClick(dish.id, place)}>
-      밀키트 보기
+      {label}
       <ExternalIcon />
     </a>
   );

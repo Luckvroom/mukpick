@@ -6,9 +6,9 @@ import type { Catalog, CategoryId, Dish, Ingredient } from './types';
 export const DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'] as const;
 
 /** 끼니가 되는 구분(군것질은 뺀다) */
-const MEAL_CATEGORIES: CategoryId[] = ['korean', 'western', 'japanese', 'diet'];
+export const MEAL_CATEGORIES: CategoryId[] = ['korean', 'western', 'japanese', 'diet'];
 /** 저녁 한 끼로 모자라지 않은 1인분 칼로리(반찬·국 하나만인 메뉴는 뺀다) */
-const MIN_MEAL_KCAL = 250;
+export const MIN_MEAL_KCAL = 250;
 /** 한 재료를 일주일에 이만큼 넘게 쓰면 질리므로 피한다 */
 const MAX_USES = 3;
 

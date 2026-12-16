@@ -1,0 +1,21 @@
+.card { margin: 0 0 28px; padding: 18px 20px 16px; background: #fff; border: 3px solid var(--ink); border-radius: 24px; }
+.label { margin: 0; color: var(--muted); font-weight: 700; }
+.card h2 { margin: 2px 0 4px; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+.kcal { margin: 0; }
+.kcal strong { color: var(--herb); }
+.kcal span { color: var(--muted); margin-left: 4px; }
+.needs { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 600; }
+.needs li { display: inline-flex; align-items: center; gap: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.actions .kit, .cook, .next {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 8px 18px;
+  border-radius: 14px; font-size: 1rem; font-weight: 800; text-decoration: none;
+}
+.cook { color: var(--ink); background: var(--yolk); border: 2px solid var(--ink); }
+.next { color: var(--ink); background: #fff; border: 2px solid var(--ink); }
+.next:hover { background: var(--glass); }
+@media (max-width: 560px) {
+  .card { padding: 14px 16px 12px; margin-bottom: 20px; }
+  .actions .kit { flex: 1 0 100%; font-size: 1.1rem; }
+  .cook { flex: 1 1 auto; }
+}

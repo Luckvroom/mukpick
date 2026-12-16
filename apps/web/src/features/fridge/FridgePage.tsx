@@ -3,6 +3,7 @@ import { DinnerAlert } from '../install/DinnerAlert';
 import { InstallCard } from '../install/InstallCard';
 import { CategoryPicker } from '../search/CategoryPicker';
 import { QuickSearch } from '../search/QuickSearch';
+import { TonightCard } from '../tonight/TonightCard';
 import { WeekSection } from '../week/WeekPage';
 import { Fridge } from './Fridge';
 import { NextBuy } from './NextBuy';
@@ -14,6 +15,7 @@ function FridgeScreen() {
   const fridge = useFridge();
   return (
     <>
+      <TonightCard ingredientIds={fridge.ingredientIds} />
       <section className={styles.kitchen} aria-label="냉장고와 재료 고르기">
         <Fridge fridge={fridge} />
         <Pantry fridge={fridge} />
