@@ -27,7 +27,7 @@ test('one page per ingredient that has a dish, pairs only with enough dishes', (
   const pages = withPages(cat);
   const singles = pages.filter((p) => p.ingredients.length === 1);
   const pairs = pages.filter((p) => p.ingredients.length === 2);
-  expect(singles).toHaveLength(85);
+  expect(singles).toHaveLength(95);
   expect(pairs.length).toBeGreaterThan(20);
   expect(pairs.every((p) => p.dishes.length >= MIN_PAIR_DISHES)).toBe(true);
   expect(new Set(pages.map((p) => p.slug)).size).toBe(pages.length);

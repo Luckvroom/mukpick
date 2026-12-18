@@ -104,6 +104,7 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
   const all = ings.map((i) => i.name);
   const catName = c.categories.find((x) => x.id === dish.categoryId)?.name ?? '';
   const steps = dish.steps ?? [];
+  const amounts = dish.amounts ?? [];
   const more = withPagesForDish(c, dish);
   const cats = categoryCollection(c, dish.categoryId);
   const desc = dishDesc(dish, c);
@@ -117,7 +118,8 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     list('ul', ings.map(withBuy)),
     kitLine(dish),
     (ings.some((i) => buyHref(i)) || kitHref(dish)) && NOTICE,
-    steps.length > 0 && `<h2>만드는 순서</h2>${list('ol', steps.map(esc))}`,
+    amounts.length > 0 && `<h2>재료 분량 (2인분)</h2>${list('ul', amounts.map(esc))}`,
+    steps.length > 0 && `<h2>만드는 순서${amounts.length ? ' (2인분 기준)' : ''}</h2>${list('ol', steps.map(esc))}`,
     more.length > 0 && `<h2>같은 재료로 만드는 다른 메뉴</h2>${list('ul', more.map((p) =>
       `<a href="${withPath(p.slug)}">${esc(`${p.slug}${withParticle(p.slug)} 만드는 요리 ${p.dishes.length}가지`)}</a>`))}`,
     '<p><a href="/">내 냉장고 재료로 찾기</a></p>',
@@ -132,8 +134,9 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     url: dishUrl(dish),
     author: { '@type': 'Organization', name: '먹픽' },
     ...(catName ? { recipeCategory: catName } : {}),
-    recipeYield: '1인분',
-    recipeIngredient: all,
+    // 분량이 있으면 2인분 분량과 2인분 기준 순서를 싣는다. 칼로리는 그대로 1인분
+    recipeYield: amounts.length ? '2인분' : '1인분',
+    recipeIngredient: amounts.length ? amounts : all,
     nutrition: { '@type': 'NutritionInformation', calories: `${dish.kcalPerServing} kcal`, servingSize: '1인분' },
     ...(steps.length ? { recipeInstructions: steps.map((text) => ({ '@type': 'HowToStep', text })) } : {}),
   };

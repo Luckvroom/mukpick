@@ -7,7 +7,7 @@ test('falls back to device on network error', async () => {
   const rpc: RpcFn = async () => { throw new TypeError('Failed to fetch'); };
   const r = await searchDishes(cat, fridge, ['korean'], 0, rpc);
   expect(r.source).toBe('device');
-  expect(r.items.map((m) => m.dish.name).slice(0, 2)).toEqual(['김치찌개', '계란말이']);
+  expect(r.items.map((m) => m.dish.name).slice(0, 2)).toEqual(['김치찌개', '동그랑땡']);
   expect(r.items).toHaveLength(PAGE_SIZE);
   expect(r.total).toBeGreaterThan(PAGE_SIZE);
 });

@@ -47,7 +47,9 @@ test('dish page body carries ingredients, steps and ingredient links', () => {
   expect(html).toContain('<h1>김치찌개</h1>');
   expect(html).toContain('<p>1인분 약 350kcal, 밥 제외</p>');
   expect(html).toContain('<h2>재료</h2><ul><li>김치</li><li>돼지고기</li><li>두부</li><li>대파</li><li>양파</li></ul>');
-  expect(html).toContain(`<h2>만드는 순서</h2><ol><li>${steps[0]}</li>`);
+  const amounts = cat.dishes.find((d) => d.name === '김치찌개')!.amounts!;
+  expect(html).toContain(`<h2>재료 분량 (2인분)</h2><ul><li>${amounts[0]}</li>`);
+  expect(html).toContain(`<h2>만드는 순서 (2인분 기준)</h2><ol><li>${steps[0]}</li>`);
   expect(html.match(/<ol>[\s\S]*?<\/ol>/)![0].match(/<li>/g)).toHaveLength(steps.length);
   expect(html).toMatch(/<a href="\/with\/%EB%91%90%EB%B6%80">두부로 만드는 요리 \d+가지<\/a>/);
 });
@@ -55,8 +57,8 @@ test('dish page body carries ingredients, steps and ingredient links', () => {
 test('dish page has recipe structured data', () => {
   const ld = ldOf(dishHtml('김치찌개'));
   expect(ld).toMatchObject({
-    '@type': 'Recipe', name: '김치찌개', recipeCategory: '한식', recipeYield: '1인분',
-    recipeIngredient: ['김치', '돼지고기', '두부', '대파', '양파'],
+    '@type': 'Recipe', name: '김치찌개', recipeCategory: '한식', recipeYield: '2인분',
+    recipeIngredient: cat.dishes.find((d) => d.name === '김치찌개')!.amounts,
     nutrition: { calories: '350 kcal' },
     url: `${SITE_ORIGIN}/dish/%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C`,
   });

@@ -8,8 +8,8 @@ const cat = buildCatalog(loadPrototype('prototype/data.js'));
 const byName = (n: string) => cat.ingredients.find((i) => i.name === n)!;
 
 test('carries all prototype rows', () => {
-  expect(cat.ingredients).toHaveLength(85);
-  expect(cat.dishes).toHaveLength(138);
+  expect(cat.ingredients).toHaveLength(95);
+  expect(cat.dishes).toHaveLength(162);
   expect(cat.dayThemes).toHaveLength(7);
   expect(cat.categories.map((c) => c.id)).toEqual(['western', 'japanese', 'korean', 'diet', 'snack']);
 });
@@ -65,6 +65,26 @@ test('every dish has cooking steps written for it', () => {
     d.steps!.forEach((s) => expect(s.trim().length, d.name).toBeGreaterThan(5));
   }
   expect(toSeedSql(cat)).toContain('::jsonb');
+});
+
+// 2인분 분량은 모든 메뉴에 있고, 순서에도 그램이나 숟가락 같은 양이 적혀 있다
+test('every dish has 2-serving amounts and measured steps', () => {
+  for (const d of cat.dishes) {
+    expect(d.amounts?.length ?? 0, d.name).toBeGreaterThanOrEqual(1);
+    expect(d.steps!.some((s) => /\d/.test(s)), d.name).toBe(true);
+  }
+  expect(cat.dishes.find((d) => d.name === '김치찌개')!.amounts).toContain('김치 300g (2컵)');
+  expect(toSeedSql(cat)).toMatch(/'\["김치 300g \(2컵\)",[^']*'::jsonb/);
+});
+
+test('new ingredients come last so existing sort order does not move', () => {
+  expect(cat.ingredients.slice(85).map((i) => i.name))
+    .toEqual(['미나리', '연근', '우엉', '아스파라거스', '홍합', '굴', '주꾸미', '황태채', '메밀면', '굴소스']);
+  expect(cat.aliases['북어']).toBe(byName('황태채').id);
+  expect(cat.aliases['숙주']).toBe(byName('콩나물').id); // 숙주·소시지는 그대로 다른 이름
+  expect(cat.dishes.find((d) => d.name === '굴국밥')!.kcalNote).toBe('밥 포함');
+  expect(cat.dishes.find((d) => d.name === '수제비')!.kcalNote).toBeNull();
+  expect(cat.dishes.find((d) => d.name === '연근조림')!.kcalNote).toBe('밥 제외');
 });
 
 test('steps for a dish that does not exist stop the build', () => {

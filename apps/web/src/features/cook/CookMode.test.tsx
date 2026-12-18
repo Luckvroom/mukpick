@@ -29,6 +29,13 @@ test('starts with ingredient prep, fridge ones already checked', async () => {
   expect(pork).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('prep screen lists 2-serving amounts', () => {
+  setup();
+  const list = screen.getByRole('list', { name: '2인분 재료 분량' });
+  expect(within(list).getByText('김치 300g (2컵)')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '2인분 분량' })).toBeInTheDocument();
+});
+
 test('walks through every step to the finish, and back', async () => {
   const user = userEvent.setup();
   const { onClose } = setup();

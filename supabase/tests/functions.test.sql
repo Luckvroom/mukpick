@@ -12,7 +12,7 @@ select is(
   (select array_agg(d.name order by m.ord) from (
      select dish_id, row_number() over () ord from match_dishes((select ids from fridge), array['korean'], 2, 0)) m
    join dishes d on d.id = m.dish_id),
-  array['김치찌개','계란말이'], 'ready dishes first, more hits breaks ties');
+  array['김치찌개','동그랑땡'], 'ready dishes first, more hits breaks ties');
 
 select is((select count(*) from match_dishes((select ids from fridge), array['korean'], 3, 0))::int, 3, 'limit');
 select is(
@@ -25,7 +25,7 @@ select is(
   'offset');
 
 select is((select count(*) from weekly_plan('{}', '2026-11-30', 's'))::int, 7, 'seven days');
-select ok((select (get_catalog() -> 'dishes') is not null and jsonb_array_length(get_catalog() -> 'dishes') = 138), 'catalog json');
+select ok((select (get_catalog() -> 'dishes') is not null and jsonb_array_length(get_catalog() -> 'dishes') = 162), 'catalog json');
 
 select * from finish();
 rollback;

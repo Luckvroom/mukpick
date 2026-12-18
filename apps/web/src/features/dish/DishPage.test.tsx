@@ -24,10 +24,19 @@ test('shows have and missing ingredients from fridge', async () => {
 
 test('shows cooking steps in order', async () => {
   at('김치찌개');
-  expect(await screen.findByRole('heading', { name: '만드는 순서' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: '만드는 순서 2인분 기준' })).toBeInTheDocument();
   const steps = screen.getAllByRole('list').find((l) => l.tagName === 'OL')!;
   expect(within(steps).getAllByRole('listitem')).toHaveLength(dishByName('김치찌개').steps!.length);
   expect(within(steps).getAllByRole('listitem')[0]).toHaveTextContent(dishByName('김치찌개').steps![0]);
+});
+
+test('shows 2-serving amounts before the steps', async () => {
+  at('김치찌개');
+  expect(await screen.findByRole('heading', { name: '재료 분량 2인분' })).toBeInTheDocument();
+  const list = screen.getByRole('list', { name: '2인분 재료 분량' });
+  const items = within(list).getAllByRole('listitem').map((li) => li.textContent);
+  expect(items).toEqual(dishByName('김치찌개').amounts);
+  expect(items).toContain('김치 300g (2컵)');
 });
 
 test('links to ingredient pages that have other dishes', async () => {

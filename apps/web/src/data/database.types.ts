@@ -147,14 +147,14 @@ isOneToOne: false
                   ]
                 },"dishes": {
                   Row: {
-                    "category_id": string,"id": string,"is_active": boolean,"kcal_note": string | null,"kcal_per_serving": number,"kit_url": string | null,"name": string,"slug": string,"steps": Json | null,"updated_at": string
+                    "amounts": Json | null,"category_id": string,"id": string,"is_active": boolean,"kcal_note": string | null,"kcal_per_serving": number,"kit_url": string | null,"name": string,"slug": string,"steps": Json | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving": number,"kit_url"?: string | null,"name": string,"slug": string,"steps"?: Json | null,"updated_at"?: string
+                    "amounts"?: Json | null,"category_id": string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving": number,"kit_url"?: string | null,"name": string,"slug": string,"steps"?: Json | null,"updated_at"?: string
                   }
                   Update: {
-                    "category_id"?: string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving"?: number,"kit_url"?: string | null,"name"?: string,"slug"?: string,"steps"?: Json | null,"updated_at"?: string
+                    "amounts"?: Json | null,"category_id"?: string,"id"?: string,"is_active"?: boolean,"kcal_note"?: string | null,"kcal_per_serving"?: number,"kit_url"?: string | null,"name"?: string,"slug"?: string,"steps"?: Json | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

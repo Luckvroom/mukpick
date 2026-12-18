@@ -168,6 +168,14 @@ export function CookMode({ dish, ingredients, have, onClose, now = () => Date.no
                 </li>
               ))}
             </ul>
+            {dish.amounts && dish.amounts.length > 0 && (
+              <>
+                <h3 className={styles.amountsTitle}>2인분 분량</h3>
+                <ul className={styles.amounts} aria-label="2인분 재료 분량">
+                  {dish.amounts.map((a) => <li key={a}>{a}</li>)}
+                </ul>
+              </>
+            )}
             <MissingBuyLinks place="cook" nextBar={false} kit={dish} ingredients={ingredients.filter((i) => !checked.has(i.id))} title="준비 안 된 재료 사기" />
           </>
         )}

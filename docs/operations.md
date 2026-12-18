@@ -63,6 +63,10 @@
 
 - 음식별 조리 순서는 `scripts/dish-steps.json`(음식 이름 → 순서)에 직접 쓴 글이다. 고친 뒤 `npm run seed:build` 로
   앱 내장 카탈로그와 `supabase/seed.sql` 을 다시 만든다.
+- 2인분 재료 분량은 `scripts/dish-amounts.json`(음식 이름 → "돼지고기 200g" 같은 줄)이다. 조리 순서도 2인분 기준으로 쓴다
+  (칼로리는 그대로 1인분). 재료·메뉴를 더하거나 순서·분량을 고친 뒤에는 `npm run seed:build` 하고,
+  `npx tsx scripts/build-seed.ts --catalog-migration <이전 catalog.json> supabase/migrations/<새 이름>.sql` 로 운영 DB 용 파일을 만든다.
+  새 재료는 기존 재료 순서가 바뀌지 않게 `prototype/data.js` 재료 목록 맨 뒤에 붙인다.
 - 운영 DB 에는 `supabase/migrations/20261208000001_dish_steps.sql` 이 넣는다(순서가 비어 있는 음식만 채운다).
   나중에 순서를 고치면 `npx tsx scripts/build-seed.ts --steps-migration supabase/migrations/<새 이름>.sql` 로 새 파일을 만들되,
   이미 순서가 있는 음식은 바뀌지 않으니 그 음식은 관리자 화면에서 고친다.

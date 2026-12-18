@@ -14,6 +14,8 @@ export interface Category { id: CategoryId; name: string; sort: number }
 export interface Dish {
   id: string; slug: string; name: string; categoryId: CategoryId; kcalPerServing: number;
   kcalNote: string | null; keyIngredientIds: string[]; optionalIngredientIds: string[]; steps: string[] | null; isActive: boolean;
+  /** 2인분 재료 분량("돼지고기 200g" 같은 줄, 양념 포함). 만드는 순서도 2인분 기준이다. 없으면 키가 없다 */
+  amounts?: string[];
   /** 밀키트 쿠팡 파트너스 링크(있을 때만) */
   kitUrl?: string | null;
 }

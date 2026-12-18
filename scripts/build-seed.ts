@@ -30,9 +30,11 @@ export const dishId = (name: string) => uuidv5(`dish:${name}`, MUKPICK_NS);
 // 밥을 함께 먹는 국·찌개·반찬은 '밥 제외', 밥이 들어간 한 그릇 음식은 '밥 포함'
 const WITH_RICE = new Set(['오야코동', '규동', '가츠동', '사케동', '에비동', '김치볶음밥', '일본식 카레',
   '양배추 참치덮밥', '참치마요 오니기리', '연어 오니기리',
-  '콩나물밥', '짜장밥', '달걀볶음밥', '새우볶음밥', '깻잎 참치 주먹밥', '오므라이스', '유부초밥', '가지 덮밥', '캘리포니아롤']);
+  '콩나물밥', '짜장밥', '달걀볶음밥', '새우볶음밥', '깻잎 참치 주먹밥', '오므라이스', '유부초밥', '가지 덮밥', '캘리포니아롤',
+  '굴국밥', '닭죽', '버섯 굴소스덮밥']);
 const NOT_SIDE_KOREAN = new Set(['김밥', '비빔밥', '김치볶음밥', '김치전', '애호박전',
-  '바지락칼국수', '잔치국수', '비빔국수', '만둣국', '떡국', '부추전']);
+  '바지락칼국수', '잔치국수', '비빔국수', '만둣국', '떡국', '부추전',
+  '미나리전', '굴전', '비빔 막국수', '수제비']);
 const EXTRA_SIDES = new Set(['미소시루', '니쿠자가']);
 
 function kcalNote(name: string, cat: CategoryId): string | null {
@@ -53,7 +55,11 @@ export function loadSteps(path: string, dishNames: string[]): Map<string, string
   return new Map(Object.entries(raw));
 }
 
-export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json', stepsPath = 'scripts/dish-steps.json'): Catalog {
+/** 직접 쓴 2인분 재료 분량(음식 이름 → "돼지고기 200g" 같은 줄). 검사는 조리 순서와 같다 */
+export const loadAmounts = loadSteps;
+
+export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json', stepsPath = 'scripts/dish-steps.json',
+  amountsPath = 'scripts/dish-amounts.json'): Catalog {
   const ingredients: Ingredient[] = p.INGREDIENTS.map((i, idx) => ({
     id: ingredientId(i.name), name: i.name, groupId: i.group, shape: i.shape as ShapeKind, color: i.color,
     kcalPer100g: i.kcal ?? null, nutritionSource: 'prototype-estimate', isStaple: false, isActive: true, sort: idx,
@@ -69,10 +75,13 @@ export function buildCatalog(p: PrototypeData, aliasPath = 'scripts/aliases.json
   const aliases = Object.fromEntries(Object.entries(aliasMap).map(([a, n]) => [a, need(n)]));
 
   const steps = loadSteps(stepsPath, p.DISHES.map((d) => d.name));
+  const amounts = loadAmounts(amountsPath, p.DISHES.map((d) => d.name));
   const dishes: Dish[] = p.DISHES.map((d) => ({
     id: dishId(d.name), slug: d.name.replace(/\s+/g, '-'), name: d.name, categoryId: d.cat,
     kcalPerServing: d.kcal, kcalNote: kcalNote(d.name, d.cat),
     keyIngredientIds: d.main.map(need), optionalIngredientIds: [], steps: steps.get(d.name) ?? null, isActive: true,
+    // 분량이 있는 음식만 키를 둔다(서버 get_catalog 도 같다)
+    ...(amounts.has(d.name) ? { amounts: amounts.get(d.name) } : {}),
   }));
 
   const dayThemes: DayTheme[] = p.DAY_PLAN.map((t) => ({
@@ -108,10 +117,11 @@ const ingredientsSql = (xs: Ingredient[]) => upsert('ingredients',
     q(i.nutritionSource), q(i.isStaple), q(i.isActive), i.sort]), ['id']);
 const aliasesSql = (xs: [string, string][]) => upsert('ingredient_aliases', ['alias', 'ingredient_id'],
   xs.map(([a, id]) => [q(a), q(id)]), ['alias']);
+const jsonb = (v: string[] | null | undefined) => (v ? `${q(JSON.stringify(v))}::jsonb` : 'null');
 const dishesSql = (xs: Dish[]) => upsert('dishes',
-  ['id', 'slug', 'name', 'category_id', 'kcal_per_serving', 'kcal_note', 'steps', 'is_active'],
+  ['id', 'slug', 'name', 'category_id', 'kcal_per_serving', 'kcal_note', 'steps', 'amounts', 'is_active'],
   xs.map((d) => [q(d.id), q(d.slug), q(d.name), q(d.categoryId), d.kcalPerServing, q(d.kcalNote),
-    d.steps ? `${q(JSON.stringify(d.steps))}::jsonb` : 'null', q(d.isActive)]), ['id']);
+    jsonb(d.steps), jsonb(d.amounts), q(d.isActive)]), ['id']);
 const dishIngredientsSql = (xs: Dish[]) => upsert('dish_ingredients', ['dish_id', 'ingredient_id', 'is_key', 'sort'],
   xs.flatMap((d) => [
     ...d.keyIngredientIds.map((id, i) => [q(d.id), q(id), 'true', i]),

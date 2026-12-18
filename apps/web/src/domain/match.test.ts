@@ -3,9 +3,9 @@ import { matchDishes, ratioOf } from './match';
 
 test('ready dishes first, more hits breaks ties', () => {
   const r = matchDishes(cat, ids('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근'), ['korean']);
-  // 다 갖춰진 메뉴 5개: 재료를 많이 쓰는 것부터, 같으면 이름순
-  expect(r.slice(0, 5).map((m) => m.dish.name)).toEqual(['김치찌개', '계란말이', '두부김치', '두부조림', '달걀국']);
-  expect(r[5].ratio).toBeLessThan(1);
+  // 다 갖춰진 메뉴 8개: 재료를 많이 쓰는 것부터, 같으면 이름순
+  expect(r.slice(0, 8).map((m) => m.dish.name)).toEqual(['김치찌개', '동그랑땡', '김치찜', '계란말이', '두부김치', '두부조림', '계란찜', '달걀국']);
+  expect(r[8].ratio).toBeLessThan(1);
 });
 
 test('fewer missing ranks higher at equal ratio', () => {

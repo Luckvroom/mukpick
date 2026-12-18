@@ -74,10 +74,19 @@ function DishScreen() {
       {allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl) && <CoupangNotice />}
       <NextBuyBar place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
 
+      {dish.amounts && dish.amounts.length > 0 && (
+        <>
+          <h2>재료 분량 <span className={styles.serving}>2인분</span></h2>
+          <ul className={styles.amounts} aria-label="2인분 재료 분량">
+            {dish.amounts.map((a) => <li key={a}>{a}</li>)}
+          </ul>
+        </>
+      )}
+
       {steps.length > 0 && (
         <>
           <div className={styles.stepsHead}>
-            <h2>만드는 순서</h2>
+            <h2>만드는 순서{dish.amounts?.length ? <> <span className={styles.serving}>2인분 기준</span></> : null}</h2>
             <button type="button" className={styles.cookBtn} onClick={openCook}>
               <svg viewBox="0 0 20 20" width="1.1em" height="1.1em" aria-hidden="true" focusable="false">
                 <path d="M3 9h14v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9Zm-1 0h16M7 3.5c0 1.2 1 1.3 1 2.5M11 3.5c0 1.2 1 1.3 1 2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

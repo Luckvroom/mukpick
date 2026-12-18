@@ -16,7 +16,7 @@ async function stock(...names: string[]) {
 }
 
 test('shows ready verdict and missing chips', async () => {
-  await stock('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근');
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '당근');
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
   expect(within(rows[0]).getByRole('heading', { name: /김치찌개/ })).toBeInTheDocument();
@@ -26,11 +26,11 @@ test('shows ready verdict and missing chips', async () => {
   const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
   expect(within(jeyuk).getByText('1가지만 더 있으면 돼요')).toBeInTheDocument();
   expect(within(jeyuk).getByText('고추장 없음')).toBeInTheDocument();
-  expect(screen.getByText(/한식에서 \d+개, 지금 바로 만들 수 있는 메뉴 5개/)).toBeInTheDocument();
+  expect(screen.getByText(/한식에서 \d+개, 지금 바로 만들 수 있는 메뉴 4개/)).toBeInTheDocument();
 });
 
 test('each found menu has a visible link to its detail page', async () => {
-  await stock('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근');
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '당근');
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
   const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
@@ -159,7 +159,7 @@ test('missing ingredients in found menus get a coupang link and one notice', asy
   const c = cloneCat();
   for (const i of c.ingredients) if (i.name === '고추장' || i.name === '돼지고기') i.buyUrl = `https://link.coupang.com/a/${i.name}`;
   await defaultCatalogDeps.cache.set(c);
-  await stock('김치', '돼지고기', '두부', '대파', '양파', '달걀', '당근');
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '당근');
   renderApp(<ResultsPage />, { route: '/results?cats=korean' });
   const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
   const jeyuk = rows.find((r) => within(r).queryByRole('heading', { name: /제육볶음/ }))!;
