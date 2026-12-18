@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { collectionPath, collections, findCollection } from '../../domain/collections';
+import { CoupangNotice, KitLink } from '../buy/BuyLink';
 import styles from './list.module.css';
 
-/** 조건별 메뉴 모음: 음식 구분, 칼로리, 재료 수, 밥·면·국 */
+/** 메뉴 모음: 음식 구분, 상황(비 오는 날·술안주 …), 칼로리, 재료 수, 밥·면·국 */
 export function ListPage() {
   const { slug = '' } = useParams();
   const { catalog } = useCatalog();
@@ -37,9 +38,11 @@ export function ListPage() {
             </h2>
             <p className={styles.meta}>{catName(d.categoryId)}, 1인분 기준</p>
             <p className={styles.need}>재료: {d.keyIngredientIds.map((id) => nameOf.get(id)).filter(Boolean).join(', ')}</p>
+            <KitLink dish={d} place="list" label="밀키트 사기" className={styles.kit} />
           </li>
         ))}
       </ol>
+      {page.dishes.some((d) => d.kitUrl) && <CoupangNotice />}
 
       <h2 className={styles.sub}>다른 모음</h2>
       <div className={styles.related}>

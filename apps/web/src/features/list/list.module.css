@@ -18,3 +18,4 @@
 .plain { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .cta { display: inline-block; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
 .cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }
+.dishes .kit { margin-top: 10px; }

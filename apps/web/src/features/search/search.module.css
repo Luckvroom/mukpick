@@ -1,5 +1,8 @@
+.finder {
+  margin-top: 44px; padding: 26px 26px 22px; background: var(--ink); color: #fff; border-radius: 24px;
+  display: flex; flex-direction: column; gap: 18px;
+}
 .search {
-  margin-top: 44px; padding: 26px 26px 18px; background: var(--ink); color: #fff; border-radius: 24px;
   display: grid; grid-template-columns: auto 1fr auto; gap: 14px 22px; align-items: center;
 }
 .search h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; }
@@ -86,7 +89,7 @@
   .links a { flex: 1 1 0; text-align: center; }
 }
 @media (max-width: 520px) {
-  .search { padding: 20px 16px 14px; }
+  .finder { padding: 20px 16px 18px; }
   .results:first-child { margin-top: 4px; }
   .resultsHead { row-gap: 6px; }
   .resultsHead h2 { font-size: 1.5rem; }

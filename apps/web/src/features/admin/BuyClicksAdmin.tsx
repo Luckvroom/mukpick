@@ -7,6 +7,7 @@ import styles from './admin.module.css';
 export const PLACE_NAMES: Record<string, string> = {
   results: '찾은 메뉴', dish: '요리 페이지', with: '재료별 페이지', nextbuy: '하나만 더 있으면',
   shopping: '장보기 목록', cup: '메뉴 월드컵', today: '오늘 뭐 먹지', cook: '요리 모드', plan: '일주일 식단', home: '첫 화면 오늘 저녁',
+  situation: '첫 화면 상황별 메뉴', list: '메뉴 모음',
 };
 const PERIODS = [7, 30, 90];
 

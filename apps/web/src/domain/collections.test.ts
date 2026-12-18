@@ -7,7 +7,7 @@ test('one collection per category, then the rule based ones', () => {
   const all = collections(cat);
   expect(all.slice(0, 5).map((x) => x.slug)).toEqual(['양식', '일식', '한식', '다이어트식', '군것질']);
   expect(all.map((x) => x.slug)).toEqual(expect.arrayContaining(['300kcal-이하', '500kcal-이하', '재료-3개-이하', '밥-요리', '면-요리', '국-찌개']));
-  expect(all.reduce((n, x) => n + (x.slug.includes('-') ? 0 : x.dishes.length), 0)).toBe(cat.dishes.length);
+  expect(all.reduce((n, x) => n + (x.slug.includes('-') || x.situation ? 0 : x.dishes.length), 0)).toBe(cat.dishes.length);
   expect(new Set(all.map((x) => x.slug)).size).toBe(all.length);
 });
 

@@ -1,5 +1,6 @@
 // 조건별 메뉴 모음(/list/한식, /list/300kcal-이하 …)과 "오늘 뭐 먹지" 뽑기.
 // 화면(features/list, features/today)과 빌드 때 미리 만드는 HTML(scripts/prerender.ts)이 같은 규칙을 쓴다.
+import { SITUATIONS } from './situations';
 import type { Catalog, CategoryId, Dish } from './types';
 
 export interface Collection {
@@ -11,6 +12,8 @@ export interface Collection {
   title: string;
   lead: string;
   dishes: Dish[];
+  /** 상황별 모음이면 첫 화면 버튼 글자 */
+  situation?: string;
 }
 
 const byName = (a: Dish, b: Dish) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -33,7 +36,7 @@ const RULES: Rule[] = [
 
 export const collectionPath = (slug: string) => `/list/${encodeURIComponent(slug)}`;
 
-/** 메뉴가 하나라도 있는 모음 전부: 음식 구분별 모음 다음에 조건별 모음 */
+/** 메뉴가 하나라도 있는 모음 전부: 음식 구분별, 상황별, 조건별 순서 */
 export function collections(c: Catalog): Collection[] {
   const active = c.dishes.filter((d) => d.isActive);
   const idOf = new Map(c.ingredients.map((i) => [i.name, i.id]));
@@ -41,12 +44,20 @@ export function collections(c: Catalog): Collection[] {
     const dishes = active.filter((d) => d.categoryId === cat.id).sort(byName);
     return { slug: cat.name, name: cat.name, title: `${cat.name} 메뉴 ${dishes.length}가지`, lead: `${cat.name} 메뉴를 재료, 1인분 칼로리와 함께 모았어요.`, dishes };
   });
+  const dishByName = new Map(active.map((d) => [d.name, d]));
+  for (const x of SITUATIONS) {
+    const dishes = x.dishes.map((n) => dishByName.get(n)).filter((d): d is Dish => !!d);
+    out.push({ slug: x.slug, name: x.name, title: `${x.name} 추천 ${dishes.length}가지`, lead: x.lead, dishes, situation: x.label });
+  }
   for (const r of RULES) {
     const dishes = active.filter((d) => r.keep(d, (names) => names.some((n) => d.keyIngredientIds.includes(idOf.get(n) ?? '')))).sort(r.sort);
     out.push({ slug: r.slug, name: r.name, title: `${r.name} ${dishes.length}가지`, lead: r.lead, dishes });
   }
   return out.filter((x) => x.dishes.length > 0 && !/[\s/]/.test(x.slug));
 }
+
+/** 첫 화면 버튼에 쓰는 상황별 모음(메뉴가 있는 것만) */
+export const situationCollections = (c: Catalog): Collection[] => collections(c).filter((x) => x.situation);
 
 export function findCollection(c: Catalog, slug: string): Collection | null {
   return collections(c).find((x) => x.slug === slug) ?? null;
