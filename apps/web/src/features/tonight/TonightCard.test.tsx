@@ -53,3 +53,17 @@ test('without a kit there is no buy button or notice; all ingredients at home ch
   expect(box.queryByText('밀키트로 바로 사기')).toBeNull();
   expect(box.queryByText(COUPANG_NOTICE)).toBeNull();
 });
+
+test('making it comes before the kit, and a ready dinner has no kit button', async () => {
+  const c = withCatalog('https://link.coupang.com/a/kit');
+  const { unmount } = renderApp(<TonightCard ingredientIds={[]} now={now} />);
+  const links = within(await card()).getAllByRole('link').map((a) => a.textContent);
+  expect(links.indexOf('재료 사서 만들기')).toBeLessThan(links.findIndex((t) => t?.startsWith('밀키트로 바로 사기')));
+  unmount();
+  sessionStorage.clear();
+  renderApp(<TonightCard ingredientIds={c.ingredients.map((i) => i.id)} now={now} />);
+  const box = within(await card());
+  expect(box.getByRole('link', { name: '있는 재료로 만들기' })).toBeInTheDocument();
+  expect(box.queryByText('밀키트로 바로 사기')).toBeNull();
+  expect(box.queryByText(COUPANG_NOTICE)).toBeNull();
+});

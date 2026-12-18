@@ -177,3 +177,32 @@ test('no coupang links or notice in found menus without links', async () => {
   expect(screen.queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
   expect(screen.queryByText(COUPANG_NOTICE)).toBeNull();
 });
+
+const nextBuyHeading = () => screen.findByRole('heading', { name: '하나만 더 있으면' });
+
+test('one-more-ingredient sits below the ready menus and above the rest, sharing one notice', async () => {
+  const c = cloneCat();
+  for (const i of c.ingredients) if (i.name === '달걀') i.buyUrl = 'https://link.coupang.com/a/egg';
+  await defaultCatalogDeps.cache.set(c);
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '당근');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  const rows = await screen.findAllByRole('listitem', { name: /메뉴$/ });
+  const box = (await nextBuyHeading()).closest('section')!;
+  const lastReady = rows.filter((r) => within(r).queryByText('지금 있는 재료로 만들 수 있어요')).at(-1)!;
+  const firstShort = rows.find((r) => !within(r).queryByText('지금 있는 재료로 만들 수 있어요'))!;
+  expect(lastReady.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(box.compareDocumentPosition(firstShort) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(within(box).getByText('달걀').closest('p')).toHaveTextContent(/^달걀만 있으면 메뉴 \d+개 더 가능해요$/);
+  expect(within(box).getByRole('link', { name: '달걀 쿠팡에서 보기' })).toHaveTextContent(/^쿠팡에서 달걀 보기$/);
+  expect(screen.getAllByText(COUPANG_NOTICE)).toHaveLength(1);
+});
+
+test('one-more-ingredient only counts menus in the chosen category', async () => {
+  await stock('김치', '돼지고기', '두부', '대파', '양파', '당근');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  const box = (await nextBuyHeading()).closest('section')!;
+  const korean = new Set(cat.dishes.filter((d) => d.categoryId === 'korean').map((d) => d.name));
+  for (const a of within(box).getAllByRole('link').filter((l) => l.getAttribute('href')?.startsWith('/dish/'))) {
+    expect(korean.has(a.textContent ?? '')).toBe(true);
+  }
+});

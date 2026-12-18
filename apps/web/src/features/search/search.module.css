@@ -130,3 +130,5 @@
 }
 @keyframes quickIn { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .quick { transition: none; animation: none; } }
+.nextBuySlot { margin: 4px 0 28px; }
+.nextBuySlot > section { margin-top: 0; }

@@ -97,6 +97,7 @@ test('suggests one more ingredient once the fridge has something to build on', a
   await user.type(screen.getByLabelText('재료 이름'), '두부{enter}');
   const box = (await screen.findByRole('heading', { name: '하나만 더 있으면' })).closest('section')!;
   expect(within(box).getByText('대파')).toBeInTheDocument();
+  expect(within(box).getByText('대파').closest('p')).toHaveTextContent(/^대파만 있으면 메뉴 \d+개 더 가능해요$/);
   expect(within(box).getByRole('link', { name: '미소시루' })).toHaveAttribute('href', `/dish/${encodeURIComponent('미소시루')}`);
 });
 
@@ -114,7 +115,9 @@ test('next buy shows a coupang link and the notice when the ingredient has one',
   c.ingredients.find((i) => i.name === '대파')!.buyUrl = 'https://link.coupang.com/a/x';
   await defaultCatalogDeps.cache.set(c);
   const box = await nextBuyBox();
-  expect(await within(box).findByRole('link', { name: '대파 쿠팡에서 보기' })).toHaveAttribute('href', 'https://link.coupang.com/a/x');
+  const buy = await within(box).findByRole('link', { name: '대파 쿠팡에서 보기' });
+  expect(buy).toHaveAttribute('href', 'https://link.coupang.com/a/x');
+  expect(buy).toHaveTextContent(/^쿠팡에서 대파 보기$/);
   expect(within(box).getByText(COUPANG_NOTICE)).toBeInTheDocument();
 });
 

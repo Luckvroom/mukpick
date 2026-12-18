@@ -31,6 +31,11 @@ test('compact link shows a short label', () => {
   expect(screen.getByRole('link', { name: '대파 쿠팡에서 보기' })).toHaveTextContent(/^쿠팡$/);
 });
 
+test('named link puts the ingredient in the label', () => {
+  render(<BuyLink ingredient={pa} place="nextbuy" named />);
+  expect(screen.getByRole('link', { name: '대파 쿠팡에서 보기' })).toHaveTextContent(/^쿠팡에서 대파 보기$/);
+});
+
 test('nothing is drawn for an ingredient without a link', () => {
   const { container } = render(<BuyLink ingredient={{ ...pa, buyUrl: null }} place="dish" />);
   expect(container).toBeEmptyDOMElement();

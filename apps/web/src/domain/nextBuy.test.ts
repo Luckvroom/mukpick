@@ -48,3 +48,12 @@ test('inactive dishes and ingredients are not suggested', () => {
   c2.ingredients.find((i) => i.id === byName('대파').id)!.isActive = false;
   expect(suggestNextBuy(c2, ids('된장', '두부'), 50).find((s) => s.ingredient.name === '대파')).toBeUndefined();
 });
+
+test('only dishes in the chosen categories count when categories are given', () => {
+  const fridge = ids('달걀', '밥', '양파', '대파', '김치');
+  const out = suggestNextBuy(cat, fridge, 50, ['korean']);
+  expect(out.length).toBeGreaterThan(0);
+  for (const s of out) for (const d of s.dishes) expect(d.categoryId).toBe('korean');
+  const all = suggestNextBuy(cat, fridge, 50).flatMap((s) => s.dishes);
+  expect(all.some((d) => d.categoryId !== 'korean')).toBe(true);
+});

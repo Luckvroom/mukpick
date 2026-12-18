@@ -29,7 +29,10 @@ function SeenIcon() {
  *  앱 안의 다른 버튼(남색 테두리)과 한눈에 구분되도록 빨간 바탕 + 바깥 링크 아이콘으로 보여 준다.
  *  누르면 어느 화면(place)에서 눌렸는지 익명으로 센다. 링크가 없는 재료면 아무것도 그리지 않는다 */
 // 오늘 이미 본 재료는 흰 바탕 + 체크로 바뀌어, 쿠팡에서 돌아왔을 때 어디까지 봤는지 보인다(다시 눌러 볼 수는 있다)
-export function BuyLink({ ingredient, place, compact = false }: { ingredient: Ingredient; place: BuyPlace; compact?: boolean }) {
+// named 면 버튼에 재료 이름을 넣는다("쿠팡에서 대파 보기"): 버튼만 따로 보여도 무엇을 사러 가는지 알 수 있게
+export function BuyLink({ ingredient, place, compact = false, named = false }: {
+  ingredient: Ingredient; place: BuyPlace; compact?: boolean; named?: boolean;
+}) {
   const seen = useBuySeen().has(ingredient.id);
   const url = ingredient.buyUrl;
   if (!url) return null;
@@ -37,7 +40,7 @@ export function BuyLink({ ingredient, place, compact = false }: { ingredient: In
     <a className={`${compact ? styles.compact : styles.link}${seen ? ` ${styles.seen}` : ''}`} href={url} target="_blank"
       rel="sponsored noopener noreferrer" aria-label={`${ingredient.name} 쿠팡에서 보기${seen ? ', 오늘 봤어요' : ''}`}
       onClick={() => { bumpBuyClick(ingredient.id, place); markBuySeen(ingredient.id); }}>
-      {compact ? '쿠팡' : seen ? '다시 보기' : '쿠팡에서 보기'}
+      {compact ? '쿠팡' : seen ? '다시 보기' : named ? `쿠팡에서 ${ingredient.name} 보기` : '쿠팡에서 보기'}
       {seen ? <SeenIcon /> : <ExternalIcon />}
     </a>
   );

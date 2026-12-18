@@ -16,6 +16,6 @@
 .next:hover { background: var(--glass); }
 @media (max-width: 560px) {
   .card { padding: 14px 16px 12px; margin-bottom: 20px; }
-  .actions .kit { flex: 1 0 100%; font-size: 1.1rem; }
-  .cook { flex: 1 1 auto; }
+  .cook { flex: 1 0 100%; font-size: 1.1rem; }
+  .actions .kit, .next { flex: 1 1 auto; }
 }
