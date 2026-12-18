@@ -15,10 +15,16 @@ const dishCount = cat.dishes.length;
 const listCount = collections(cat).length;
 const planCount = weekPlans(cat).length;
 
+// 사이트 전체(페이지 수백 개)를 만드는 데 몇 초 걸린다: 기본 카탈로그 결과는 한 번만 만들어 함께 읽고,
+// 카탈로그를 바꿔 새로 만드는 테스트는 시간 제한을 넉넉히 둔다
+vi.setConfig({ testTimeout: 60_000 });
+let shared: string | undefined;
 function run(c: Catalog = cat) {
+  if (c === cat && shared) return shared;
   const dist = mkdtempSync(join(tmpdir(), 'mukpick-'));
   writeFileSync(join(dist, 'index.html'), template);
   prerender(dist, c);
+  if (c === cat) shared = dist;
   return dist;
 }
 const dishHtml = (name: string, dist = run()) => readFileSync(join(dist, 'dish', `${name}.html`), 'utf8');
