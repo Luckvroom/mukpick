@@ -29,8 +29,6 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         // 오류 수집 SDK 는 DSN 이 있을 때만 받으므로 미리 저장하지 않는다
         globIgnores: ['dish/**', 'with/**', 'list/**', 'plan/**', 'today.html', 'sitemap.xml', 'assets/sentry-*.js'],
-        // 저녁 알림(푸시)을 받아 보여 주는 코드
-        importScripts: ['/push-sw.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/auth\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,

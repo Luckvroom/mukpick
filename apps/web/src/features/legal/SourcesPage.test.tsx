@@ -47,9 +47,7 @@ test('privacy page tells that coupang link clicks are counted without who clicke
   expect(screen.getByText(/180일이 지나면 지워요/)).toBeInTheDocument();
 });
 
-test('privacy page explains the dinner alert address and when it is deleted', () => {
+test('privacy page no longer mentions dinner alerts', () => {
   renderApp(<PrivacyPage />);
-  expect(screen.getByText(/저녁 메뉴 알림을 켜면 알림을 보내기 위해 브라우저가 만든 알림 주소와 암호화 키를 저장해요/)).toBeInTheDocument();
-  expect(screen.getByText(/알림 주소는 알림을 끄면 바로 지우고/)).toBeInTheDocument();
-  expect(screen.getByText(/브라우저 알림 서버/)).toBeInTheDocument();
+  expect(screen.queryByText(/알림/)).toBeNull();
 });

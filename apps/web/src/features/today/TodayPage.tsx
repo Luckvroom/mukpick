@@ -8,7 +8,6 @@ import type { CategoryId } from '../../domain/types';
 import { Shape } from '../../shapes/Shape';
 import { MissingBuyLinks } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
-import { DinnerAlert } from '../install/DinnerAlert';
 import styles from './today.module.css';
 
 /** "오늘 뭐 먹지": 냉장고를 채우지 않아도, 누르면 메뉴 하나를 뽑아 준다 */
@@ -66,7 +65,6 @@ function TodayScreen() {
         <span>두 메뉴 중 더 끌리는 쪽을 골라 오늘 저녁을 정해요</span>
       </Link>
 
-      <DinnerAlert place="today" />
 
       <h2 className={styles.sub}>일주일 식단</h2>
       <div className={styles.lists}>

@@ -16,9 +16,5 @@
     "deploy:web": "npm run build && npx wrangler pages deploy apps/web/dist --project-name mukpick --branch production && npx tsx scripts/indexnow.ts",
     "deploy:preview": "npm run build && npx wrangler pages deploy apps/web/dist --project-name mukpick --branch main",
     "test:scripts": "vitest run --root ."
-  },
-  "devDependencies": {
-    "@types/web-push": "^3.6.4",
-    "web-push": "^4.0.0"
   }
 }
