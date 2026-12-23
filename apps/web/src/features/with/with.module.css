@@ -21,3 +21,9 @@
 .added { margin: 0; flex-basis: 100%; min-height: 1.5em; color: var(--herb); font-weight: 600; }
 .cta { display: inline-block; border: 0; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
 .cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }
+.related a.indexItem { display: inline-flex; align-items: center; gap: 6px; }
+.own { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 600; }
+.own a { margin-top: 0; }
+.allLink { display: inline-block; margin-top: 14px; color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.home { margin-top: 36px; }
+.home h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 1.5rem; }

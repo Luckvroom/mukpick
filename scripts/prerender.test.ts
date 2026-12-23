@@ -120,7 +120,9 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(3 + planCount + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(4 + planCount + listCount + dishCount + pageCount);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/with</loc>`);
+  expect(xml).not.toContain('/share');
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/today</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/cup</loc>`);
@@ -339,3 +341,31 @@ test('week plan pages: seven dinners, calorie total, shopping list with coupang 
   // 링크가 없는 식단 페이지에는 고지가 없다
   expect(readFileSync(join(run(), 'plan', '다이어트-일주일-식단.html'), 'utf8')).not.toContain(COUPANG_NOTICE);
 }, 30000);
+
+test('ingredient index links every single-ingredient page, grouped', () => {
+  const html = readFileSync(join(run(), 'with.html'), 'utf8');
+  expect(html).toContain('<title>재료별 요리 레시피 모음 · 냉장고 재료로 찾기 | 먹픽</title>');
+  expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/with" />`);
+  expect(html).toContain('<h1>재료별 요리 모아보기</h1>');
+  const singles = withPages(cat).filter((p) => p.ingredients.length === 1);
+  for (const p of singles) expect(html).toContain(`<a href="/with/${encodeURIComponent(p.slug)}">`);
+  expect(html).not.toContain('noindex');
+});
+
+test('ingredient page links back to the index', () => {
+  expect(withHtml('두부')).toContain('<a href="/with">다른 재료 모두 보기</a>');
+});
+
+test('ingredient page offers its own ingredient on coupang with the notice', () => {
+  const c = structuredClone(cat);
+  c.ingredients.find((i) => i.name === '두부')!.buyUrl = 'https://link.coupang.com/a/tofu';
+  const html = withHtml('두부', run(c));
+  expect(html).toContain('<p>냉장고에 두부 없나요? <a href="https://link.coupang.com/a/tofu" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 두부 보기</a></p>');
+  expect(html).toContain(COUPANG_NOTICE);
+});
+
+test('share page has preview tags but is kept out of search', () => {
+  const html = readFileSync(join(run(), 'share.html'), 'utf8');
+  expect(html).toContain('<meta property="og:title" content="친구의 냉장고로 만들 수 있는 메뉴 | 먹픽" />');
+  expect(html).toContain('<meta name="robots" content="noindex" />');
+});

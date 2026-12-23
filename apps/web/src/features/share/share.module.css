@@ -1,0 +1,24 @@
+.page { max-width: 760px; }
+.page > h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 8px; line-height: 1.15; }
+.lead { margin: 0 0 18px; color: var(--muted); }
+.card { padding: 18px 20px; background: #fff; border: 3px solid var(--ink); border-radius: 24px; }
+.label { margin: 0; color: var(--muted); font-weight: 700; }
+.ings { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 600; }
+.ings li { display: inline-flex; align-items: center; gap: 4px; }
+/* 긴 문장이라 제목 글꼴(굵은 장식체)은 작은 화면에서 획이 뭉친다: 본문 글꼴 굵게 */
+.card h1 { margin: 14px 0 6px; font-family: var(--body); font-weight: 800; font-size: clamp(1.35rem, 4.8vw, 1.9rem); line-height: 1.25; letter-spacing: -0.01em; }
+.card h1 strong { color: var(--herb); font-weight: 900; }
+.dishes { list-style: none; margin: 10px 0 0; padding: 0; border-top: 2px solid var(--glass); }
+.dishes li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid var(--glass); }
+.dishes a { color: var(--ink); font-weight: 800; font-size: 1.1rem; text-underline-offset: 3px; }
+.dishes span { color: var(--herb); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.more { margin: 8px 0 0; color: var(--muted); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
+.plain { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.added { margin: 0; flex-basis: 100%; min-height: 1.5em; color: var(--herb); font-weight: 600; }
+.cta { display: inline-block; border: 0; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1rem; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); cursor: pointer; }
+.cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }
+@media (max-width: 560px) {
+  .card { padding: 14px 16px; }
+  .cta { flex: 1 0 100%; text-align: center; }
+}

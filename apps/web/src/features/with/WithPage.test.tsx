@@ -84,3 +84,27 @@ test('needed ingredients with a link get a coupang link and the notice', async (
   expect(within(list).queryByRole('link', { name: '대파 쿠팡에서 보기' })).toBeNull();
   expect(screen.getByText(COUPANG_NOTICE)).toBeInTheDocument();
 });
+
+test('offers the page ingredient itself on coupang below the menus, unless it is in the fridge', async () => {
+  const c = cloneCat();
+  c.ingredients.find((i) => i.name === '두부')!.buyUrl = 'https://link.coupang.com/a/tofu';
+  await defaultCatalogDeps.cache.set(c);
+  const first = at('두부');
+  const buy = await screen.findByRole('link', { name: '두부 쿠팡에서 보기' });
+  expect(buy).toHaveTextContent(/^쿠팡에서 두부 보기$/);
+  expect(buy.closest('p')).toHaveTextContent(/^냉장고에 두부 없나요\?/);
+  const list = screen.getByRole('list', { name: '메뉴' });
+  expect(list.compareDocumentPosition(buy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.getByText(COUPANG_NOTICE)).toBeInTheDocument();
+  first.unmount();
+
+  await localRepos().fridge.add({ kind: 'known', ingredientId: byName('두부').id, name: '두부', addedAt: '' });
+  at('두부');
+  await screen.findByRole('list', { name: '메뉴' });
+  expect(screen.queryByText(/냉장고에 두부 없나요/)).toBeNull();
+});
+
+test('links to every other ingredient', async () => {
+  at('두부');
+  expect(await screen.findByRole('link', { name: '다른 재료 모두 보기' })).toHaveAttribute('href', '/with');
+});

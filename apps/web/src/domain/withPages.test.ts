@@ -1,6 +1,6 @@
 import { byName, cat, cloneCat, dishByName } from '../test/catalog';
 import {
-  dishesWith, findWithPage, MIN_PAIR_DISHES, relatedWithPages, withPages, withPagesForDish, withParticle, withSlug, withTitle,
+  dishesWith, findWithPage, MIN_PAIR_DISHES, relatedWithPages, withIndex, withPages, withPagesForDish, withParticle, withSlug, withTitle,
 } from './withPages';
 
 const names = (ds: { name: string }[]) => ds.map((d) => d.name);
@@ -74,4 +74,12 @@ test('dish links only to ingredients that have another dish', () => {
   expect(pages.map((p) => p.slug)).toEqual(['김치', '돼지고기', '두부', '대파', '양파']);
   // 순두부는 순두부찌개 하나뿐이라 빠지고, 다른 메뉴가 있는 재료만 남는다
   expect(withPagesForDish(cat, dishByName('순두부찌개')).map((p) => p.slug)).toEqual(['달걀', '대파', '양파']);
+});
+
+test('the index lists every single-ingredient page once, grouped', () => {
+  const idx = withIndex(cat);
+  const listed = idx.flatMap((x) => x.pages.map((p) => p.slug));
+  const singles = withPages(cat).filter((p) => p.ingredients.length === 1).map((p) => p.slug);
+  expect(listed.sort()).toEqual([...singles].sort());
+  for (const { group, pages } of idx) for (const p of pages) expect(p.ingredients[0].groupId).toBe(group.id);
 });

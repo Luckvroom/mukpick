@@ -13,7 +13,7 @@ import { planPath, weekPlans, type WeekPlan } from '../apps/web/src/domain/plans
 import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import {
-  relatedWithPages, withPages, withPagesForDish, withParticle, withPath, withTitle, type WithPage,
+  relatedWithPages, WITH_INDEX_PATH, withIndex, withPages, withPagesForDish, withParticle, withPath, withTitle, type WithPage,
 } from '../apps/web/src/domain/withPages';
 
 export const SITE_ORIGIN = 'https://mukpick-1n0.pages.dev';
@@ -29,6 +29,8 @@ export const listUrl = (c: Collection) => `${SITE_ORIGIN}${collectionPath(c.slug
 export const TODAY_URL = `${SITE_ORIGIN}/today`;
 export const CUP_URL = `${SITE_ORIGIN}/cup`;
 export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
+export const WITH_INDEX_URL = `${SITE_ORIGIN}${WITH_INDEX_PATH}`;
+export const SHARE_URL = `${SITE_ORIGIN}/share`;
 export const planUrl = (p: WeekPlan) => `${SITE_ORIGIN}${planPath(p.slug)}`;
 
 const ROOT = '<div id="root"></div>';
@@ -44,7 +46,11 @@ export const listSearchTitle = (c: Collection) => `${c.title} · 레시피와 �
 // "다이어트 식단 일주일", "자취 일주일 식단" 처럼 찾는 말에 맞춘다
 export const planSearchTitle = (p: WeekPlan) => `${p.name}표 · 7일 저녁 메뉴와 장보기 목록 | 먹픽`;
 
-interface PageParts { title: string; desc: string; url: string; type: 'article' | 'website'; body: string; data: unknown }
+interface PageParts {
+  title: string; desc: string; url: string; type: 'article' | 'website'; body: string; data: unknown;
+  /** 검색 결과에 싣지 않을 페이지(주소마다 내용이 달라지는 공유 카드 등) */
+  noindex?: boolean;
+}
 
 function renderPage(template: string, p: PageParts): string {
   if (!template.includes(ROOT)) throw new Error(`index.html 에 ${ROOT} 가 없어 본문을 넣을 수 없습니다`);
@@ -58,6 +64,7 @@ function renderPage(template: string, p: PageParts): string {
     `<meta property="og:type" content="${p.type}" />`,
     `<meta property="og:url" content="${p.url}" />`,
     `<link rel="canonical" href="${p.url}" />`,
+    ...(p.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     jsonLd(p.data),
   ].join('\n    ');
   const shell = `<div id="root"><header><a href="/">먹픽</a> 냉장고에 있는 걸로 뭐 해 먹지?</header><main>${p.body}</main></div>`;
@@ -154,6 +161,7 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
   const shown = page.dishes.slice(0, 5).map((d) => d.name).join(', ');
   const desc = `${names.join(', ')}${withParticle(names[names.length - 1])} 만들 수 있는 메뉴 ${page.dishes.length}가지: ${shown}${page.dishes.length > 5 ? ' 등' : ''}. 더 필요한 재료와 1인분 칼로리를 함께 볼 수 있어요.`;
   const related = relatedWithPages(c, page);
+  const ownBuy = page.ingredients.map((i) => ({ i, url: buyHref(i) })).filter((x): x is { i: Ingredient; url: string } => !!x.url);
 
   const body = [
     '<article>',
@@ -166,9 +174,11 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
         + `<p>${esc([catName(d.categoryId), kcalLine(d)].filter(Boolean).join(', '))}</p>`
         + `<p>${others.length ? `더 필요한 재료: ${others.map(withBuy).join(', ')}` : '다른 재료 없이 만들 수 있어요'}</p>`;
     })),
-    anyBuy && NOTICE,
+    ...ownBuy.map(({ i, url }) => `<p>냉장고에 ${esc(i.name)} 없나요? <a href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 ${esc(i.name)} 보기</a></p>`),
+    (anyBuy || ownBuy.length > 0) && NOTICE,
     related.length > 0 && `<h2>${page.ingredients.length === 1 ? '다른 재료와 함께' : '재료 하나씩 보기'}</h2>${list('ul', related.map((p) =>
       `<a href="${withPath(p.slug)}">${esc(withTitle(p))}</a>`))}`,
+    `<p><a href="${WITH_INDEX_PATH}">다른 재료 모두 보기</a></p>`,
     '<p><a href="/">내 냉장고 재료로 찾기</a></p>',
     '</article>',
   ].filter(Boolean).join('');
@@ -293,8 +303,42 @@ export function renderShoppingHtml(template: string): string {
   });
 }
 
+/** 재료 모아보기(/with): 재료 묶음별로 재료 페이지 링크를 모두 싣는다 */
+export function renderWithIndexHtml(template: string, c: Catalog): string {
+  const groups = withIndex(c);
+  const total = groups.reduce((n, g) => n + g.pages.length, 0);
+  const title = '재료별 요리 모아보기';
+  const desc = `재료 ${total}가지로 찾는 요리 레시피. 두부, 계란, 김치, 감자처럼 냉장고에 있는 재료를 고르면 만들 수 있는 메뉴와 더 필요한 재료, 1인분 칼로리를 볼 수 있어요.`;
+  const body = [
+    '<article>',
+    `<h1>${title}</h1>`,
+    `<p>${esc(desc)}</p>`,
+    ...groups.map(({ group, pages }) => `<h2>${esc(group.name)}</h2>${list('ul', pages.map((p) =>
+      `<a href="${withPath(p.slug)}">${esc(`${p.ingredients[0].name} 요리 ${p.dishes.length}가지`)}</a>`))}`),
+    '<p><a href="/">내 냉장고 재료로 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '재료별 요리 레시피 모음 · 냉장고 재료로 찾기 | 먹픽', desc, url: WITH_INDEX_URL, type: 'website', body,
+    data: {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: title, numberOfItems: total,
+      itemListElement: groups.flatMap((g) => g.pages).map((p, n) => ({ '@type': 'ListItem', position: n + 1, name: withTitle(p), url: withUrl(p) })),
+    },
+  });
+}
+
+/** 공유 카드(/share?i=…). 내용은 주소의 재료로 앱이 만든다. 카톡 미리보기에 보일 제목·설명만 두고 검색에는 싣지 않는다 */
+export function renderShareHtml(template: string): string {
+  const desc = '친구가 보낸 냉장고 재료로 지금 바로 만들 수 있는 메뉴예요. 내 냉장고 재료로도 바로 찾아볼 수 있어요.';
+  const body = ['<article>', '<h1>친구의 냉장고로 만들 수 있는 메뉴</h1>', `<p>${esc(desc)}</p>`, '<p><a href="/">내 냉장고 재료로 찾기</a></p>', '</article>'].join('');
+  return renderPage(template, {
+    title: '친구의 냉장고로 만들 수 있는 메뉴 | 먹픽', desc, url: SHARE_URL, type: 'website', body, noindex: true,
+    data: { '@context': 'https://schema.org', '@type': 'WebPage', name: '친구의 냉장고로 만들 수 있는 메뉴', url: SHARE_URL, description: desc },
+  });
+}
+
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = [], plans: WeekPlan[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -329,6 +373,8 @@ export function prerender(dist: string, c: Catalog) {
   writeFileSync(join(dist, 'today.html'), renderTodayHtml(template, c));
   writeFileSync(join(dist, 'cup.html'), renderCupHtml(template, c));
   writeFileSync(join(dist, 'shopping.html'), renderShoppingHtml(template));
+  writeFileSync(join(dist, 'with.html'), renderWithIndexHtml(template, c));
+  writeFileSync(join(dist, 'share.html'), renderShareHtml(template));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists, plans));
@@ -374,7 +420,7 @@ async function main() {
     source = 'bundled catalog';
   }
   const n = prerender(dist, catalog);
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping`);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping, ingredient index, share`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

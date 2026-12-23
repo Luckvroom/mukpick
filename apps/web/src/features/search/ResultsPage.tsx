@@ -7,12 +7,14 @@ import { PAGE_SIZE } from '../../data/search';
 import { useSession } from '../../data/session';
 import { matchDishes, type DishMatch } from '../../domain/match';
 import { suggestNextBuy } from '../../domain/nextBuy';
+import { readyDishes, shareIngredients, sharePath, shareText } from '../../domain/share';
 import { newSeed, parseSeed, randomDishes } from '../../domain/randomDishes';
 import type { CategoryId } from '../../domain/types';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
 import { CoupangNotice } from '../buy/BuyLink';
 import { NextBuy } from '../fridge/NextBuy';
+import { shareLink } from '../share/shareLink';
 import { DishRow } from './DishRow';
 import styles from './search.module.css';
 import { useSearch } from './useSearch';
@@ -36,6 +38,13 @@ function ResultsView({ summary, action, notice, empty, items, left, loadingMore,
   const ready = items.slice(0, split);
   const rest = items.slice(split);
   const row = (m: DishMatch) => <DishRow key={m.dish.id} m={m} favorite={ACCOUNT_ENABLED ? favoriteFor(m.dish.id) : undefined} />;
+  // 결과 공유: 냉장고 재료를 주소에 담아 보낸다. 받은 사람은 같은 재료로 바로 되는 메뉴를 본다
+  const [shareMsg, setShareMsg] = useState('');
+  const shared = useMemo(() => shareIngredients(catalog, ids), [catalog, ids]);
+  const share = async () => {
+    const ready = readyDishes(catalog, shared.map((i) => i.id)).length;
+    setShareMsg(await shareLink({ title: '내 냉장고로 만들 수 있는 메뉴 | 먹픽', text: shareText(shared, ready), url: `${window.location.origin}${sharePath(shared)}` }));
+  };
   const nextBuy = next.length > 0 && <div className={styles.nextBuySlot}><NextBuy ingredientIds={ids} categoryIds={cats} notice={false} heading="h3" /></div>;
   return (
     <section className={styles.results} aria-labelledby="results-title">
@@ -45,7 +54,9 @@ function ResultsView({ summary, action, notice, empty, items, left, loadingMore,
         <div className={styles.headActions}>
           <Link className={styles.backBtn} to="/">재료 다시 고르기</Link>
           {action}
+          {shared.length > 0 && <button className={styles.shareBtn} type="button" onClick={() => { void share(); }}>결과 공유하기</button>}
         </div>
+        <p role="status" className={styles.shareMsg}>{shareMsg}</p>
       </div>
       {notice && <p role="status" className={styles.offline}>{notice}</p>}
       {items.length === 0

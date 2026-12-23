@@ -3,6 +3,7 @@ import { CategoryPicker } from '../search/CategoryPicker';
 import { QuickSearch } from '../search/QuickSearch';
 import { TonightCard } from '../tonight/TonightCard';
 import { WeekSection } from '../week/WeekPage';
+import { WithLinks } from '../with/WithLinks';
 import { Fridge } from './Fridge';
 import { NextBuy } from './NextBuy';
 import styles from './fridge.module.css';
@@ -22,6 +23,7 @@ function FridgeScreen() {
       <CategoryPicker fridgeCount={fridge.ingredientIds.length} />
       <NextBuy ingredientIds={fridge.ingredientIds} />
       <WeekSection />
+      <WithLinks />
       <QuickSearch names={fridge.display.map((d) => d.name)} />
     </>
   );

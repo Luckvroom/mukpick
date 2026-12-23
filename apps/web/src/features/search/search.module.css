@@ -25,7 +25,7 @@
 .resultsHead h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
 .resultsHead p { margin: 0; color: var(--muted); }
 .headActions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.backBtn, .redrawBtn { padding: 6px 14px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: .9rem; line-height: 1.4; }
+.backBtn, .redrawBtn, .shareBtn { padding: 6px 14px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: .9rem; line-height: 1.4; }
 .backBtn { background: #fff; color: var(--ink); text-decoration: none; }
 .backBtn:hover { background: var(--glass); }
 .redrawBtn { background: var(--yolk); }
@@ -132,3 +132,7 @@
 @media (prefers-reduced-motion: reduce) { .quick { transition: none; animation: none; } }
 .nextBuySlot { margin: 4px 0 28px; }
 .nextBuySlot > section { margin-top: 0; }
+.shareBtn { background: #fff; color: var(--ink); cursor: pointer; }
+.shareBtn:hover { background: var(--glass); }
+.resultsHead .shareMsg { flex-basis: 100%; margin: 0; color: var(--herb); font-weight: 600; font-size: .9rem; }
+.resultsHead .shareMsg:empty { display: none; }

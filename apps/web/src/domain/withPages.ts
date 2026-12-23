@@ -1,6 +1,6 @@
 // 재료별 페이지(/with/두부, /with/달걀-양파): 그 재료가 모두 들어가는 메뉴 모음.
 // 화면(features/with)과 빌드 때 미리 만드는 HTML(scripts/prerender.ts)이 같은 규칙을 쓴다.
-import type { Catalog, Dish, Ingredient } from './types';
+import type { Catalog, Dish, Ingredient, IngredientGroup } from './types';
 
 export interface WithPage {
   /** 주소에 쓰는 이름. 재료 이름을 카탈로그 순서대로 '-' 로 잇는다 */
@@ -89,4 +89,14 @@ export function withPagesForDish(c: Catalog, d: Dish): WithPage[] {
     .filter((i): i is Ingredient => !!i && usable(i))
     .map((i) => page(c, [i]))
     .filter((p) => p.dishes.length > 1); // 이 메뉴 하나뿐인 재료는 갈 곳이 없다
+}
+
+export const WITH_INDEX_PATH = '/with';
+
+/** 재료 모아보기(/with): 메뉴가 있는 재료 하나짜리 페이지를 재료 묶음(채소, 고기·해산물 …)별로 */
+export function withIndex(c: Catalog): { group: IngredientGroup; pages: WithPage[] }[] {
+  const singles = withPages(c).filter((p) => p.ingredients.length === 1);
+  return [...c.groups].sort((a, b) => a.sort - b.sort)
+    .map((group) => ({ group, pages: singles.filter((p) => p.ingredients[0].groupId === group.id) }))
+    .filter((x) => x.pages.length > 0);
 }

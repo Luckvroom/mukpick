@@ -18,6 +18,8 @@ const TermsPage = lazy(() => import('../features/legal/TermsPage').then((m) => (
 const ListPage = lazy(() => import('../features/list/ListPage').then((m) => ({ default: m.ListPage })));
 const TodayPage = lazy(() => import('../features/today/TodayPage').then((m) => ({ default: m.TodayPage })));
 const WithPage = lazy(() => import('../features/with/WithPage').then((m) => ({ default: m.WithPage })));
+const WithIndexPage = lazy(() => import('../features/with/WithIndexPage').then((m) => ({ default: m.WithIndexPage })));
+const SharePage = lazy(() => import('../features/share/SharePage').then((m) => ({ default: m.SharePage })));
 const CupPage = lazy(() => import('../features/cup/CupPage').then((m) => ({ default: m.CupPage })));
 const ShoppingPage = lazy(() => import('../features/shopping/ShoppingPage').then((m) => ({ default: m.ShoppingPage })));
 const PlanPage = lazy(() => import('../features/plan/PlanPage').then((m) => ({ default: m.PlanPage })));
@@ -45,7 +47,9 @@ export const routes: RouteObject[] = [
       { index: true, element: <FridgePage /> },
       { path: 'results', element: <ResultsPage /> },
       { path: 'dish/:slug', element: <DishPage /> },
+      { path: 'with', element: <WithIndexPage /> },
       { path: 'with/:slug', element: <WithPage /> },
+      { path: 'share', element: <SharePage /> },
       { path: 'today', element: <TodayPage /> },
       { path: 'cup', element: <CupPage /> },
       { path: 'list/:slug', element: <ListPage /> },

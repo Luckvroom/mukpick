@@ -206,3 +206,18 @@ test('one-more-ingredient only counts menus in the chosen category', async () =>
     expect(korean.has(a.textContent ?? '')).toBe(true);
   }
 });
+
+test('share button copies a link that carries the fridge', async () => {
+  const user = userEvent.setup();
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+  await stock('김치', '돼지고기', '두부');
+  renderApp(<ResultsPage />, { route: '/results?cats=korean' });
+  await user.click(await screen.findByRole('button', { name: '결과 공유하기' }));
+  expect(await screen.findByText('링크를 복사했어요. 카톡이나 메시지에 붙여 넣어 보내세요.')).toBeInTheDocument();
+  const sent = writeText.mock.calls[0][0] as string;
+  expect(sent).toMatch(/^내 냉장고\(.+\)로 /);
+  const url = new URL(sent.slice(sent.indexOf('http')));
+  expect(url.pathname).toBe('/share');
+  expect(url.searchParams.get('i')!.split(',').sort()).toEqual(['김치', '돼지고기', '두부'].sort());
+});

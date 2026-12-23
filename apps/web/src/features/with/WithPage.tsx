@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
-import { findWithPage, relatedWithPages, withPath, withTitle } from '../../domain/withPages';
+import { findWithPage, relatedWithPages, WITH_INDEX_PATH, withPath, withTitle } from '../../domain/withPages';
 import { Shape } from '../../shapes/Shape';
 import { BuyLink, CoupangNotice } from '../buy/BuyLink';
 import { useFridge } from '../fridge/useFridge';
@@ -32,7 +32,9 @@ function WithScreen() {
   const related = relatedWithPages(catalog, page);
   const othersOf = (keyIds: string[]) => keyIds.filter((id) => !own.has(id)).map((id) => ing.get(id)).filter((i) => !!i);
   // 더 필요한 재료 중 쿠팡 링크가 하나라도 보이면 목록 아래에 파트너스 고지를 한 번 붙인다
-  const anyBuy = page.dishes.some((d) => othersOf(d.keyIngredientIds).some((i) => i.buyUrl));
+  // 이 페이지 재료 자체도 없을 수 있다: 메뉴 목록 아래에 "냉장고에 두부 없나요?" 로 한 줄 둔다(이미 냉장고에 있으면 숨긴다)
+  const ownBuy = page.ingredients.filter((i) => i.buyUrl && !fridge.has(i.id));
+  const anyBuy = ownBuy.length > 0 || page.dishes.some((d) => othersOf(d.keyIngredientIds).some((i) => i.buyUrl));
   const toAdd = page.ingredients.filter((i) => !fridge.has(i.id));
   const names = page.ingredients.map((i) => i.name).join(', ');
   const addAll = () => {
@@ -78,6 +80,9 @@ function WithScreen() {
           );
         })}
       </ol>
+      {ownBuy.map((i) => (
+        <p key={i.id} className={styles.own}>냉장고에 {i.name} 없나요? <BuyLink ingredient={i} place="with" named /></p>
+      ))}
       {anyBuy && <CoupangNotice />}
 
       {related.length > 0 && (
@@ -90,6 +95,7 @@ function WithScreen() {
           </div>
         </>
       )}
+      <Link className={styles.allLink} to={WITH_INDEX_PATH}>다른 재료 모두 보기</Link>
 
       {/* 검색으로 들어온 사람이 이 재료를 냉장고에 넣고 바로 자기 재료로 찾아보게 한다 */}
       <div className={styles.actions}>
