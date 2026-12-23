@@ -18,7 +18,11 @@ export interface BuyClickRow { ingredientId: string; place: string; clicks: numb
 /** 밀키트 링크 클릭 합계(메뉴·화면별) */
 export interface KitClickRow { dishId: string; place: string; clicks: number }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
-/** 매주 숏츠 한 편(관리자 컴퓨터의 mukpick_shorts/scripts/weekly.mjs 가 올린다) */
+/** 매일 숏츠 한 편: 메뉴 하나의 재료·만드는 법(관리자 컴퓨터의 mukpick_shorts/scripts/daily.mjs 가 올린다) */
+export interface DailyShort {
+  day: string; videoPath: string; dishName: string; dishSlug: string; title: string; description: string; hashtags: string; createdAt: string;
+}
+/** 예전 매주 숏츠 한 편(mukpick_shorts/scripts/weekly.mjs, 지금은 손으로만 돌린다) */
 export interface WeeklyShort {
   weekStart: string; videoPath: string; title: string; description: string; hashtags: string;
   dishes: { dayName: string; name: string; slug: string; kcal: number }[]; createdAt: string;
@@ -45,6 +49,7 @@ export interface AdminApi {
   /** 클릭이 처음 쌓인 날(YYYY-MM-DD). 아직 없으면 null */
   clicksSince(): Promise<string | null>;
   /** 최근 것부터 */
+  dailyShorts(): Promise<DailyShort[]>;
   weeklyShorts(): Promise<WeeklyShort[]>;
   /** 비공개 저장소의 영상을 잠깐(1시간) 열 수 있는 주소. download 를 주면 그 이름으로 내려받는다 */
   shortUrl(videoPath: string, download?: string): Promise<string>;
@@ -109,6 +114,13 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
     },
     customStats: async () => must(await client.from('custom_ingredient_stats').select('name, count')
       .order('count', { ascending: false }).limit(200)),
+    async dailyShorts() {
+      const rows = must(await client.from('daily_shorts').select('*').order('day', { ascending: false }).limit(31));
+      return rows.map((r) => ({
+        day: r.day, videoPath: r.video_path, dishName: r.dish_name, dishSlug: r.dish_slug,
+        title: r.title, description: r.description, hashtags: r.hashtags, createdAt: r.created_at,
+      }));
+    },
     async weeklyShorts() {
       const rows = must(await client.from('weekly_shorts').select('*').order('week_start', { ascending: false }).limit(20));
       return rows.map((r) => ({

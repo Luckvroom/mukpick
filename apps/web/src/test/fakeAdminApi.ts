@@ -42,6 +42,15 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
       return days === 7 ? [] : [{ dishId: id(catalog.dishes[0].name), place: 'cup', clicks: 6 }];
     },
     clicksSince: async () => '2026-12-01',
+    dailyShorts: async () => [{
+      day: '2026-12-23', videoPath: 'daily/2026-12-23.mp4', dishName: '연근조림', dishSlug: '연근조림',
+      title: '연근, 간장 있으면 연근조림 (재료·만드는 법)', description: '연근조림 만드는 법이에요.',
+      hashtags: '#연근조림 #냉장고파먹기 #먹픽 #shorts', createdAt: '2026-12-23T00:05:00Z',
+    }, {
+      day: '2026-12-22', videoPath: 'daily/2026-12-22.mp4', dishName: '김치찌개', dishSlug: '김치찌개',
+      title: '김치, 돼지고기 있으면 김치찌개 (재료·만드는 법)', description: '김치찌개 만드는 법이에요.',
+      hashtags: '#김치찌개 #먹픽 #shorts', createdAt: '2026-12-22T00:05:00Z',
+    }],
     weeklyShorts: async () => [{
       weekStart: '2026-12-14', videoPath: '2026-12-14.mp4', title: '이번 주 냉장고 파먹기 식단 7가지 (12/14 – 12/20)',
       description: '냉장고에 있는 재료로 짜 본 이번 주 식단이에요.\n월 가볍게 시작 · 양배추 참치덮밥 (약 480kcal)',
