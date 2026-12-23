@@ -15,14 +15,18 @@
     <!-- 모든 페이지 공통: 카톡·SNS 공유 미리보기 -->
     <meta property="og:site_name" content="먹픽" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:image" content="https://mukpick-1n0.pages.dev/icons/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
     <!-- home-head: 첫 화면 전용. 미리 만드는 페이지(scripts/prerender.ts)는 이 묶음을 빼고 자기 주소를 넣는다 -->
     <link rel="canonical" href="https://mukpick-1n0.pages.dev/" />
     <meta property="og:title" content="냉장고 파먹기 · 있는 재료로 요리 메뉴 찾기 | 먹픽" />
     <meta property="og:description" content="냉장고에 있는 재료를 넣으면 만들 수 있는 메뉴와 레시피를 찾아 줘요." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mukpick-1n0.pages.dev/" />
+    <!-- 미리보기 그림은 빌드 때 scripts/og.ts 가 만든다(dist/og/home.png) -->
+    <meta property="og:image" content="https://mukpick-1n0.pages.dev/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mukpick-1n0.pages.dev/og/home.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"먹픽","alternateName":["MukPick"],"url":"https://mukpick-1n0.pages.dev/","inLanguage":"ko-KR","description":"냉장고에 있는 재료를 넣으면 만들 수 있는 메뉴와 레시피를 찾아 줘요."}</script>
     <!-- /home-head -->
     <title>냉장고 파먹기 · 있는 재료로 요리 메뉴 찾기 | 먹픽</title>

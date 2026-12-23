@@ -12,6 +12,7 @@ import { categoryCollection, collectionPath, collections, type Collection } from
 import { planPath, weekPlans, type WeekPlan } from '../apps/web/src/domain/plans';
 import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
+import { OG_H, OG_W, writeOgImages, type OgCard } from './og';
 import {
   relatedWithPages, WITH_INDEX_PATH, withIndex, withPages, withPagesForDish, withParticle, withPath, withTitle, type WithPage,
 } from '../apps/web/src/domain/withPages';
@@ -46,8 +47,20 @@ export const listSearchTitle = (c: Collection) => `${c.title} · 레시피와 �
 // "다이어트 식단 일주일", "자취 일주일 식단" 처럼 찾는 말에 맞춘다
 export const planSearchTitle = (p: WeekPlan) => `${p.name}표 · 7일 저녁 메뉴와 장보기 목록 | 먹픽`;
 
+// 공유 미리보기 그림(scripts/og.ts 가 dist/og/… 에 만든다). 주소는 경로 조각마다 인코딩한다
+export const ogUrl = (file: string) => `${SITE_ORIGIN}/${file.split('/').map(encodeURIComponent).join('/')}`;
+export const ogDishFile = (d: Dish) => `og/dish/${d.slug}.png`;
+export const ogWithFile = (p: WithPage) => `og/with/${p.slug}.png`;
+export const ogListFile = (x: Collection) => `og/list/${x.slug}.png`;
+export const ogPlanFile = (x: WeekPlan) => `og/plan/${x.slug}.png`;
+export const OG_STATIC = {
+  home: 'og/home.png', today: 'og/today.png', cup: 'og/cup.png', shopping: 'og/shopping.png', with: 'og/with.png', share: 'og/share.png',
+} as const;
+
 interface PageParts {
   title: string; desc: string; url: string; type: 'article' | 'website'; body: string; data: unknown;
+  /** 미리보기 그림 파일(dist 기준, 예: og/dish/김치찌개.png) */
+  image: string;
   /** 검색 결과에 싣지 않을 페이지(주소마다 내용이 달라지는 공유 카드 등) */
   noindex?: boolean;
 }
@@ -63,6 +76,11 @@ function renderPage(template: string, p: PageParts): string {
     `<meta property="og:description" content="${desc}" />`,
     `<meta property="og:type" content="${p.type}" />`,
     `<meta property="og:url" content="${p.url}" />`,
+    `<meta property="og:image" content="${esc(ogUrl(p.image))}" />`,
+    `<meta property="og:image:width" content="${OG_W}" />`,
+    `<meta property="og:image:height" content="${OG_H}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:image" content="${esc(ogUrl(p.image))}" />`,
     `<link rel="canonical" href="${p.url}" />`,
     ...(p.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     jsonLd(p.data),
@@ -139,6 +157,7 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     name: dish.name,
     description: desc,
     url: dishUrl(dish),
+    image: [ogUrl(ogDishFile(dish))],
     author: { '@type': 'Organization', name: '먹픽' },
     ...(catName ? { recipeCategory: catName } : {}),
     // 분량이 있으면 2인분 분량과 2인분 기준 순서를 싣는다. 칼로리는 그대로 1인분
@@ -148,7 +167,7 @@ export function renderDishHtml(template: string, dish: Dish, c: Catalog): string
     ...(steps.length ? { recipeInstructions: steps.map((text) => ({ '@type': 'HowToStep', text })) } : {}),
   };
 
-  return renderPage(template, { title: dishSearchTitle(dish), desc, url: dishUrl(dish), type: 'article', body, data });
+  return renderPage(template, { title: dishSearchTitle(dish), desc, url: dishUrl(dish), type: 'article', body, data, image: ogDishFile(dish) });
 }
 
 export function renderWithHtml(template: string, page: WithPage, c: Catalog): string {
@@ -183,7 +202,7 @@ export function renderWithHtml(template: string, page: WithPage, c: Catalog): st
     '</article>',
   ].filter(Boolean).join('');
 
-  return renderPage(template, { title: withSearchTitle(page), desc, url: withUrl(page), type: 'website', body, data: itemList(title, page.dishes) });
+  return renderPage(template, { title: withSearchTitle(page), desc, url: withUrl(page), type: 'website', body, data: itemList(title, page.dishes), image: ogWithFile(page) });
 }
 
 const itemList = (name: string, dishes: Dish[]) => ({
@@ -212,7 +231,7 @@ export function renderListHtml(template: string, col: Collection, c: Catalog): s
     '<p><a href="/today">오늘 뭐 먹지?</a> <a href="/">냉장고 재료로 찾기</a></p>',
     '</article>',
   ].join('');
-  return renderPage(template, { title: listSearchTitle(col), desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes) });
+  return renderPage(template, { title: listSearchTitle(col), desc, url: listUrl(col), type: 'website', body, data: itemList(col.title, col.dishes), image: ogListFile(col) });
 }
 
 const planLinks = (plans: WeekPlan[]) => list('ul', plans.map((x) => `<a href="${planPath(x.slug)}">${esc(x.name)}</a>`));
@@ -238,7 +257,7 @@ export function renderPlanHtml(template: string, plan: WeekPlan, c: Catalog): st
     '<p><a href="/week">내 냉장고 재료로 이번 주 식단 짜기</a> <a href="/today">오늘 뭐 먹지?</a></p>',
     '</article>',
   ].filter(Boolean).join('');
-  return renderPage(template, { title: planSearchTitle(plan), desc: plan.lead, url: planUrl(plan), type: 'website', body, data: itemList(plan.title, plan.days.map((x) => x.dish)) });
+  return renderPage(template, { title: planSearchTitle(plan), desc: plan.lead, url: planUrl(plan), type: 'website', body, data: itemList(plan.title, plan.days.map((x) => x.dish)), image: ogPlanFile(plan) });
 }
 
 /** "오늘 뭐 먹지"(/today). 뽑기는 앱이 뜬 뒤에 되므로, 본문에는 뽑히는 메뉴 전체를 구분별로 적어 둔다 */
@@ -261,7 +280,7 @@ export function renderTodayHtml(template: string, c: Catalog): string {
     '</article>',
   ].join('');
   return renderPage(template, {
-    title: '오늘 뭐 먹지? 저녁·점심 메뉴 추천 뽑기 | 먹픽', desc, url: TODAY_URL, type: 'website', body,
+    title: '오늘 뭐 먹지? 저녁·점심 메뉴 추천 뽑기 | 먹픽', desc, url: TODAY_URL, type: 'website', body, image: OG_STATIC.today,
     data: itemList('오늘 뭐 먹지? 메뉴 추천', c.dishes.filter((d) => d.isActive)),
   });
 }
@@ -282,7 +301,7 @@ export function renderCupHtml(template: string, c: Catalog): string {
     '</article>',
   ].join('');
   return renderPage(template, {
-    title: '메뉴 월드컵 · 오늘 저녁 메뉴 정하기 | 먹픽', desc, url: CUP_URL, type: 'website', body,
+    title: '메뉴 월드컵 · 오늘 저녁 메뉴 정하기 | 먹픽', desc, url: CUP_URL, type: 'website', body, image: OG_STATIC.cup,
     data: { '@context': 'https://schema.org', '@type': 'WebApplication', name: '메뉴 월드컵', url: CUP_URL, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } },
   });
 }
@@ -298,7 +317,7 @@ export function renderShoppingHtml(template: string): string {
     '</article>',
   ].join('');
   return renderPage(template, {
-    title: '이번 주 장보기 목록 · 냉장고 파먹기 식단 | 먹픽', desc, url: SHOPPING_URL, type: 'website', body,
+    title: '이번 주 장보기 목록 · 냉장고 파먹기 식단 | 먹픽', desc, url: SHOPPING_URL, type: 'website', body, image: OG_STATIC.shopping,
     data: { '@context': 'https://schema.org', '@type': 'WebPage', name: '이번 주 장보기', url: SHOPPING_URL, description: desc },
   });
 }
@@ -319,7 +338,7 @@ export function renderWithIndexHtml(template: string, c: Catalog): string {
     '</article>',
   ].join('');
   return renderPage(template, {
-    title: '재료별 요리 레시피 모음 · 냉장고 재료로 찾기 | 먹픽', desc, url: WITH_INDEX_URL, type: 'website', body,
+    title: '재료별 요리 레시피 모음 · 냉장고 재료로 찾기 | 먹픽', desc, url: WITH_INDEX_URL, type: 'website', body, image: OG_STATIC.with,
     data: {
       '@context': 'https://schema.org', '@type': 'ItemList', name: title, numberOfItems: total,
       itemListElement: groups.flatMap((g) => g.pages).map((p, n) => ({ '@type': 'ListItem', position: n + 1, name: withTitle(p), url: withUrl(p) })),
@@ -332,7 +351,7 @@ export function renderShareHtml(template: string): string {
   const desc = '친구가 보낸 냉장고 재료로 지금 바로 만들 수 있는 메뉴예요. 내 냉장고 재료로도 바로 찾아볼 수 있어요.';
   const body = ['<article>', '<h1>친구의 냉장고로 만들 수 있는 메뉴</h1>', `<p>${esc(desc)}</p>`, '<p><a href="/">내 냉장고 재료로 찾기</a></p>', '</article>'].join('');
   return renderPage(template, {
-    title: '친구의 냉장고로 만들 수 있는 메뉴 | 먹픽', desc, url: SHARE_URL, type: 'website', body, noindex: true,
+    title: '친구의 냉장고로 만들 수 있는 메뉴 | 먹픽', desc, url: SHARE_URL, type: 'website', body, noindex: true, image: OG_STATIC.share,
     data: { '@context': 'https://schema.org', '@type': 'WebPage', name: '친구의 냉장고로 만들 수 있는 메뉴', url: SHARE_URL, description: desc },
   });
 }
@@ -358,7 +377,47 @@ export function buildRss(c: Catalog, dishes: Dish[], lists: Collection[], plans:
     + `${items.join('\n')}\n</channel></rss>\n`;
 }
 
-export function prerender(dist: string, c: Catalog) {
+const firstNames = (ds: Dish[], n = 3) => `${ds.slice(0, n).map((d) => d.name).join(', ')}${ds.length > n ? ' 외' : ''}`;
+function shapesOf(c: Catalog, ids: string[]): OgCard['shapes'] {
+  const byId = new Map(c.ingredients.map((i) => [i.id, i]));
+  return [...new Set(ids)].map((id) => byId.get(id)).filter((i): i is Ingredient => !!i).map((i) => ({ kind: i.shape, color: i.color }));
+}
+const keyIds = (ds: Dish[]) => ds.flatMap((d) => d.keyIngredientIds);
+
+/** 미리 만드는 페이지마다 미리보기 그림 한 장(같은 주소 규칙). 첫 화면용 그림도 포함 */
+export function ogJobs(c: Catalog, dishes: Dish[], pages: WithPage[], lists: Collection[], plans: WeekPlan[]): { file: string; card: OgCard }[] {
+  const nameOf = new Map(c.ingredients.map((i) => [i.id, i.name]));
+  const catName = (id: string) => c.categories.find((x) => x.id === id)?.name ?? '';
+  const singles = pages.filter((p) => p.ingredients.length === 1);
+  const popular = [...singles].sort((a, b) => b.dishes.length - a.dishes.length).map((p) => p.ingredients[0].id);
+  const total = dishes.length;
+  return [
+    { file: OG_STATIC.home, card: { kicker: '냉장고 파먹기', title: '있는 재료로 요리 메뉴 찾기', sub: '재료를 고르면 만들 수 있는 메뉴와 레시피를 찾아 줘요', shapes: shapesOf(c, popular) } },
+    { file: OG_STATIC.today, card: { kicker: '메뉴 추천', title: '오늘 뭐 먹지?', sub: `메뉴 ${total}가지 중 하나를 뽑아 드려요`, shapes: shapesOf(c, popular.slice(6)) } },
+    { file: OG_STATIC.cup, card: { kicker: '오늘 메뉴 정하기', title: '메뉴 월드컵', sub: '두 메뉴 중 더 끌리는 쪽을 고르면 오늘 메뉴가 나와요', shapes: shapesOf(c, popular.slice(3)) } },
+    { file: OG_STATIC.shopping, card: { kicker: '장보기', title: '이번 주 장보기 목록', sub: '식단에 필요한데 냉장고에 없는 재료만 모아요', shapes: shapesOf(c, popular.slice(12)) } },
+    { file: OG_STATIC.with, card: { kicker: '재료별 요리', title: '재료별 요리 모아보기', sub: `재료 ${singles.length}가지로 찾는 레시피`, shapes: shapesOf(c, popular) } },
+    { file: OG_STATIC.share, card: { kicker: '친구의 냉장고', title: '친구의 냉장고로 만들 수 있는 메뉴', sub: '내 냉장고 재료로도 바로 찾아볼 수 있어요', shapes: shapesOf(c, popular.slice(2)) } },
+    ...dishes.map((d) => ({ file: ogDishFile(d), card: {
+      kicker: [catName(d.categoryId), `1인분 약 ${d.kcalPerServing}kcal`].filter(Boolean).join(' · '),
+      title: d.name,
+      sub: `재료: ${d.keyIngredientIds.map((id) => nameOf.get(id)).filter(Boolean).join(', ')}`,
+      shapes: shapesOf(c, d.keyIngredientIds),
+    } })),
+    ...pages.map((p) => ({ file: ogWithFile(p), card: {
+      kicker: '재료별 요리', title: withTitle(p), sub: firstNames(p.dishes), shapes: shapesOf(c, [...p.ingredients.map((i) => i.id), ...keyIds(p.dishes)]),
+    } })),
+    ...lists.map((x) => ({ file: ogListFile(x), card: {
+      kicker: x.season ? '시즌 모음' : x.situation ? '상황별 메뉴' : '메뉴 모음', title: x.title, sub: firstNames(x.dishes), shapes: shapesOf(c, keyIds(x.dishes)),
+    } })),
+    ...plans.map((x) => ({ file: ogPlanFile(x), card: {
+      kicker: '일주일 식단', title: x.name, sub: `하루 평균 약 ${x.avgKcal}kcal · 장보기 ${x.shopping.length}가지`, shapes: shapesOf(c, keyIds(x.days.map((d) => d.dish))),
+    } })),
+  ];
+}
+
+/** images: 미리보기 그림까지 만든다(배포·e2e 빌드). 테스트는 페이지만 빠르게 만든다 */
+export function prerender(dist: string, c: Catalog, opts: { images?: boolean } = {}) {
   const template = readFileSync(join(dist, 'index.html'), 'utf8');
   const active = c.dishes.filter((d) => d.isActive);
   const pages = withPages(c);
@@ -379,7 +438,8 @@ export function prerender(dist: string, c: Catalog) {
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists, plans));
   writeFileSync(join(dist, 'rss.xml'), buildRss(c, active, lists, plans));
-  return { dishes: active.length, withPages: pages.length, lists: lists.length, plans: plans.length };
+  const images = opts.images ? writeOgImages(dist, ogJobs(c, active, pages, lists, plans)) : 0;
+  return { dishes: active.length, withPages: pages.length, lists: lists.length, plans: plans.length, images };
 }
 
 /** 운영 DB 의 지금 카탈로그(get_catalog). 관리자 화면에서 넣은 재료·메뉴·쿠팡 링크가 배포 때 페이지에 들어간다 */
@@ -419,8 +479,8 @@ async function main() {
     catalog = JSON.parse(readFileSync(new URL('../apps/web/src/catalog.bundled.json', import.meta.url), 'utf8')) as Catalog;
     source = 'bundled catalog';
   }
-  const n = prerender(dist, catalog);
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping, ingredient index, share`);
+  const n = prerender(dist, catalog, { images: true });
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping, ingredient index, share, ${n.images} preview images`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

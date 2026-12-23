@@ -38,3 +38,7 @@
 @media (max-width: 760px) {
   .dishes { grid-template-columns: minmax(0, 1fr); }
 }
+/* 시즌 모음(크리스마스·새해) 버튼: 노란 바탕으로 맨 앞에서 눈에 띄게 */
+.seasonChip, .embedded .seasonChip { background: var(--yolk); border-color: var(--yolk); color: var(--ink); }
+.seasonChip:hover, .embedded .seasonChip:hover { background: var(--yolk-deep); }
+.seasonChip[aria-pressed='true'], .embedded .seasonChip[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--ink); }

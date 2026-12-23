@@ -1,6 +1,6 @@
 // 조건별 메뉴 모음(/list/한식, /list/300kcal-이하 …)과 "오늘 뭐 먹지" 뽑기.
 // 화면(features/list, features/today)과 빌드 때 미리 만드는 HTML(scripts/prerender.ts)이 같은 규칙을 쓴다.
-import { SITUATIONS } from './situations';
+import { inSeason, SITUATIONS, type Season } from './situations';
 import type { Catalog, CategoryId, Dish } from './types';
 
 export interface Collection {
@@ -14,6 +14,8 @@ export interface Collection {
   dishes: Dish[];
   /** 상황별 모음이면 첫 화면 버튼 글자 */
   situation?: string;
+  /** 시즌 모음이면 첫 화면에 나오는 기간 */
+  season?: Season;
 }
 
 const byName = (a: Dish, b: Dish) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -47,7 +49,7 @@ export function collections(c: Catalog): Collection[] {
   const dishByName = new Map(active.map((d) => [d.name, d]));
   for (const x of SITUATIONS) {
     const dishes = x.dishes.map((n) => dishByName.get(n)).filter((d): d is Dish => !!d);
-    out.push({ slug: x.slug, name: x.name, title: `${x.name} 추천 ${dishes.length}가지`, lead: x.lead, dishes, situation: x.label });
+    out.push({ slug: x.slug, name: x.name, title: `${x.name} 추천 ${dishes.length}가지`, lead: x.lead, dishes, situation: x.label, ...(x.season ? { season: x.season } : {}) });
   }
   for (const r of RULES) {
     const dishes = active.filter((d) => r.keep(d, (names) => names.some((n) => d.keyIngredientIds.includes(idOf.get(n) ?? '')))).sort(r.sort);
@@ -56,8 +58,15 @@ export function collections(c: Catalog): Collection[] {
   return out.filter((x) => x.dishes.length > 0 && !/[\s/]/.test(x.slug));
 }
 
-/** 첫 화면 버튼에 쓰는 상황별 모음(메뉴가 있는 것만) */
-export const situationCollections = (c: Catalog): Collection[] => collections(c).filter((x) => x.situation);
+/**
+ * 첫 화면 버튼에 쓰는 상황별 모음(메뉴가 있는 것만). day(YYYY-MM-DD)를 주면 그 날 시즌인 모음을 맨 앞에 넣고,
+ * 주지 않거나 시즌이 아니면 시즌 모음은 뺀다
+ */
+export function situationCollections(c: Catalog, day?: string): Collection[] {
+  const all = collections(c).filter((x) => x.situation);
+  const seasonal = day ? all.filter((x) => x.season && inSeason(day, x.season)) : [];
+  return [...seasonal, ...all.filter((x) => !x.season)];
+}
 
 export function findCollection(c: Catalog, slug: string): Collection | null {
   return collections(c).find((x) => x.slug === slug) ?? null;

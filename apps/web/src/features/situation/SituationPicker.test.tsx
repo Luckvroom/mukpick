@@ -26,7 +26,9 @@ test('only buttons at first, one tap shows three dishes with kit and recipe link
   const col = withCatalog('https://link.coupang.com/a/kit');
   renderApp(<SituationPicker now={now} />);
   const box = within(await region());
-  expect(box.getAllByRole('button').length).toBe(8);
+  // 8가지 상황 + 12월이라 맨 앞에 시즌 모음(크리스마스 파티)
+  expect(box.getAllByRole('button').length).toBe(9);
+  expect(box.getAllByRole('button')[0]).toHaveTextContent('크리스마스 파티');
   expect(box.queryByRole('list')).toBeNull();
 
   await userEvent.click(box.getByRole('button', { name: '술안주' }));
@@ -59,4 +61,13 @@ test('another three on tap, kept after coming back, and the same button folds it
   expect(box.getAllByRole('link', { name: next.name }).length).toBeGreaterThan(0);
   await userEvent.click(box.getByRole('button', { name: '술안주' }));
   expect(box.queryByRole('list')).toBeNull();
+});
+
+test('outside the season there is no seasonal button', async () => {
+  withCatalog(null);
+  renderApp(<SituationPicker now={new Date('2027-07-01T09:00:00Z')} />);
+  const box = within(await region());
+  expect(box.getAllByRole('button').length).toBe(8);
+  expect(box.queryByRole('button', { name: '크리스마스 파티' })).toBeNull();
+  expect(box.queryByRole('button', { name: '새해 떡국' })).toBeNull();
 });

@@ -29,7 +29,7 @@ export function SituationPicker({ now, embedded = false }: { now?: Date; embedde
   const { catalog } = useCatalog();
   const [day] = useState(() => kstToday(now ?? new Date()));
   const [pick, setPick] = useState<Pick | null>(() => readPick(day));
-  const lists = situationCollections(catalog);
+  const lists = situationCollections(catalog, day);
   if (lists.length === 0) return null;
 
   const current = lists.find((x) => x.slug === pick?.slug) ?? null;
@@ -50,7 +50,7 @@ export function SituationPicker({ now, embedded = false }: { now?: Date; embedde
         : <h2 id="situation-title" className={styles.title}>지금 어떤 상황이에요?</h2>}
       <div className={styles.chips}>
         {lists.map((x) => (
-          <button key={x.slug} type="button" className={styles.chip} aria-pressed={x.slug === current?.slug} onClick={() => choose(x.slug)}>
+          <button key={x.slug} type="button" className={x.season ? `${styles.chip} ${styles.seasonChip}` : styles.chip} aria-pressed={x.slug === current?.slug} onClick={() => choose(x.slug)}>
             {x.situation}
           </button>
         ))}

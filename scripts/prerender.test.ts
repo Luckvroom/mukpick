@@ -171,7 +171,7 @@ test('home page names the site for search and sharing', () => {
   expect(real).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/" />`);
   expect(real).toContain(`<meta property="og:url" content="${SITE_ORIGIN}/" />`);
   expect(real).toContain('<meta property="og:site_name" content="먹픽" />');
-  expect(real).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/icons/icon-512.png" />`);
+  expect(real).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/og/home.png" />`);
   const site = JSON.parse(real.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
   expect(site).toMatchObject({ '@type': 'WebSite', name: '먹픽', alternateName: ['MukPick'], url: `${SITE_ORIGIN}/` });
 });
@@ -187,7 +187,9 @@ test('other pages keep shared tags but not the home address or site data', () =>
     expect(html).not.toContain(`href="${SITE_ORIGIN}/" />`);
     expect(html).not.toContain('"@type":"WebSite"');
     expect(html).toContain('<meta property="og:site_name" content="먹픽" />');
-    expect(html).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/icons/icon-512.png" />`);
+    // 첫 화면 그림은 빠지고 자기 그림 하나만 남는다
+    expect(html.match(/<meta property="og:image"/g)).toHaveLength(1);
+    expect(html).not.toContain('/og/home.png');
   }
   expect(ldOf(dishHtml('김치찌개', dist))['@type']).toBe('Recipe');
 });
@@ -368,4 +370,35 @@ test('share page has preview tags but is kept out of search', () => {
   const html = readFileSync(join(run(), 'share.html'), 'utf8');
   expect(html).toContain('<meta property="og:title" content="친구의 냉장고로 만들 수 있는 메뉴 | 먹픽" />');
   expect(html).toContain('<meta name="robots" content="noindex" />');
+});
+
+test('pages point to their own large preview picture', () => {
+  const html = dishHtml('김치찌개');
+  const url = `${SITE_ORIGIN}/og/dish/${encodeURIComponent('김치찌개')}.png`;
+  expect(html).toContain(`<meta property="og:image" content="${url}" />`);
+  expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+  expect(html).not.toContain('icon-512.png');
+  expect(ldOf(html).image).toEqual([url]);
+  expect(withHtml('두부')).toContain(`/og/with/${encodeURIComponent('두부')}.png`);
+  expect(readFileSync(join(run(), 'today.html'), 'utf8')).toContain(`${SITE_ORIGIN}/og/today.png`);
+});
+
+test('home head uses the home picture, and prerendered pages replace it', () => {
+  const index = readFileSync('apps/web/index.html', 'utf8');
+  const head = index.match(/<!-- home-head:[\s\S]*?<!-- \/home-head -->/)![0];
+  expect(head).toContain('<meta property="og:image" content="https://mukpick-1n0.pages.dev/og/home.png" />');
+  expect(index.replace(head, '')).not.toContain('og:image');
+});
+
+test('with images on, every page gets its picture file', () => {
+  const c = structuredClone(cat);
+  // 그림 수백 장은 오래 걸리니 메뉴를 몇 개만 남긴 카탈로그로 만든다
+  c.dishes = c.dishes.filter((d) => ['김치찌개', '두부김치', '미소시루', '떡국'].includes(d.name));
+  const dist = mkdtempSync(join(tmpdir(), 'mukpick-og-'));
+  writeFileSync(join(dist, 'index.html'), template);
+  const n = prerender(dist, c, { images: true });
+  expect(n.images).toBeGreaterThan(10);
+  expect(readFileSync(join(dist, 'og', 'dish', '김치찌개.png')).subarray(1, 4).toString()).toBe('PNG');
+  expect(readFileSync(join(dist, 'og', 'home.png')).length).toBeGreaterThan(1000);
+  expect(readFileSync(join(dist, 'og', 'with', '두부.png')).length).toBeGreaterThan(1000);
 });
