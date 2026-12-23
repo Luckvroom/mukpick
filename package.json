@@ -19,5 +19,10 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^15.0.10"
+    }
   }
 }
