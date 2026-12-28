@@ -121,7 +121,7 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(6 + planCount + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(7 + planCount + listCount + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with</loc>`);
   expect(xml).not.toContain('/share');
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
@@ -130,6 +130,7 @@ test('sitemap lists home, every dish and every ingredient page', () => {
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/test</loc>`);
   expect(xml).not.toContain(`${SITE_ORIGIN}/test/`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/quiz</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/vote</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
@@ -391,6 +392,13 @@ test('daily menu quiz page is searchable, explains how to play and never names a
   expect(html).toContain(`${SITE_ORIGIN}/og/quiz.png`);
   expect(html).toContain('<h2>하는 법</h2>');
   expect(html).not.toContain('김치찌개');
+});
+
+test('vote page is searchable and gives poll links a preview', () => {
+  const html = readFileSync(join(run(), 'vote.html'), 'utf8');
+  expect(html).toContain('<title>메뉴 투표 · 뭐 먹을지 같이 고르기 | 먹픽</title>');
+  expect(html).not.toContain('noindex');
+  expect(html).toContain(`${SITE_ORIGIN}/og/vote.png`);
 });
 
 test('each fridge type has its own preview page, kept out of search', () => {

@@ -377,6 +377,9 @@ isOneToOne: false
 "bump_kit_click":
 { Args: { "p_dish_id": string,"p_place": string }; Returns: undefined
                            },
+"create_poll":
+{ Args: { "p_dish_ids": string[],"p_question": string }; Returns: string
+                           },
 "dish_ratio":
 { Args: { "ingredient_ids": (string)[],"p_dish_id": string }; Returns: {
               "hit_ids": (string)[],"miss_ids": (string)[],"ratio": number
@@ -388,6 +391,9 @@ isOneToOne: false
 "get_catalog":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_poll":
+{ Args: { "p_id": string,"p_voter": string }; Returns: Json
+                           },
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -395,6 +401,9 @@ isOneToOne: false
 { Args: { "category_ids": (string)[],"ingredient_ids": (string)[],"lim"?: number,"off"?: number }; Returns: {
               "dish_id": string,"hit_ids": (string)[],"miss_ids": (string)[],"ratio": number,"total": number
             }[]
+                           },
+"vote_poll":
+{ Args: { "p_dish_id": string,"p_id": string,"p_voter": string }; Returns: Json
                            },
 "weekly_plan":
 { Args: { "ingredient_ids": (string)[],"picks"?: Json,"seed": string,"week_start": string }; Returns: {

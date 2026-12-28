@@ -162,4 +162,4 @@ export function MissingBuyLinks({ ingredients, place, title = '없는 재료 사
   );
 }
 
-const KIT_PLACES = new Set<string>(['dish', 'cook', 'cup', 'today', 'plan', 'quiz']);
+const KIT_PLACES = new Set<string>(['dish', 'cook', 'cup', 'today', 'plan', 'quiz', 'vote']);

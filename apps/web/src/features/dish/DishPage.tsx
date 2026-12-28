@@ -8,6 +8,7 @@ import { withPagesForDish, withParticle, withPath } from '../../domain/withPages
 import { Shape } from '../../shapes/Shape';
 import { BuyLink, CoupangNotice, KitBox, NextBuyBar } from '../buy/BuyLink';
 import { CookMode } from '../cook/CookMode';
+import { VOTE_PATH } from '../../domain/poll';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
 import styles from './dish.module.css';
@@ -115,6 +116,10 @@ function DishScreen() {
           </div>
         </>
       )}
+
+      <p className={styles.askVote}>
+        <Link to={`${VOTE_PATH}?d=${encodeURIComponent(dish.slug)}`}>뭐 먹을지 고민돼요? 이 메뉴로 같이 고르기 투표 만들기</Link>
+      </p>
 
       {ACCOUNT_ENABLED && (
         <div className={styles.actions}>

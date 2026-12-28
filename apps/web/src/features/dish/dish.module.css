@@ -38,3 +38,5 @@
   .links a { text-align: center; padding: 9px 6px; white-space: nowrap; font-size: .9rem; }
   .links a:first-child { grid-column: 1 / -1; }
 }
+.askVote { margin: 24px 0 0; }
+.askVote a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
