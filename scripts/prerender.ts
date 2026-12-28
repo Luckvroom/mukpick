@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { categoryCollection, collectionPath, collections, type Collection } from '../apps/web/src/domain/collections';
 import { planPath, weekPlans, type WeekPlan } from '../apps/web/src/domain/plans';
 import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
+import { FRIDGE_TYPES, TEST_PATH, testTypePath, type FridgeType } from '../apps/web/src/domain/fridgeType';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import { OG_H, OG_W, writeOgImages, type OgCard } from './og';
 import {
@@ -32,6 +33,8 @@ export const CUP_URL = `${SITE_ORIGIN}/cup`;
 export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
 export const WITH_INDEX_URL = `${SITE_ORIGIN}${WITH_INDEX_PATH}`;
 export const SHARE_URL = `${SITE_ORIGIN}/share`;
+export const TEST_URL = `${SITE_ORIGIN}${TEST_PATH}`;
+export const testTypeUrl = (t: FridgeType) => `${SITE_ORIGIN}${testTypePath(t.slug)}`;
 export const planUrl = (p: WeekPlan) => `${SITE_ORIGIN}${planPath(p.slug)}`;
 
 const ROOT = '<div id="root"></div>';
@@ -53,8 +56,10 @@ export const ogDishFile = (d: Dish) => `og/dish/${d.slug}.png`;
 export const ogWithFile = (p: WithPage) => `og/with/${p.slug}.png`;
 export const ogListFile = (x: Collection) => `og/list/${x.slug}.png`;
 export const ogPlanFile = (x: WeekPlan) => `og/plan/${x.slug}.png`;
+export const ogTestFile = (t: FridgeType) => `og/test/${t.slug}.png`;
 export const OG_STATIC = {
   home: 'og/home.png', today: 'og/today.png', cup: 'og/cup.png', shopping: 'og/shopping.png', with: 'og/with.png', share: 'og/share.png',
+  test: 'og/test.png',
 } as const;
 
 interface PageParts {
@@ -356,8 +361,46 @@ export function renderShareHtml(template: string): string {
   });
 }
 
+/** 냉장고 유형 테스트(/test). 재료를 누르는 화면은 앱이 그린다. 본문에는 하는 법과 유형 목록을 싣는다 */
+export function renderTestHtml(template: string): string {
+  const desc = `냉장고에 있는 재료를 누르기만 하면 내 냉장고 유형이 나와요. 계란 장인형, 자취 생존형, 한식 지킴이형 등 ${FRIDGE_TYPES.length}가지 유형 중 나는 무엇일까요? 결과와 함께 지금 바로 만들 수 있는 메뉴도 알려 드려요.`;
+  const body = [
+    '<article>',
+    '<h1>내 냉장고는 무슨 유형?</h1>',
+    `<p>${esc(desc)}</p>`,
+    '<h2>냉장고 유형</h2>',
+    list('ul', FRIDGE_TYPES.map((t) => `<a href="${testTypePath(t.slug)}">${esc(t.name)}</a> ${esc(t.short)}`)),
+    '<p><a href="/">냉장고 재료로 메뉴 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '냉장고 유형 테스트 · 내 냉장고는 무슨 유형? | 먹픽', desc, url: TEST_URL, type: 'website', body, image: OG_STATIC.test,
+    data: { '@context': 'https://schema.org', '@type': 'WebApplication', name: '냉장고 유형 테스트', url: TEST_URL, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } },
+  });
+}
+
+/** 유형 결과(/test/계란-장인형?i=…). 공유 주소마다 재료가 달라 검색에는 싣지 않고, 카톡 미리보기용 제목·그림만 유형별로 둔다 */
+export function renderTestTypeHtml(template: string, t: FridgeType): string {
+  const desc = `${t.short}. ${t.desc} 나도 10초 만에 내 냉장고 유형을 알아봐요.`;
+  const url = testTypeUrl(t);
+  const body = [
+    '<article>',
+    `<h1>${esc(t.name)}</h1>`,
+    `<p>${esc(t.desc)}</p>`,
+    `<p>${esc(t.tip)}</p>`,
+    `<p><a href="${TEST_PATH}">나도 테스트하기</a></p>`,
+    '<h2>다른 유형</h2>',
+    list('ul', FRIDGE_TYPES.filter((x) => x.slug !== t.slug).map((x) => `<a href="${testTypePath(x.slug)}">${esc(x.name)}</a>`)),
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: `냉장고 유형 테스트 결과: ${t.name} | 먹픽`, desc, url, type: 'website', body, noindex: true, image: ogTestFile(t),
+    data: { '@context': 'https://schema.org', '@type': 'WebPage', name: `냉장고 유형: ${t.name}`, url, description: desc },
+  });
+}
+
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = [], plans: WeekPlan[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL, TEST_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -383,6 +426,9 @@ function shapesOf(c: Catalog, ids: string[]): OgCard['shapes'] {
   return [...new Set(ids)].map((id) => byId.get(id)).filter((i): i is Ingredient => !!i).map((i) => ({ kind: i.shape, color: i.color }));
 }
 const keyIds = (ds: Dish[]) => ds.flatMap((d) => d.keyIngredientIds);
+const namesToIds = (c: Catalog, names: string[]) => names.map((n) => c.ingredients.find((i) => i.name === n)?.id).filter((id): id is string => !!id);
+// 테스트 첫 그림: 유형마다 대표 재료 하나씩
+const testShowcase = (c: Catalog) => namesToIds(c, FRIDGE_TYPES.map((t) => t.showcase[0]));
 
 /** 미리 만드는 페이지마다 미리보기 그림 한 장(같은 주소 규칙). 첫 화면용 그림도 포함 */
 export function ogJobs(c: Catalog, dishes: Dish[], pages: WithPage[], lists: Collection[], plans: WeekPlan[]): { file: string; card: OgCard }[] {
@@ -397,6 +443,8 @@ export function ogJobs(c: Catalog, dishes: Dish[], pages: WithPage[], lists: Col
     { file: OG_STATIC.cup, card: { kicker: '오늘 메뉴 정하기', title: '메뉴 월드컵', sub: '두 메뉴 중 더 끌리는 쪽을 고르면 오늘 메뉴가 나와요', shapes: shapesOf(c, popular.slice(3)) } },
     { file: OG_STATIC.shopping, card: { kicker: '장보기', title: '이번 주 장보기 목록', sub: '식단에 필요한데 냉장고에 없는 재료만 모아요', shapes: shapesOf(c, popular.slice(12)) } },
     { file: OG_STATIC.with, card: { kicker: '재료별 요리', title: '재료별 요리 모아보기', sub: `재료 ${singles.length}가지로 찾는 레시피`, shapes: shapesOf(c, popular) } },
+    { file: OG_STATIC.test, card: { kicker: '냉장고 유형 테스트', title: '내 냉장고는 무슨 유형?', sub: '재료만 누르면 10초 만에 결과가 나와요', shapes: shapesOf(c, testShowcase(c)) } },
+    ...FRIDGE_TYPES.map((t) => ({ file: ogTestFile(t), card: { kicker: '내 냉장고 유형은', title: t.name, sub: t.short, shapes: shapesOf(c, namesToIds(c, t.showcase)) } })),
     { file: OG_STATIC.share, card: { kicker: '친구의 냉장고', title: '친구의 냉장고로 만들 수 있는 메뉴', sub: '내 냉장고 재료로도 바로 찾아볼 수 있어요', shapes: shapesOf(c, popular.slice(2)) } },
     ...dishes.map((d) => ({ file: ogDishFile(d), card: {
       kicker: [catName(d.categoryId), `1인분 약 ${d.kcalPerServing}kcal`].filter(Boolean).join(' · '),
@@ -434,6 +482,9 @@ export function prerender(dist: string, c: Catalog, opts: { images?: boolean } =
   writeFileSync(join(dist, 'shopping.html'), renderShoppingHtml(template));
   writeFileSync(join(dist, 'with.html'), renderWithIndexHtml(template, c));
   writeFileSync(join(dist, 'share.html'), renderShareHtml(template));
+  mkdirSync(join(dist, 'test'), { recursive: true });
+  writeFileSync(join(dist, 'test.html'), renderTestHtml(template));
+  for (const t of FRIDGE_TYPES) writeFileSync(join(dist, 'test', `${t.slug}.html`), renderTestTypeHtml(template, t));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));
   writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(active, pages, lists, plans));
@@ -480,7 +531,7 @@ async function main() {
     source = 'bundled catalog';
   }
   const n = prerender(dist, catalog, { images: true });
-  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping, ingredient index, share, ${n.images} preview images`);
+  console.log(`prerendered from ${source}: ${n.dishes} dish pages, ${n.withPages} ingredient pages, ${n.lists} list pages, ${n.plans} plan pages, today, cup, shopping, ingredient index, share, fridge type test, ${n.images} preview images`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -20,6 +20,8 @@ const TodayPage = lazy(() => import('../features/today/TodayPage').then((m) => (
 const WithPage = lazy(() => import('../features/with/WithPage').then((m) => ({ default: m.WithPage })));
 const WithIndexPage = lazy(() => import('../features/with/WithIndexPage').then((m) => ({ default: m.WithIndexPage })));
 const SharePage = lazy(() => import('../features/share/SharePage').then((m) => ({ default: m.SharePage })));
+const FridgeTestPage = lazy(() => import('../features/test/FridgeTestPage').then((m) => ({ default: m.FridgeTestPage })));
+const FridgeTypePage = lazy(() => import('../features/test/FridgeTypePage').then((m) => ({ default: m.FridgeTypePage })));
 const CupPage = lazy(() => import('../features/cup/CupPage').then((m) => ({ default: m.CupPage })));
 const ShoppingPage = lazy(() => import('../features/shopping/ShoppingPage').then((m) => ({ default: m.ShoppingPage })));
 const PlanPage = lazy(() => import('../features/plan/PlanPage').then((m) => ({ default: m.PlanPage })));
@@ -50,6 +52,8 @@ export const routes: RouteObject[] = [
       { path: 'with', element: <WithIndexPage /> },
       { path: 'with/:slug', element: <WithPage /> },
       { path: 'share', element: <SharePage /> },
+      { path: 'test', element: <FridgeTestPage /> },
+      { path: 'test/:slug', element: <FridgeTypePage /> },
       { path: 'today', element: <TodayPage /> },
       { path: 'cup', element: <CupPage /> },
       { path: 'list/:slug', element: <ListPage /> },

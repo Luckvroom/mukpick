@@ -6,6 +6,7 @@ import { collections } from '../apps/web/src/domain/collections';
 import { weekPlans } from '../apps/web/src/domain/plans';
 import { withPages } from '../apps/web/src/domain/withPages';
 import { COUPANG_NOTICE } from '../apps/web/src/domain/buyLink';
+import { FRIDGE_TYPES } from '../apps/web/src/domain/fridgeType';
 import { fetchLiveCatalog, prerender, SITE_ORIGIN } from './prerender';
 
 const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as Catalog;
@@ -120,12 +121,14 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(4 + planCount + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(5 + planCount + listCount + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with</loc>`);
   expect(xml).not.toContain('/share');
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/today</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/cup</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/test</loc>`);
+  expect(xml).not.toContain(`${SITE_ORIGIN}/test/`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
@@ -370,6 +373,24 @@ test('share page has preview tags but is kept out of search', () => {
   const html = readFileSync(join(run(), 'share.html'), 'utf8');
   expect(html).toContain('<meta property="og:title" content="친구의 냉장고로 만들 수 있는 메뉴 | 먹픽" />');
   expect(html).toContain('<meta name="robots" content="noindex" />');
+});
+
+test('fridge type test page is searchable and links every type', () => {
+  const html = readFileSync(join(run(), 'test.html'), 'utf8');
+  expect(html).toContain('<title>냉장고 유형 테스트 · 내 냉장고는 무슨 유형? | 먹픽</title>');
+  expect(html).not.toContain('noindex');
+  expect(html).toContain(`${SITE_ORIGIN}/og/test.png`);
+  for (const t of FRIDGE_TYPES) expect(html).toContain(`<a href="/test/${encodeURIComponent(t.slug)}">${t.name}</a>`);
+});
+
+test('each fridge type has its own preview page, kept out of search', () => {
+  const dir = join(run(), 'test');
+  expect(readdirSync(dir).sort()).toEqual(FRIDGE_TYPES.map((t) => `${t.slug}.html`).sort());
+  const html = readFileSync(join(dir, '계란-장인형.html'), 'utf8');
+  expect(html).toContain('<meta property="og:title" content="냉장고 유형 테스트 결과: 계란 장인형 | 먹픽" />');
+  expect(html).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/og/test/${encodeURIComponent('계란-장인형')}.png" />`);
+  expect(html).toContain('<meta name="robots" content="noindex" />');
+  expect(html).toContain('<a href="/test">나도 테스트하기</a>');
 });
 
 test('pages point to their own large preview picture', () => {

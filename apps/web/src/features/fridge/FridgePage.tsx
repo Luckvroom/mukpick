@@ -1,6 +1,7 @@
 import { useSession } from '../../data/session';
 import { CategoryPicker } from '../search/CategoryPicker';
 import { QuickSearch } from '../search/QuickSearch';
+import { TestBanner } from '../test/TestBanner';
 import { TonightCard } from '../tonight/TonightCard';
 import { WeekSection } from '../week/WeekPage';
 import { WithLinks } from '../with/WithLinks';
@@ -14,8 +15,9 @@ function FridgeScreen() {
   const fridge = useFridge();
   return (
     <>
-      {/* 오늘 저녁 바로 해결 → 내 냉장고(재료 고르기) → 메뉴 찾기(음식 구분·상황) 순서 */}
+      {/* 오늘 저녁 바로 해결 → 유형 테스트 안내 → 내 냉장고(재료 고르기) → 메뉴 찾기(음식 구분·상황) 순서 */}
       <TonightCard ingredientIds={fridge.ingredientIds} />
+      <TestBanner />
       <section className={styles.kitchen} aria-label="냉장고와 재료 고르기">
         <Fridge fridge={fridge} />
         <Pantry fridge={fridge} />
