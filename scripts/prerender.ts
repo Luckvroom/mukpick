@@ -14,6 +14,7 @@ import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink'
 import { FRIDGE_TYPES, TEST_PATH, testTypePath, type FridgeType } from '../apps/web/src/domain/fridgeType';
 import { MAX_TRIES, OPTION_COUNT, QUIZ_PATH } from '../apps/web/src/domain/quiz';
 import { MAX_OPTIONS, MIN_OPTIONS, VOTE_PATH } from '../apps/web/src/domain/poll';
+import { ingredientByName, josa, SWAP_PATH, swapDesc, swapDishes, swapPath, SWAPS, swapTitle, swapWord, type Swap } from '../apps/web/src/domain/swaps';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import { OG_H, OG_W, writeOgImages, type OgCard } from './og';
 import {
@@ -38,6 +39,8 @@ export const SHARE_URL = `${SITE_ORIGIN}/share`;
 export const TEST_URL = `${SITE_ORIGIN}${TEST_PATH}`;
 export const QUIZ_URL = `${SITE_ORIGIN}${QUIZ_PATH}`;
 export const VOTE_URL = `${SITE_ORIGIN}${VOTE_PATH}`;
+export const SWAP_URL = `${SITE_ORIGIN}${SWAP_PATH}`;
+export const swapUrl = (x: Swap) => `${SITE_ORIGIN}${swapPath(x.slug)}`;
 export const testTypeUrl = (t: FridgeType) => `${SITE_ORIGIN}${testTypePath(t.slug)}`;
 export const planUrl = (p: WeekPlan) => `${SITE_ORIGIN}${planPath(p.slug)}`;
 
@@ -61,9 +64,10 @@ export const ogWithFile = (p: WithPage) => `og/with/${p.slug}.png`;
 export const ogListFile = (x: Collection) => `og/list/${x.slug}.png`;
 export const ogPlanFile = (x: WeekPlan) => `og/plan/${x.slug}.png`;
 export const ogTestFile = (t: FridgeType) => `og/test/${t.slug}.png`;
+export const ogSwapFile = (x: Swap) => `og/swap/${x.slug}.png`;
 export const OG_STATIC = {
   home: 'og/home.png', today: 'og/today.png', cup: 'og/cup.png', shopping: 'og/shopping.png', with: 'og/with.png', share: 'og/share.png',
-  test: 'og/test.png', quiz: 'og/quiz.png', vote: 'og/vote.png',
+  test: 'og/test.png', quiz: 'og/quiz.png', vote: 'og/vote.png', swap: 'og/swap.png',
 } as const;
 
 interface PageParts {
@@ -427,6 +431,52 @@ export function renderVoteHtml(template: string): string {
   });
 }
 
+/** 대체 재료(/swap/버터-대신). 검색에서 바로 답이 보이게 비율·맛 차이·메뉴를 모두 본문에 싣는다 */
+export function renderSwapHtml(template: string, x: Swap, c: Catalog): string {
+  const word = swapWord(x);
+  const url = swapUrl(x);
+  const desc = swapDesc(x);
+  const dishes = swapDishes(c, x).slice(0, 12);
+  const original = ingredientByName(c, x.ing);
+  const buy = original?.buyUrl ? normalizeBuyUrl(original.buyUrl) : null;
+  const body = [
+    '<article>',
+    `<h1>${esc(word)} 대신 쓸 수 있는 재료</h1>`,
+    `<p>${esc(desc)}</p>`,
+    list('ol', x.options.map((o) => `<h2>${esc(o.name)}</h2><p>비율: ${esc(o.ratio)}</p><p>${esc(o.note)}</p><p>어울리는 요리: ${esc(o.best)}</p>`)),
+    x.tip ? `<p>${esc(x.tip)}</p>` : '',
+    '<p>비율은 집에서 흔히 쓰는 어림값이에요. 처음엔 조금 적게 넣고 맛을 보며 더해 주세요.</p>',
+    dishes.length ? `<h2>${esc(word)}${josa(word, '이', '가')} 들어가는 먹픽 메뉴</h2>${list('ul', dishes.map((d) => `<a href="${dishPath(d)}">${esc(d.name)}</a>`))}` : '',
+    buy ? `<p><a href="${esc(buy)}" rel="sponsored noopener noreferrer">쿠팡에서 ${esc(word)} 보기</a></p><p>${esc(COUPANG_NOTICE)}</p>` : '',
+    '<h2>다른 재료가 없을 때</h2>',
+    list('ul', SWAPS.filter((o) => o.slug !== x.slug).map((o) => `<a href="${swapPath(o.slug)}">${esc(swapWord(o))} 대신</a>`)),
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: swapTitle(x), desc, url, type: 'article', body, image: ogSwapFile(x),
+    data: { '@context': 'https://schema.org', '@type': 'Article', headline: `${word} 대신 쓸 수 있는 재료`, url, description: desc, inLanguage: 'ko' },
+  });
+}
+
+/** 대체 재료 목록(/swap) */
+export function renderSwapIndexHtml(template: string): string {
+  const desc = `요리하다 재료가 없을 때, 집에 있는 재료로 바꾸는 비율과 맛 차이를 모았어요. ${SWAPS.slice(0, 6).map((x) => `${swapWord(x)} 대신`).join(', ')} 등 ${SWAPS.length}가지.`;
+  const body = [
+    '<article>',
+    '<h1>없을 때 대신 쓰는 재료</h1>',
+    `<p>${esc(desc)}</p>`,
+    list('ul', SWAPS.map((x) => `<a href="${swapPath(x.slug)}">${esc(swapWord(x))} 대신</a> ${esc(x.options.map((o) => o.name).join(', '))}`)),
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '대체 재료 모음 · 없을 때 대신 쓰는 재료와 비율 | 먹픽', desc, url: SWAP_URL, type: 'website', body, image: OG_STATIC.swap,
+    data: {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: '대체 재료 모음', numberOfItems: SWAPS.length,
+      itemListElement: SWAPS.map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: `${swapWord(x)} 대신`, url: swapUrl(x) })),
+    },
+  });
+}
+
 /** 유형 결과(/test/계란-장인형?i=…). 공유 주소마다 재료가 달라 검색에는 싣지 않고, 카톡 미리보기용 제목·그림만 유형별로 둔다 */
 export function renderTestTypeHtml(template: string, t: FridgeType): string {
   const desc = `${t.short}. ${t.desc} 나도 10초 만에 내 냉장고 유형을 알아봐요.`;
@@ -448,7 +498,7 @@ export function renderTestTypeHtml(template: string, t: FridgeType): string {
 }
 
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = [], plans: WeekPlan[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL, TEST_URL, QUIZ_URL, VOTE_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL, TEST_URL, QUIZ_URL, VOTE_URL, SWAP_URL, ...SWAPS.map(swapUrl)] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -495,6 +545,10 @@ export function ogJobs(c: Catalog, dishes: Dish[], pages: WithPage[], lists: Col
     ...FRIDGE_TYPES.map((t) => ({ file: ogTestFile(t), card: { kicker: '내 냉장고 유형은', title: t.name, sub: t.short, shapes: shapesOf(c, namesToIds(c, t.showcase)) } })),
     { file: OG_STATIC.quiz, card: { kicker: '하루 한 문제', title: '오늘의 메뉴 맞히기', sub: '재료 힌트만 보고 무슨 메뉴인지 맞혀 보세요', shapes: shapesOf(c, popular.slice(5)) } },
     { file: OG_STATIC.vote, card: { kicker: '같이 고르기', title: '뭐 먹을지 투표해 줘!', sub: '눌러서 투표하면 결과가 바로 보여요', shapes: shapesOf(c, popular.slice(1)) } },
+    { file: OG_STATIC.swap, card: { kicker: '대체 재료', title: '없을 때 대신 쓰는 재료', sub: `${SWAPS.length}가지 재료의 비율과 맛 차이`, shapes: shapesOf(c, namesToIds(c, ['버터', '생크림', '굴소스', '달걀', '대파'])) } },
+    ...SWAPS.map((x) => ({ file: ogSwapFile(x), card: { kicker: '대체 재료', title: `${swapWord(x)} 대신`, sub: x.options.map((o) => o.name).join(' · '),
+      // 먹픽 재료가 없는 양념(맛술·설탕 등)은 자주 쓰는 재료 그림으로 채운다
+      shapes: shapesOf(c, [x.ing, ...x.options.map((o) => o.ing)].map((n) => ingredientByName(c, n)?.id).filter((id): id is string => !!id).concat(popular).slice(0, 5)) } })),
     { file: OG_STATIC.share, card: { kicker: '친구의 냉장고', title: '친구의 냉장고로 만들 수 있는 메뉴', sub: '내 냉장고 재료로도 바로 찾아볼 수 있어요', shapes: shapesOf(c, popular.slice(2)) } },
     ...dishes.map((d) => ({ file: ogDishFile(d), card: {
       kicker: [catName(d.categoryId), `1인분 약 ${d.kcalPerServing}kcal`].filter(Boolean).join(' · '),
@@ -536,6 +590,9 @@ export function prerender(dist: string, c: Catalog, opts: { images?: boolean } =
   writeFileSync(join(dist, 'test.html'), renderTestHtml(template));
   writeFileSync(join(dist, 'quiz.html'), renderQuizHtml(template));
   writeFileSync(join(dist, 'vote.html'), renderVoteHtml(template));
+  writeFileSync(join(dist, 'swap.html'), renderSwapIndexHtml(template));
+  mkdirSync(join(dist, 'swap'), { recursive: true });
+  for (const x of SWAPS) writeFileSync(join(dist, 'swap', `${x.slug}.html`), renderSwapHtml(template, x, c));
   for (const t of FRIDGE_TYPES) writeFileSync(join(dist, 'test', `${t.slug}.html`), renderTestTypeHtml(template, t));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));

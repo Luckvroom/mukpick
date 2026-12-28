@@ -25,6 +25,8 @@ const FridgeTypePage = lazy(() => import('../features/test/FridgeTypePage').then
 const QuizPage = lazy(() => import('../features/quiz/QuizPage').then((m) => ({ default: m.QuizPage })));
 const VoteNewPage = lazy(() => import('../features/vote/VoteNewPage').then((m) => ({ default: m.VoteNewPage })));
 const VotePage = lazy(() => import('../features/vote/VotePage').then((m) => ({ default: m.VotePage })));
+const SwapPage = lazy(() => import('../features/swap/SwapPage').then((m) => ({ default: m.SwapPage })));
+const SwapIndexPage = lazy(() => import('../features/swap/SwapPage').then((m) => ({ default: m.SwapIndexPage })));
 const CupPage = lazy(() => import('../features/cup/CupPage').then((m) => ({ default: m.CupPage })));
 const ShoppingPage = lazy(() => import('../features/shopping/ShoppingPage').then((m) => ({ default: m.ShoppingPage })));
 const PlanPage = lazy(() => import('../features/plan/PlanPage').then((m) => ({ default: m.PlanPage })));
@@ -58,6 +60,8 @@ export const routes: RouteObject[] = [
       { path: 'test', element: <FridgeTestPage /> },
       { path: 'test/:slug', element: <FridgeTypePage /> },
       { path: 'quiz', element: <QuizPage /> },
+      { path: 'swap', element: <SwapIndexPage /> },
+      { path: 'swap/:slug', element: <SwapPage /> },
       { path: 'vote', element: <VoteNewPage /> },
       { path: 'vote/:id', element: <VotePage /> },
       { path: 'today', element: <TodayPage /> },

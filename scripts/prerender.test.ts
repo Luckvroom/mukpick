@@ -7,6 +7,7 @@ import { weekPlans } from '../apps/web/src/domain/plans';
 import { withPages } from '../apps/web/src/domain/withPages';
 import { COUPANG_NOTICE } from '../apps/web/src/domain/buyLink';
 import { FRIDGE_TYPES } from '../apps/web/src/domain/fridgeType';
+import { SWAPS } from '../apps/web/src/domain/swaps';
 import { fetchLiveCatalog, prerender, SITE_ORIGIN } from './prerender';
 
 const cat = JSON.parse(readFileSync('shared/fixtures/catalog.json', 'utf8')) as Catalog;
@@ -121,7 +122,7 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(7 + planCount + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(8 + SWAPS.length + planCount + listCount + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with</loc>`);
   expect(xml).not.toContain('/share');
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
@@ -131,6 +132,8 @@ test('sitemap lists home, every dish and every ingredient page', () => {
   expect(xml).not.toContain(`${SITE_ORIGIN}/test/`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/quiz</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/vote</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/swap</loc>`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/swap/${encodeURIComponent('버터-대신')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
@@ -399,6 +402,20 @@ test('vote page is searchable and gives poll links a preview', () => {
   expect(html).toContain('<title>메뉴 투표 · 뭐 먹을지 같이 고르기 | 먹픽</title>');
   expect(html).not.toContain('noindex');
   expect(html).toContain(`${SITE_ORIGIN}/og/vote.png`);
+});
+
+test('each swap page carries the ratios, dishes and links for search', () => {
+  const dir = join(run(), 'swap');
+  expect(readdirSync(dir).sort()).toEqual(SWAPS.map((x) => `${x.slug}.html`).sort());
+  const html = readFileSync(join(dir, '버터-대신.html'), 'utf8');
+  expect(html).toContain('<title>버터 대신 쓸 수 있는 재료 3가지 · 비율과 맛 차이 | 먹픽</title>');
+  expect(html).toContain('<h2>식용유</h2><p>비율: 버터 10g → 식용유 2작은술</p>');
+  expect(html).toContain('<h2>버터가 들어가는 먹픽 메뉴</h2>');
+  expect(html).toContain(`<a href="/swap/${encodeURIComponent('굴소스-대신')}">굴소스 대신</a>`);
+  expect(html).toContain(`${SITE_ORIGIN}/og/swap/${encodeURIComponent('버터-대신')}.png`);
+  expect(html).not.toContain('noindex');
+  const index = readFileSync(join(run(), 'swap.html'), 'utf8');
+  expect(index).toContain('<title>대체 재료 모음 · 없을 때 대신 쓰는 재료와 비율 | 먹픽</title>');
 });
 
 test('each fridge type has its own preview page, kept out of search', () => {

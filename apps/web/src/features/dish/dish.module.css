@@ -40,3 +40,6 @@
 }
 .askVote { margin: 24px 0 0; }
 .askVote a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.swaps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 0; font-size: .9rem; }
+.swaps span { color: var(--muted); font-weight: 700; }
+.swaps a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }

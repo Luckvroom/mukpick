@@ -1,0 +1,40 @@
+.page { max-width: 760px; padding-bottom: 40px; }
+.page > h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.8rem); margin: 0 0 8px; line-height: 1.15; }
+.kicker { margin: 0; color: var(--herb); font-weight: 800; letter-spacing: .02em; }
+.kicker a { color: inherit; text-underline-offset: 3px; }
+.lead { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
+.small { margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+.cta { display: inline-block; text-decoration: none; color: var(--ink); font-weight: 800; padding: 12px 22px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); }
+
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: opt; }
+.options li { position: relative; padding: 14px 16px 12px 52px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; counter-increment: opt; }
+.options li::before { content: counter(opt); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 999px; background: var(--yolk); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: .85rem; }
+.options li.mine { border-color: var(--herb); box-shadow: 0 3px 0 var(--herb); }
+.options h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1.15rem; }
+.badge { padding: 2px 9px; border-radius: 999px; background: var(--herb); color: #fff; font-size: .75rem; font-weight: 800; }
+.options dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.options dt { color: var(--muted); font-weight: 700; font-size: .85rem; padding-top: 2px; }
+.options dd { margin: 0; line-height: 1.5; }
+.ratio { font-weight: 800; color: var(--ink); }
+.tip { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--inside); color: var(--muted); font-weight: 600; }
+
+.dishes, .buy, .others { margin-top: 26px; }
+.dishes h2, .buy h2, .others h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.dishes h2 span { color: var(--herb); }
+.dishes ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--glass); }
+.dishes li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 2px solid var(--glass); }
+.dishes a { color: var(--ink); font-weight: 800; text-underline-offset: 3px; }
+.dishes span { color: var(--herb); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.others a { display: inline-block; padding: 7px 12px; border: 2px solid var(--glass); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.grid a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 3px 0 var(--ink); }
+.grid a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.grid strong { font-size: 1.05rem; font-weight: 900; }
+.grid span { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+@media (max-width: 560px) {
+  .options li { padding-left: 46px; }
+  .options dl { grid-template-columns: 1fr; gap: 0; }
+  .options dd { margin-bottom: 6px; }
+}

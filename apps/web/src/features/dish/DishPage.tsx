@@ -9,6 +9,7 @@ import { Shape } from '../../shapes/Shape';
 import { BuyLink, CoupangNotice, KitBox, NextBuyBar, OneTripLink } from '../buy/BuyLink';
 import { CookMode } from '../cook/CookMode';
 import { VOTE_PATH } from '../../domain/poll';
+import { swapPath, swapsByIngredient, swapWord } from '../../domain/swaps';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
 import styles from './dish.module.css';
@@ -70,6 +71,17 @@ function DishScreen() {
           );
         })}
       </ul>
+      {(() => {
+        // 없는 재료 중 대신 쓸 재료를 정리해 둔 것: 사러 가기 전에 집에 있는 걸로 바꿀 수 있는지 먼저 보여 준다
+        const swaps = swapsByIngredient(catalog);
+        const ways = allIngredientIds.filter((id) => !have.has(id)).map((id) => swaps.get(id)).filter((x) => !!x);
+        return ways.length > 0 && (
+          <p className={styles.swaps}>
+            <span>없으면 바꿔 쓰기</span>
+            {ways.map((x) => <Link key={x.slug} to={swapPath(x.slug)}>{swapWord(x)} 대신</Link>)}
+          </p>
+        );
+      })()}
       <OneTripLink place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
       {/* 재료 쿠팡 링크 아래 고지가 이미 있으면 밀키트 상자에는 다시 붙이지 않는다 */}
       <KitBox dish={dish} place="dish" notice={!allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl)} />
