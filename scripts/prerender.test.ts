@@ -121,7 +121,7 @@ test('home page points feed readers to the rss feed', () => {
 
 test('sitemap lists home, every dish and every ingredient page', () => {
   const xml = readFileSync(join(run(), 'sitemap.xml'), 'utf8');
-  expect(xml.match(/<loc>/g)).toHaveLength(5 + planCount + listCount + dishCount + pageCount);
+  expect(xml.match(/<loc>/g)).toHaveLength(6 + planCount + listCount + dishCount + pageCount);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with</loc>`);
   expect(xml).not.toContain('/share');
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/plan/${encodeURIComponent('다이어트-일주일-식단')}</loc>`);
@@ -129,6 +129,7 @@ test('sitemap lists home, every dish and every ingredient page', () => {
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/cup</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/test</loc>`);
   expect(xml).not.toContain(`${SITE_ORIGIN}/test/`);
+  expect(xml).toContain(`<loc>${SITE_ORIGIN}/quiz</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/list/${encodeURIComponent('300kcal-이하')}</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
   expect(xml).toContain(`<loc>${SITE_ORIGIN}/with/%EB%91%90%EB%B6%80</loc>`);
@@ -381,6 +382,15 @@ test('fridge type test page is searchable and links every type', () => {
   expect(html).not.toContain('noindex');
   expect(html).toContain(`${SITE_ORIGIN}/og/test.png`);
   for (const t of FRIDGE_TYPES) expect(html).toContain(`<a href="/test/${encodeURIComponent(t.slug)}">${t.name}</a>`);
+});
+
+test('daily menu quiz page is searchable, explains how to play and never names an answer', () => {
+  const html = readFileSync(join(run(), 'quiz.html'), 'utf8');
+  expect(html).toContain('<title>오늘의 메뉴 맞히기 · 재료 보고 메뉴 맞히는 하루 한 문제 | 먹픽</title>');
+  expect(html).not.toContain('noindex');
+  expect(html).toContain(`${SITE_ORIGIN}/og/quiz.png`);
+  expect(html).toContain('<h2>하는 법</h2>');
+  expect(html).not.toContain('김치찌개');
 });
 
 test('each fridge type has its own preview page, kept out of search', () => {

@@ -12,6 +12,7 @@ import { categoryCollection, collectionPath, collections, type Collection } from
 import { planPath, weekPlans, type WeekPlan } from '../apps/web/src/domain/plans';
 import { COUPANG_NOTICE, normalizeBuyUrl } from '../apps/web/src/domain/buyLink';
 import { FRIDGE_TYPES, TEST_PATH, testTypePath, type FridgeType } from '../apps/web/src/domain/fridgeType';
+import { MAX_TRIES, OPTION_COUNT, QUIZ_PATH } from '../apps/web/src/domain/quiz';
 import type { Catalog, Dish, Ingredient } from '../apps/web/src/domain/types';
 import { OG_H, OG_W, writeOgImages, type OgCard } from './og';
 import {
@@ -34,6 +35,7 @@ export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
 export const WITH_INDEX_URL = `${SITE_ORIGIN}${WITH_INDEX_PATH}`;
 export const SHARE_URL = `${SITE_ORIGIN}/share`;
 export const TEST_URL = `${SITE_ORIGIN}${TEST_PATH}`;
+export const QUIZ_URL = `${SITE_ORIGIN}${QUIZ_PATH}`;
 export const testTypeUrl = (t: FridgeType) => `${SITE_ORIGIN}${testTypePath(t.slug)}`;
 export const planUrl = (p: WeekPlan) => `${SITE_ORIGIN}${planPath(p.slug)}`;
 
@@ -59,7 +61,7 @@ export const ogPlanFile = (x: WeekPlan) => `og/plan/${x.slug}.png`;
 export const ogTestFile = (t: FridgeType) => `og/test/${t.slug}.png`;
 export const OG_STATIC = {
   home: 'og/home.png', today: 'og/today.png', cup: 'og/cup.png', shopping: 'og/shopping.png', with: 'og/with.png', share: 'og/share.png',
-  test: 'og/test.png',
+  test: 'og/test.png', quiz: 'og/quiz.png',
 } as const;
 
 interface PageParts {
@@ -379,6 +381,29 @@ export function renderTestHtml(template: string): string {
   });
 }
 
+/** 오늘의 메뉴 맞히기(/quiz). 문제는 날마다 바뀌고 앱이 그린다. 정답이 새지 않게 본문에는 하는 법만 싣는다 */
+export function renderQuizHtml(template: string): string {
+  const desc = `재료 힌트만 보고 무슨 메뉴인지 맞혀 보세요. 하루에 한 문제, 보기 ${OPTION_COUNT}개 중에서 고르고 기회는 ${MAX_TRIES}번이에요. 틀릴 때마다 재료가 하나씩 더 열려요.`;
+  const body = [
+    '<article>',
+    '<h1>오늘의 메뉴 맞히기</h1>',
+    `<p>${esc(desc)}</p>`,
+    '<h2>하는 법</h2>',
+    list('ol', [
+      '첫 힌트(재료 하나)를 보고 보기에서 메뉴를 골라요.',
+      '틀리면 재료가 하나 더 열려요. 재료를 다 보면 종류와 칼로리 힌트가 나와요.',
+      '맞히면 결과를 친구에게 보내고, 그 메뉴 만드는 법을 바로 볼 수 있어요.',
+    ].map(esc)),
+    '<p>문제는 매일 0시(한국 시간)에 바뀌어요. 가입 없이 무료로 풀 수 있어요.</p>',
+    '<p><a href="/">냉장고 재료로 메뉴 찾기</a></p>',
+    '</article>',
+  ].join('');
+  return renderPage(template, {
+    title: '오늘의 메뉴 맞히기 · 재료 보고 메뉴 맞히는 하루 한 문제 | 먹픽', desc, url: QUIZ_URL, type: 'website', body, image: OG_STATIC.quiz,
+    data: { '@context': 'https://schema.org', '@type': 'WebApplication', name: '오늘의 메뉴 맞히기', url: QUIZ_URL, applicationCategory: 'GameApplication', operatingSystem: 'Web', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } },
+  });
+}
+
 /** 유형 결과(/test/계란-장인형?i=…). 공유 주소마다 재료가 달라 검색에는 싣지 않고, 카톡 미리보기용 제목·그림만 유형별로 둔다 */
 export function renderTestTypeHtml(template: string, t: FridgeType): string {
   const desc = `${t.short}. ${t.desc} 나도 10초 만에 내 냉장고 유형을 알아봐요.`;
@@ -400,7 +425,7 @@ export function renderTestTypeHtml(template: string, t: FridgeType): string {
 }
 
 export function buildSitemap(dishes: Dish[], pages: WithPage[] = [], lists: Collection[] = [], plans: WeekPlan[] = []): string {
-  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL, TEST_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
+  const urls = [`${SITE_ORIGIN}/`, ...(lists.length ? [TODAY_URL, CUP_URL, TEST_URL, QUIZ_URL] : []), ...(pages.length ? [WITH_INDEX_URL] : []), ...plans.map(planUrl), ...lists.map(listUrl), ...dishes.map(dishUrl), ...pages.map(withUrl)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -445,6 +470,7 @@ export function ogJobs(c: Catalog, dishes: Dish[], pages: WithPage[], lists: Col
     { file: OG_STATIC.with, card: { kicker: '재료별 요리', title: '재료별 요리 모아보기', sub: `재료 ${singles.length}가지로 찾는 레시피`, shapes: shapesOf(c, popular) } },
     { file: OG_STATIC.test, card: { kicker: '냉장고 유형 테스트', title: '내 냉장고는 무슨 유형?', sub: '재료만 누르면 10초 만에 결과가 나와요', shapes: shapesOf(c, testShowcase(c)) } },
     ...FRIDGE_TYPES.map((t) => ({ file: ogTestFile(t), card: { kicker: '내 냉장고 유형은', title: t.name, sub: t.short, shapes: shapesOf(c, namesToIds(c, t.showcase)) } })),
+    { file: OG_STATIC.quiz, card: { kicker: '하루 한 문제', title: '오늘의 메뉴 맞히기', sub: '재료 힌트만 보고 무슨 메뉴인지 맞혀 보세요', shapes: shapesOf(c, popular.slice(5)) } },
     { file: OG_STATIC.share, card: { kicker: '친구의 냉장고', title: '친구의 냉장고로 만들 수 있는 메뉴', sub: '내 냉장고 재료로도 바로 찾아볼 수 있어요', shapes: shapesOf(c, popular.slice(2)) } },
     ...dishes.map((d) => ({ file: ogDishFile(d), card: {
       kicker: [catName(d.categoryId), `1인분 약 ${d.kcalPerServing}kcal`].filter(Boolean).join(' · '),
@@ -484,6 +510,7 @@ export function prerender(dist: string, c: Catalog, opts: { images?: boolean } =
   writeFileSync(join(dist, 'share.html'), renderShareHtml(template));
   mkdirSync(join(dist, 'test'), { recursive: true });
   writeFileSync(join(dist, 'test.html'), renderTestHtml(template));
+  writeFileSync(join(dist, 'quiz.html'), renderQuizHtml(template));
   for (const t of FRIDGE_TYPES) writeFileSync(join(dist, 'test', `${t.slug}.html`), renderTestTypeHtml(template, t));
   for (const d of active) writeFileSync(join(dist, 'dish', `${d.slug}.html`), renderDishHtml(template, d, c));
   for (const p of pages) writeFileSync(join(dist, 'with', `${p.slug}.html`), renderWithHtml(template, p, c));

@@ -1,0 +1,49 @@
+.page { max-width: 760px; padding-bottom: 40px; }
+.page > h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.8rem); margin: 0 0 8px; line-height: 1.15; }
+.kicker { margin: 0; color: var(--herb); font-weight: 800; letter-spacing: .02em; }
+.lead { margin: 0 0 16px; color: var(--muted); }
+
+.clues { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.clue, .hidden { min-height: 96px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; text-align: center; }
+.clue { background: #fff; border: 3px solid var(--ink); font-weight: 800; animation: pop .32s cubic-bezier(.34, 1.56, .64, 1); }
+.textClue small { color: var(--muted); font-weight: 700; font-size: .8rem; }
+.textClue span { color: var(--herb); }
+.hidden { background: var(--inside); border: 3px dashed var(--glass); color: var(--muted); font-family: var(--display); font-size: 2rem; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .clue { animation: none; } }
+
+.left { margin: 18px 0 10px; font-weight: 700; min-height: 1.5em; }
+.left strong { color: var(--tomato); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.option { min-height: 56px; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+.option:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.option:disabled { border-color: var(--glass); box-shadow: none; color: var(--muted); text-decoration: line-through; background: var(--inside); cursor: default; transform: none; }
+.option:focus-visible, .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.result { margin-top: 20px; padding: 20px 20px 16px; background: #fff; border: 3px solid var(--ink); border-radius: 26px; text-align: center; }
+.verdict { margin: 0; color: var(--herb); font-weight: 900; font-size: 1.1rem; }
+.result h2 { margin: 4px 0 8px; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.1; }
+.boxes { display: flex; justify-content: center; gap: 6px; margin: 0 0 6px; }
+.boxes span { width: 26px; height: 26px; border-radius: 6px; border: 3px solid var(--ink); background: #fff; }
+.boxes .used { background: var(--frost-deep); }
+.boxes .hit { background: var(--yolk); }
+.streak { margin: 6px 0 0; font-weight: 700; }
+.streak strong { color: var(--herb); font-weight: 900; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 14px; }
+.cta { display: inline-block; border: 0; text-align: center; text-decoration: none; color: var(--ink); font: inherit; font-weight: 800; font-size: 1.05rem; padding: 13px 24px; border-radius: 14px; background: var(--yolk); box-shadow: 0 4px 0 var(--yolk-deep); cursor: pointer; }
+.cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yolk-deep); }
+.plain { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.msg { margin: 0; flex-basis: 100%; min-height: 1.5em; color: var(--herb); font-weight: 600; }
+.next { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+
+.banner { display: flex; align-items: center; gap: 12px; margin: -8px 0 22px; padding: 12px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 var(--ink); }
+.banner:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.bannerNo { flex: none; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--ink); color: #fff; font-family: var(--display); text-align: center; }
+.bannerText { flex: 1; font-weight: 600; line-height: 1.35; }
+.bannerText strong { font-weight: 900; margin-right: 6px; }
+.bannerGo { font-weight: 900; font-size: 1.3rem; }
+@media (max-width: 560px) {
+  .result { padding: 18px 14px 14px; }
+  .actions .cta { flex: 1 0 100%; }
+  .bannerText strong { display: block; }
+}
