@@ -12,16 +12,30 @@ const setup = (over: Partial<AdminApi> = {}) => {
   return f;
 };
 
-test('latest daily short shows its video, dish link and captions to copy', async () => {
+test('latest daily short shows its video and lets you pick captions per platform, with the pinned comment', async () => {
+  const user = userEvent.setup();
+  setup();
+  const card = await screen.findByRole('article', { name: '12/28(월) 활용도 TOP 5: 채소 숏츠' });
+  expect(await within(card).findByLabelText('12/28(월) 활용도 TOP 5: 채소 영상')).toHaveAttribute('src', 'https://example.test/daily/2026-12-28.mp4');
+  expect(within(card).queryByRole('link')).not.toBeInTheDocument();
+  expect(within(card).getByLabelText('제목')).toHaveValue('장 보기 전에! 활용도 높은 채소 재료 TOP 5');
+  expect(within(card).getByRole('button', { name: '유튜브' })).toHaveAttribute('aria-pressed', 'true');
+  await user.click(within(card).getByRole('button', { name: '네이버 클립' }));
+  expect(within(card).getByLabelText('제목')).toHaveValue('채소 장보기 추천 | 메뉴 가장 많이 만드는 재료 TOP 5');
+  await user.click(within(card).getByRole('button', { name: '인스타그램' }));
+  expect(within(card).getByLabelText('해시태그')).toHaveValue('#장보기 #요리스타그램');
+  expect((within(card).getByLabelText('고정 댓글') as HTMLTextAreaElement).value).toContain('쿠팡 파트너스 활동의 일환');
+});
+
+test('a recipe short links its dish and shows only the youtube captions', async () => {
   setup();
   const card = await screen.findByRole('article', { name: '12/23(수) 연근조림 숏츠' });
-  expect(await within(card).findByLabelText('12/23(수) 연근조림 영상')).toHaveAttribute('src', 'https://example.test/daily/2026-12-23.mp4');
+  // 최신 한 편만 영상을 바로 불러온다
+  expect(within(card).getByRole('button', { name: '영상 보기' })).toBeInTheDocument();
   expect(within(card).getByRole('link', { name: '연근조림' })).toHaveAttribute('href', `/dish/${encodeURIComponent('연근조림')}`);
   expect(within(card).getByLabelText('제목')).toHaveValue('연근, 간장 있으면 연근조림 (재료·만드는 법)');
-  expect(within(card).getByLabelText('해시태그')).toHaveValue('#연근조림 #냉장고파먹기 #먹픽 #shorts');
-  // 최신 한 편만 영상을 바로 불러온다
-  const older = screen.getByRole('article', { name: '12/22(화) 김치찌개 숏츠' });
-  expect(within(older).getByRole('button', { name: '영상 보기' })).toBeInTheDocument();
+  expect(within(card).queryByRole('button', { name: '네이버 클립' })).not.toBeInTheDocument();
+  expect(within(card).queryByLabelText('고정 댓글')).not.toBeInTheDocument();
 });
 
 test('copy button puts the caption on the clipboard', async () => {
@@ -38,10 +52,10 @@ test('download asks for a link that saves under a readable name', async () => {
   const assign = vi.fn();
   vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign } as Location);
   setup({ shortUrl });
-  const card = await screen.findByRole('article', { name: '12/23(수) 연근조림 숏츠' });
+  const card = await screen.findByRole('article', { name: '12/28(월) 활용도 TOP 5: 채소 숏츠' });
   await userEvent.click(within(card).getByRole('button', { name: '내려받기' }));
-  expect(shortUrl).toHaveBeenCalledWith('daily/2026-12-23.mp4', 'mukpick-2026-12-23.mp4');
-  expect(assign).toHaveBeenCalledWith('https://example.test/daily/2026-12-23.mp4?download=mukpick-2026-12-23.mp4');
+  expect(shortUrl).toHaveBeenCalledWith('daily/2026-12-28.mp4', 'mukpick-2026-12-28.mp4');
+  expect(assign).toHaveBeenCalledWith('https://example.test/daily/2026-12-28.mp4?download=mukpick-2026-12-28.mp4');
   vi.restoreAllMocks();
 });
 

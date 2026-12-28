@@ -1,5 +1,5 @@
 begin;
-select plan(7);
+select plan(10);
 
 insert into auth.users (id, email) values
   ('66666666-6666-6666-6666-666666666666', 'user@test.local'),
@@ -16,6 +16,13 @@ select throws_ok($$ insert into daily_shorts (day, video_path, dish_name, dish_s
   values ('2026-12-23', 'daily/2026-12-23.mp4', '김치찌개', '김치찌개', '제목', '설명', '#태그') $$, '23505', null, 'one short per day');
 select throws_ok($$ insert into daily_shorts (day, video_path, dish_name, dish_slug, title, description, hashtags)
   values ('2026-12-24', '../x.mp4', '김치찌개', '김치찌개', '제목', '설명', '#태그') $$, '23514', null, 'video_path must be daily/date.mp4');
+select lives_ok($$ insert into daily_shorts (day, video_path, kind, dish_name, title, description, hashtags, extras)
+  values ('2026-12-31', 'daily/2026-12-31.mp4', 'type', '냉장고 유형: 계란 장인형', '제목', '설명', '#태그',
+  '{"naver": {"title": "t", "description": "d", "hashtags": "#h"}, "pinned": null}') $$, 'a topic short needs no dish');
+select throws_ok($$ insert into daily_shorts (day, video_path, kind, dish_name, title, description, hashtags)
+  values ('2027-01-01', 'daily/2027-01-01.mp4', 'quiz', '퀴즈', '제목', '설명', '#태그') $$, '23514', null, 'kind must be a known topic');
+select throws_ok($$ insert into daily_shorts (day, video_path, dish_name, title, description, hashtags, extras)
+  values ('2027-01-02', 'daily/2027-01-02.mp4', '퀴즈', '제목', '설명', '#태그', '[]') $$, '23514', null, 'extras must be an object');
 
 -- 일반 사용자: 보이지도 쓰지도 못한다
 set local request.jwt.claims = '{"sub":"66666666-6666-6666-6666-666666666666","role":"authenticated"}';

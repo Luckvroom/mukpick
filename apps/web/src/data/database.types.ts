@@ -315,14 +315,14 @@ isOneToOne: false
                   ]
                 },"daily_shorts": {
                   Row: {
-                    "created_at": string,"day": string,"description": string,"dish_name": string,"dish_slug": string,"hashtags": string,"title": string,"video_path": string
+                    "created_at": string,"day": string,"description": string,"dish_name": string,"dish_slug": string | null,"extras": NonNullable<Json>,"hashtags": string,"kind": string,"title": string,"video_path": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day": string,"description": string,"dish_name": string,"dish_slug": string,"hashtags": string,"title": string,"video_path": string
+                    "created_at"?: string,"day": string,"description": string,"dish_name": string,"dish_slug"?: string | null,"extras"?: NonNullable<Json>,"hashtags": string,"kind"?: string,"title": string,"video_path": string
                   }
                   Update: {
-                    "created_at"?: string,"day"?: string,"description"?: string,"dish_name"?: string,"dish_slug"?: string,"hashtags"?: string,"title"?: string,"video_path"?: string
+                    "created_at"?: string,"day"?: string,"description"?: string,"dish_name"?: string,"dish_slug"?: string | null,"extras"?: NonNullable<Json>,"hashtags"?: string,"kind"?: string,"title"?: string,"video_path"?: string
                   }
                   Relationships: [
                     

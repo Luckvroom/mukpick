@@ -32,6 +32,8 @@
 .form input[type="color"] { padding: 2px; height: 40px; cursor: pointer; }
 .btn { padding: 8px 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; }
 .primary { background: var(--ink); color: #fff; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.tabs .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { display: flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 4px 3px 12px; background: #fff; }
 .chips button { border: 0; border-radius: 999px; padding: 3px 9px; font-size: .8rem; font-weight: 700; background: var(--frost); }

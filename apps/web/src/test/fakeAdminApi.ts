@@ -43,13 +43,18 @@ export function fakeAdminApi(over: Partial<AdminApi> = {}) {
     },
     clicksSince: async () => '2026-12-01',
     dailyShorts: async () => [{
-      day: '2026-12-23', videoPath: 'daily/2026-12-23.mp4', dishName: '연근조림', dishSlug: '연근조림',
-      title: '연근, 간장 있으면 연근조림 (재료·만드는 법)', description: '연근조림 만드는 법이에요.',
-      hashtags: '#연근조림 #냉장고파먹기 #먹픽 #shorts', createdAt: '2026-12-23T00:05:00Z',
+      day: '2026-12-28', videoPath: 'daily/2026-12-28.mp4', kind: 'topbuy', label: '활용도 TOP 5: 채소', dishSlug: null,
+      captions: {
+        youtube: { title: '장 보기 전에! 활용도 높은 채소 재료 TOP 5', description: '먹픽 메뉴 162개 중 가장 많은 메뉴에 들어가는 채소 재료예요.', hashtags: '#장보기 #먹픽 #shorts' },
+        naver: { title: '채소 장보기 추천 | 메뉴 가장 많이 만드는 재료 TOP 5', description: '네이버 설명', hashtags: '#장보기 #자취요리' },
+        instagram: { title: '장 보기 전에 저장!', description: '인스타 설명', hashtags: '#장보기 #요리스타그램' },
+      },
+      pinned: '이번 주 1~3위 재료 쿠팡에서 보기\n당근: https://link.coupang.com/a/carrot\n\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      createdAt: '2026-12-28T00:05:00Z',
     }, {
-      day: '2026-12-22', videoPath: 'daily/2026-12-22.mp4', dishName: '김치찌개', dishSlug: '김치찌개',
-      title: '김치, 돼지고기 있으면 김치찌개 (재료·만드는 법)', description: '김치찌개 만드는 법이에요.',
-      hashtags: '#김치찌개 #먹픽 #shorts', createdAt: '2026-12-22T00:05:00Z',
+      day: '2026-12-23', videoPath: 'daily/2026-12-23.mp4', kind: 'recipe', label: '연근조림', dishSlug: '연근조림',
+      captions: { youtube: { title: '연근, 간장 있으면 연근조림 (재료·만드는 법)', description: '연근조림 만드는 법이에요.', hashtags: '#연근조림 #냉장고파먹기 #먹픽 #shorts' } },
+      pinned: null, createdAt: '2026-12-23T00:05:00Z',
     }],
     weeklyShorts: async () => [{
       weekStart: '2026-12-14', videoPath: '2026-12-14.mp4', title: '이번 주 냉장고 파먹기 식단 7가지 (12/14 – 12/20)',

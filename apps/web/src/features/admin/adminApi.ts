@@ -18,9 +18,23 @@ export interface BuyClickRow { ingredientId: string; place: string; clicks: numb
 /** 밀키트 링크 클릭 합계(메뉴·화면별) */
 export interface KitClickRow { dishId: string; place: string; clicks: number }
 export interface Usage { dbBytes: number; monthlyActiveUsers: number }
-/** 매일 숏츠 한 편: 메뉴 하나의 재료·만드는 법(관리자 컴퓨터의 mukpick_shorts/scripts/daily.mjs 가 올린다) */
+/** 플랫폼 하나에 붙일 글 */
+export interface ShortCaption { title: string; description: string; hashtags: string }
+export type ShortPlatform = 'youtube' | 'naver' | 'instagram';
+/** 숏츠 주제: 메뉴 레시피, 월 활용도 TOP 5, 화 ○○ 남았다면, 목 냉장고 유형 퀴즈 */
+export type ShortKind = 'recipe' | 'topbuy' | 'leftover' | 'type';
+/** 매일 숏츠 한 편(관리자 컴퓨터의 mukpick_shorts/scripts/daily.mjs 가 올린다) */
 export interface DailyShort {
-  day: string; videoPath: string; dishName: string; dishSlug: string; title: string; description: string; hashtags: string; createdAt: string;
+  day: string; videoPath: string; kind: ShortKind;
+  /** 레시피면 메뉴 이름, 주제 숏츠면 주제 한 줄(예: "냉장고 유형: 계란 장인형") */
+  label: string;
+  /** 레시피 숏츠의 메뉴 주소 조각. 주제 숏츠는 null */
+  dishSlug: string | null;
+  /** 플랫폼별 글. 유튜브 글은 언제나 있다 */
+  captions: Partial<Record<ShortPlatform, ShortCaption>> & { youtube: ShortCaption };
+  /** 고정 댓글에 올릴 글(쿠팡 링크 + 고지). 없으면 null */
+  pinned: string | null;
+  createdAt: string;
 }
 /** 예전 매주 숏츠 한 편(mukpick_shorts/scripts/weekly.mjs, 지금은 손으로만 돌린다) */
 export interface WeeklyShort {
@@ -116,10 +130,23 @@ export function supabaseAdminApi(client: SupabaseClient<Database> = supabase): A
       .order('count', { ascending: false }).limit(200)),
     async dailyShorts() {
       const rows = must(await client.from('daily_shorts').select('*').order('day', { ascending: false }).limit(31));
-      return rows.map((r) => ({
-        day: r.day, videoPath: r.video_path, dishName: r.dish_name, dishSlug: r.dish_slug,
-        title: r.title, description: r.description, hashtags: r.hashtags, createdAt: r.created_at,
-      }));
+      return rows.map((r) => {
+        const x = (r.extras && typeof r.extras === 'object' && !Array.isArray(r.extras) ? r.extras : {}) as Record<string, unknown>;
+        const cap = (k: string): ShortCaption | undefined => {
+          const v = x[k] as Partial<ShortCaption> | undefined;
+          return v && typeof v.title === 'string' && typeof v.description === 'string' && typeof v.hashtags === 'string' ? { title: v.title, description: v.description, hashtags: v.hashtags } : undefined;
+        };
+        const youtube = { title: r.title, description: r.description, hashtags: r.hashtags };
+        const naver = cap('naver');
+        const instagram = cap('instagram');
+        return {
+          day: r.day, videoPath: r.video_path, kind: (['recipe', 'topbuy', 'leftover', 'type'].includes(r.kind) ? r.kind : 'recipe') as ShortKind,
+          label: r.dish_name, dishSlug: r.dish_slug,
+          captions: { youtube, ...(naver ? { naver } : {}), ...(instagram ? { instagram } : {}) },
+          pinned: typeof x.pinned === 'string' && x.pinned ? x.pinned : null,
+          createdAt: r.created_at,
+        };
+      });
     },
     async weeklyShorts() {
       const rows = must(await client.from('weekly_shorts').select('*').order('week_start', { ascending: false }).limit(20));
