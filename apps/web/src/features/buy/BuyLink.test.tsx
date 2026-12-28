@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import * as stats from '../../data/stats';
 import { COUPANG_NOTICE } from '../../domain/buyLink';
 import { byName, dishByName } from '../../test/catalog';
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { BuyLink, CoupangNotice, KitBox, MissingBuyLinks, NextBuyBar } from './BuyLink';
 import { markBuySeen } from './useBuySeen';
@@ -143,4 +144,30 @@ test('no next bar for a single linked ingredient or when turned off', () => {
   expect(screen.queryByRole('region', { name: '다음에 살 재료' })).toBeNull();
   rerender(<MissingBuyLinks place="today" ingredients={[pa, onion]} />);
   expect(screen.getByRole('region', { name: '다음에 살 재료' })).toHaveTextContent('양파');
+});
+
+test('one trip: copies every missing ingredient and opens the first one not seen yet', async () => {
+  const user = userEvent.setup();
+  const bump = vi.spyOn(stats, 'bumpBuyClick').mockImplementation(() => undefined);
+  const egg = { ...byName('달걀'), buyUrl: null };
+  act(() => markBuySeen(pa.id)); // 대파는 이미 봤다
+  render(<MissingBuyLinks place="today" ingredients={[pa, egg, onion, tofu]} />);
+  const go = screen.getByRole('link', { name: '재료 4개 목록 복사하고 쿠팡에서 양파부터 보기' });
+  expect(go).toHaveAttribute('href', onion.buyUrl);
+  expect(go).toHaveAttribute('target', '_blank');
+  expect(go).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+  expect(screen.getByText(/없는 재료 4개 이름을 복사하고 양파부터 열어요/)).toBeInTheDocument();
+  await user.click(go);
+  expect(await navigator.clipboard.readText()).toBe('대파, 달걀, 양파, 두부');
+  expect(await screen.findByText('목록을 복사했어요')).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('대파, 달걀, 양파, 두부 · 쿠팡 검색창에서');
+  expect(bump).toHaveBeenCalledWith(onion.id, 'today');
+  expect(JSON.parse(localStorage.getItem('buy.seen') ?? '{}').ids).toEqual([pa.id, onion.id]);
+  bump.mockRestore();
+});
+
+test('one trip is offered only when two or more ingredients are missing', () => {
+  render(<MissingBuyLinks place="today" ingredients={[pa]} />);
+  expect(screen.queryByRole('link', { name: /목록 복사하고/ })).toBeNull();
+  expect(screen.queryByText('하나씩 보기')).toBeNull();
 });

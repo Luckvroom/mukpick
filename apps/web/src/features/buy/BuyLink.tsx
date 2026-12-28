@@ -131,6 +131,46 @@ export function CoupangNotice() {
 }
 
 /**
+ * 쿠팡에 한 번만 다녀오게 하는 버튼: 없는 재료 이름을 모두 복사하고, 아직 안 본 첫 재료의 쿠팡 링크를 연다.
+ * 나머지 재료는 쿠팡 안에서 검색해 담으면 되므로 먹픽과 쿠팡을 재료마다 오가지 않아도 된다.
+ * 무엇을 하는지 버튼과 안내 글에 그대로 적는다(누르지 않으면 아무 데도 가지 않는다)
+ */
+export function OneTripLink({ ingredients, place }: { ingredients: Ingredient[]; place: BuyPlace }) {
+  const seenIds = useBuySeen();
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
+  const linked = ingredients.filter((i) => i.buyUrl);
+  // 없는 재료가 하나뿐이거나 링크가 하나도 없으면 오갈 일이 없다
+  if (ingredients.length < 2 || linked.length === 0) return null;
+  const first = buyProgress(linked, seenIds).next ?? linked[0];
+  const names = ingredients.map((i) => i.name).join(', ');
+  const copy = () => {
+    const clip = typeof navigator !== 'undefined' ? navigator.clipboard : undefined;
+    if (!clip) { setCopied('fail'); return; }
+    clip.writeText(names).then(() => setCopied('ok'), () => setCopied('fail'));
+  };
+  return (
+    <div className={styles.oneTrip}>
+      <div className={styles.oneTripText}>
+        <p className={styles.oneTripTitle}>
+          {copied === 'ok' ? '목록을 복사했어요' : copied === 'fail' ? '쿠팡에서 찾을 재료' : '쿠팡에 한 번만 다녀오기'}
+        </p>
+        <p className={styles.oneTripHint} role="status">
+          {copied === 'ok' ? <><strong>{names}</strong> · 쿠팡 검색창에서 하나씩 찾아 장바구니에 담으세요.</>
+            : copied === 'fail' ? <strong>{names}</strong>
+            : <>없는 재료 {ingredients.length}개 이름을 복사하고 {first.name}부터 열어요. 나머지는 쿠팡에서 검색해 담으면 돼요.</>}
+        </p>
+      </div>
+      <a className={styles.oneTripBtn} href={first.buyUrl ?? undefined} target="_blank" rel="sponsored noopener noreferrer"
+        aria-label={`재료 ${ingredients.length}개 목록 복사하고 쿠팡에서 ${first.name}부터 보기`}
+        onClick={() => { copy(); bumpBuyClick(first.id, place); markBuySeen(first.id); }}>
+        목록 복사하고 쿠팡 열기
+        <ExternalIcon />
+      </a>
+    </div>
+  );
+}
+
+/**
  * '없는 재료 사기' 한 줄: 링크가 있는 재료만 이름 + 쿠팡 버튼으로 늘어놓고, 아래에 파트너스 고지를 붙인다.
  * kit 에 밀키트 링크가 있는 메뉴를 주면 "밀키트로 한 번에 / 재료 따로 사기" 두 가지를 함께 보여 준다.
  * 링크 있는 재료도 밀키트도 없으면 아무것도 그리지 않는다
@@ -151,6 +191,8 @@ export function MissingBuyLinks({ ingredients, place, title = '없는 재료 사
       {linked.length > 0 && (
         <>
           {showKit && <p className={styles.separate}>재료 따로 사기</p>}
+          <OneTripLink ingredients={ingredients} place={place} />
+          {ingredients.length >= 2 && <p className={styles.oneByOne}>하나씩 보기</p>}
           <ul>
             {linked.map((i) => <li key={i.id}>{i.name}<BuyLink compact ingredient={i} place={place} /></li>)}
           </ul>

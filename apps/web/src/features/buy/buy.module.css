@@ -73,3 +73,14 @@
 .extras .compact { margin-left: 0; }
 .widget { display: block; width: 100%; height: 36px; margin-top: 8px; border: 0; }
 .more .notice { margin-top: 0; }
+/* 쿠팡에 한 번만 다녀오기: 없는 재료 목록 복사 + 첫 재료 열기. 재료 칩과 떨어진 옅은 상자에 설명과 버튼을 한 줄로 */
+.oneTrip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 14px 0 12px; padding: 12px 14px; border: 1px solid #F3C7C2; border-radius: 14px; background: #FFF6F4; }
+.oneTripText { flex: 1 1 240px; min-width: 0; }
+.oneTripTitle { margin: 0; font-weight: 800; color: var(--ink); font-size: .95rem; }
+.oneTripHint { margin: 2px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.oneTripHint strong { color: var(--ink); }
+.oneTripBtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 2px solid var(--tomato); border-radius: 999px; background: var(--tomato); color: #fff; font-weight: 800; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+.oneTripBtn:hover { background: #B42B22; border-color: #B42B22; }
+.oneTripBtn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.oneByOne { margin: 0 0 6px; color: var(--muted); font-weight: 700; font-size: .85rem; }
+@media (max-width: 560px) { .oneTripBtn { flex: 1 1 100%; justify-content: center; } }
