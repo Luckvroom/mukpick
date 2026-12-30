@@ -137,9 +137,9 @@ function ResultsScreen() {
   const fridge = useFridge();
   if (fridge.ingredientIds.length === 0 || (seed === null && cats.length === 0)) {
     return (
-      <section className={styles.results}>
+      <section className={`${styles.results} ${styles.empty}`}>
         <p className={styles.noResult}>{fridge.ingredientIds.length === 0 ? '냉장고에 재료를 하나 이상 넣어 주세요.' : '음식 구분을 하나 이상 골라 주세요.'}</p>
-        <Link to="/">냉장고로 가기</Link>
+        <Link className={styles.emptyGo} to="/">냉장고로 가기</Link>
       </section>
     );
   }

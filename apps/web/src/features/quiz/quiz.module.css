@@ -36,14 +36,8 @@
 .msg { margin: 0; flex-basis: 100%; min-height: 1.5em; color: var(--herb); font-weight: 600; }
 .next { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
 
-.banner { display: flex; align-items: center; gap: 12px; margin: -8px 0 22px; padding: 12px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 var(--ink); }
-.banner:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-.bannerNo { flex: none; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--ink); color: #fff; font-family: var(--display); text-align: center; }
-.bannerText { flex: 1; font-weight: 600; line-height: 1.35; }
-.bannerText strong { font-weight: 900; margin-right: 6px; }
-.bannerGo { font-weight: 900; font-size: 1.3rem; }
+.bannerNo { flex: none; min-width: 44px; padding: 4px 6px; border-radius: 12px; background: var(--ink); color: #fff; font-family: var(--display); text-align: center; }
 @media (max-width: 560px) {
   .result { padding: 18px 14px 14px; }
   .actions .cta { flex: 1 0 100%; }
-  .bannerText strong { display: block; }
 }

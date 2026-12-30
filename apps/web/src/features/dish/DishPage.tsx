@@ -40,6 +40,7 @@ function DishScreen() {
   const fav = favoriteFor(dish.id);
   const more = withPagesForDish(catalog, dish);
   const allIngredientIds = [...dish.keyIngredientIds, ...dish.optionalIngredientIds];
+  const kitFirst = !!dish.kitUrl && dish.keyIngredientIds.some((id) => !have.has(id));
   const list = categoryCollection(catalog, dish.categoryId);
   // 요리 모드는 주소(?cook=1)에 남겨, 휴대폰의 뒤로 가기로도 닫히고 월드컵 결과에서 바로 열 수 있게 한다
   const steps = dish.steps ?? [];
@@ -55,6 +56,9 @@ function DishScreen() {
       <p className={styles.cat}>{list ? <Link to={collectionPath(list.slug)}>{catName}</Link> : catName}</p>
       <h1>{dish.name}</h1>
       <p className={styles.kcal}><strong>약 {dish.kcalPerServing}kcal</strong> <span>1인분{dish.kcalNote ? `, ${dish.kcalNote}` : ''}</span></p>
+
+      {/* 꼭 필요한 재료가 하나라도 없으면 밀키트를 재료 목록보다 먼저: 재료를 하나씩 사는 것보다 한 번에 끝난다 */}
+      {kitFirst && <KitBox dish={dish} place="dish" />}
 
       <h2>재료</h2>
       <ul className={styles.ingredients} aria-label="재료">
@@ -84,7 +88,7 @@ function DishScreen() {
       })()}
       <OneTripLink place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
       {/* 재료 쿠팡 링크 아래 고지가 이미 있으면 밀키트 상자에는 다시 붙이지 않는다 */}
-      <KitBox dish={dish} place="dish" notice={!allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl)} />
+      {!kitFirst && <KitBox dish={dish} place="dish" notice={!allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl)} />}
       {allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl) && <CoupangNotice />}
       <NextBuyBar place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
 

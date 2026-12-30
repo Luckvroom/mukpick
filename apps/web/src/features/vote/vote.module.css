@@ -55,20 +55,14 @@
 .winner h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
 .tie { margin-top: 16px; text-align: center; font-weight: 800; }
 
-.banner { display: flex; align-items: center; gap: 12px; margin: -8px 0 22px; padding: 12px 16px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 var(--ink); }
-.banner:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-.bannerIcon { flex: none; display: inline-flex; align-items: flex-end; gap: 4px; width: 52px; height: 34px; justify-content: center; }
+.bannerIcon { flex: none; display: inline-flex; align-items: flex-end; gap: 4px; width: 44px; height: 30px; justify-content: center; }
 .bannerIcon span { width: 10px; border-radius: 3px 3px 0 0; background: var(--herb); }
 .bannerIcon span:nth-child(1) { height: 18px; }
-.bannerIcon span:nth-child(2) { height: 32px; background: var(--yolk); border: 2px solid var(--ink); border-bottom: 0; }
+.bannerIcon span:nth-child(2) { height: 28px; background: var(--yolk); border: 2px solid var(--ink); border-bottom: 0; }
 .bannerIcon span:nth-child(3) { height: 12px; }
-.bannerText { flex: 1; font-weight: 600; line-height: 1.35; }
-.bannerText strong { font-weight: 900; margin-right: 6px; }
-.bannerGo { font-weight: 900; font-size: 1.3rem; }
 @media (max-width: 920px) {
   .bar { bottom: calc(56px + env(safe-area-inset-bottom)); padding-bottom: 10px; }
 }
 @media (max-width: 560px) {
-  .bannerText strong { display: block; }
   .actions .cta { flex: 1 0 100%; }
 }

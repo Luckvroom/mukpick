@@ -1,3 +1,5 @@
+import { PlayCard } from './PlayCard';
+import { PlanPicks } from '../plan/PlanPicks';
 import { useSession } from '../../data/session';
 import { CategoryPicker } from '../search/CategoryPicker';
 import { QuickSearch } from '../search/QuickSearch';
@@ -17,11 +19,14 @@ function FridgeScreen() {
   const fridge = useFridge();
   return (
     <>
-      {/* 오늘 저녁 바로 해결 → 유형 테스트·오늘의 문제·같이 고르기 안내 → 내 냉장고(재료 고르기) → 메뉴 찾기(음식 구분·상황) 순서 */}
+      {/* 오늘 저녁 바로 해결 → 일주일 식단 → 유형 테스트·오늘의 문제·같이 고르기 안내 → 내 냉장고(재료 고르기) → 메뉴 찾기(음식 구분·상황) 순서 */}
       <TonightCard ingredientIds={fridge.ingredientIds} />
-      <TestBanner />
-      <QuizBanner />
-      <VoteBanner />
+      <PlanPicks ingredientIds={fridge.ingredientIds} />
+      <PlayCard>
+        <TestBanner />
+        <QuizBanner />
+        <VoteBanner />
+      </PlayCard>
       <section className={styles.kitchen} aria-label="냉장고와 재료 고르기">
         <Fridge fridge={fridge} />
         <Pantry fridge={fridge} />

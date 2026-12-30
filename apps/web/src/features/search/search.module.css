@@ -77,6 +77,9 @@
 .moreBtn { display: block; margin: 24px auto 0; padding: 12px 28px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-weight: 700; }
 .offline { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
 .noResult { padding: 30px 0; color: var(--muted); }
+.empty { margin-top: 20px; padding: 28px 20px; text-align: center; background: #fff; border: 3px solid var(--ink); border-radius: 24px; }
+.empty .noResult { padding: 0 0 16px; color: var(--ink); font-size: 1.1rem; font-weight: 700; }
+.emptyGo { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; color: var(--ink); background: var(--yolk); border: 2px solid var(--ink); border-radius: 14px; font-weight: 800; text-decoration: none; }
 
 @media (max-width: 920px) {
   .search { grid-template-columns: 1fr; }

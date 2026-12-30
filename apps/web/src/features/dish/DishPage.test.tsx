@@ -95,3 +95,27 @@ test('a link with ?cook=1 opens cooking mode right away, and closing stays on th
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByRole('heading', { level: 1, name: '김치찌개' })).toBeInTheDocument();
 });
+
+test('the meal kit comes before the ingredient list while a main ingredient is missing', async () => {
+  const c = cloneCat();
+  c.dishes = c.dishes.map((d) => (d.name === '김치찌개' ? { ...d, kitUrl: 'https://link.coupang.com/a/kit' } : d));
+  await defaultCatalogDeps.cache.set(c);
+  at('김치찌개');
+  const list = await screen.findByRole('list', { name: '재료' });
+  const kit = await screen.findByRole('group', { name: '밀키트로 사기' });
+  expect(kit.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(within(kit).getByText(COUPANG_NOTICE)).toBeInTheDocument();
+});
+
+test('with every main ingredient at home the meal kit stays below the list', async () => {
+  const c = cloneCat();
+  c.dishes = c.dishes.map((d) => (d.name === '김치찌개' ? { ...d, kitUrl: 'https://link.coupang.com/a/kit' } : d));
+  await defaultCatalogDeps.cache.set(c);
+  for (const id of dishByName('김치찌개').keyIngredientIds) {
+    await localRepos().fridge.add({ kind: 'known', ingredientId: id, name: c.ingredients.find((i) => i.id === id)!.name, addedAt: '' });
+  }
+  at('김치찌개');
+  const list = await screen.findByRole('list', { name: '재료' });
+  const kit = await screen.findByRole('group', { name: '밀키트로 사기' });
+  expect(list.compareDocumentPosition(kit) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});

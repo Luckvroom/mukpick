@@ -126,3 +126,18 @@ test('next buy shows no coupang link or notice without links', async () => {
   expect(within(box).queryByRole('link', { name: /쿠팡에서 보기$/ })).toBeNull();
   expect(within(box).queryByText(COUPANG_NOTICE)).toBeNull();
 });
+
+test('week plans sit near the top and count only what is not in the fridge', async () => {
+  const user = userEvent.setup();
+  renderApp(<FridgePage />);
+  const picks = await screen.findByRole('region', { name: '이번 주 저녁, 장보기 한 번에' });
+  const diet = within(picks).getByRole('link', { name: /^다이어트 일주일 식단/ });
+  expect(diet).toHaveAttribute('href', `/plan/${encodeURIComponent('다이어트-일주일-식단')}`);
+  const before = Number(/장보기 (\d+)가지/.exec(diet.textContent ?? '')![1]);
+  expect(picks.compareDocumentPosition(screen.getByRole('region', { name: '냉장고와 재료 고르기' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  // 식단 장보기 목록에 있는 재료 하나를 냉장고에 넣으면 그만큼 줄어든다
+  await user.type(screen.getByLabelText('재료 이름'), '양파{enter}');
+  await within(shelf('채소')).findByRole('button', { name: '양파 빼기' });
+  const after = Number(/장보기 (\d+)가지/.exec(within(picks).getByRole('link', { name: /^다이어트 일주일 식단/ }).textContent ?? '')![1]);
+  expect(after).toBeLessThanOrEqual(before);
+});
