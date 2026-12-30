@@ -4,6 +4,7 @@ import { useSession } from '../../data/session';
 import { findPlan, planPath, weekPlans } from '../../domain/plans';
 import { BuyLink, CoupangNotice, KitLink, NextBuyBar, OneTripLink } from '../buy/BuyLink';
 import { ShopMore } from '../buy/ShopMore';
+import { SendErrand } from '../errand/SendErrand';
 import { useFridge } from '../fridge/useFridge';
 import styles from './plan.module.css';
 
@@ -57,6 +58,7 @@ function PlanScreen() {
         </p>
         {/* 재료마다 쿠팡을 오가지 않게: 살 재료 이름을 한 번에 복사하고 첫 재료부터 연다 */}
         <OneTripLink place="plan" what="살 재료" ingredients={toBuy.map((x) => x.ingredient)} />
+        <SendErrand forWhat={plan.name} ingredients={toBuy.map((x) => x.ingredient)} />
         <ul className={styles.shop}>
           {plan.shopping.map(({ ingredient, uses }) => {
             const owned = have.has(ingredient.id);

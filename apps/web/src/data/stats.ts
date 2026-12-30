@@ -8,7 +8,7 @@ export function bumpCustomIngredient(name: string): void {
 }
 
 /** 쿠팡 링크가 어느 화면에서 눌렸는지(관리자 '쿠팡 클릭' 에서 본다). 서버 함수가 정해 둔 이름만 받는다 */
-export type BuyPlace = 'results' | 'dish' | 'with' | 'nextbuy' | 'shopping' | 'cup' | 'today' | 'cook' | 'plan' | 'quiz' | 'vote' | 'swap';
+export type BuyPlace = 'results' | 'dish' | 'with' | 'nextbuy' | 'shopping' | 'cup' | 'today' | 'cook' | 'plan' | 'quiz' | 'vote' | 'swap' | 'errand';
 
 /** 밀키트 링크가 보이는 화면(서버 함수가 정해 둔 이름만 받는다) */
 export type KitPlace = 'dish' | 'cook' | 'cup' | 'today' | 'plan' | 'home' | 'situation' | 'list' | 'quiz' | 'vote';

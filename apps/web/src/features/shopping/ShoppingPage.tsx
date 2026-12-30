@@ -8,6 +8,7 @@ import { Shape } from '../../shapes/Shape';
 import { BuyLink, CoupangNotice, NextBuyBar } from '../buy/BuyLink';
 import { ShopMore } from '../buy/ShopMore';
 import { useWeek } from '../week/useWeek';
+import { SendErrand } from '../errand/SendErrand';
 import styles from './shopping.module.css';
 
 // '샀어요' 표시는 이 기기에만, 주마다 따로 둔다(다음 주가 되면 새 목록)
@@ -73,6 +74,7 @@ function ShoppingList({ now }: { now?: Date }) {
       <p className={styles.count} aria-live="polite">
         살 재료 <strong>{left.length}</strong>가지{done.length > 0 && <> · 산 재료 {done.length}가지</>}
       </p>
+      <SendErrand forWhat="이번 주 식단" ingredients={left.map((x) => x.ingredient)} />
       <ul className={styles.list} aria-label="살 재료">{left.map((x) => row(x, false))}</ul>
       <ShopMore notice={!anyLink} />
       {anyLink && <CoupangNotice />}

@@ -36,6 +36,7 @@ export const CUP_URL = `${SITE_ORIGIN}/cup`;
 export const SHOPPING_URL = `${SITE_ORIGIN}/shopping`;
 export const WITH_INDEX_URL = `${SITE_ORIGIN}${WITH_INDEX_PATH}`;
 export const SHARE_URL = `${SITE_ORIGIN}/share`;
+export const ERRAND_URL = `${SITE_ORIGIN}/errand`;
 export const TEST_URL = `${SITE_ORIGIN}${TEST_PATH}`;
 export const QUIZ_URL = `${SITE_ORIGIN}${QUIZ_PATH}`;
 export const VOTE_URL = `${SITE_ORIGIN}${VOTE_PATH}`;
@@ -369,6 +370,16 @@ export function renderShareHtml(template: string): string {
   });
 }
 
+/** 장보기 부탁(/errand?i=…). 목록은 주소의 재료로 앱이 만든다. 카톡 미리보기용 제목·설명만 두고 검색에는 싣지 않는다 */
+export function renderErrandHtml(template: string): string {
+  const desc = '부탁받은 장보기 목록이에요. 재료마다 쿠팡에서 바로 담고, 담은 재료는 체크해 두세요.';
+  const body = ['<article>', '<h1>장보기 부탁</h1>', `<p>${esc(desc)}</p>`, '<p><a href="/">먹픽에서 냉장고 재료로 메뉴 찾기</a></p>', '</article>'].join('');
+  return renderPage(template, {
+    title: '장보기 부탁이 왔어요 | 먹픽', desc, url: ERRAND_URL, type: 'website', body, noindex: true, image: OG_STATIC.shopping,
+    data: { '@context': 'https://schema.org', '@type': 'WebPage', name: '장보기 부탁', url: ERRAND_URL, description: desc },
+  });
+}
+
 /** 냉장고 유형 테스트(/test). 재료를 누르는 화면은 앱이 그린다. 본문에는 하는 법과 유형 목록을 싣는다 */
 export function renderTestHtml(template: string): string {
   const desc = `냉장고에 있는 재료를 누르기만 하면 내 냉장고 유형이 나와요. 계란 장인형, 자취 생존형, 한식 지킴이형 등 ${FRIDGE_TYPES.length}가지 유형 중 나는 무엇일까요? 결과와 함께 지금 바로 만들 수 있는 메뉴도 알려 드려요.`;
@@ -586,6 +597,7 @@ export function prerender(dist: string, c: Catalog, opts: { images?: boolean } =
   writeFileSync(join(dist, 'shopping.html'), renderShoppingHtml(template));
   writeFileSync(join(dist, 'with.html'), renderWithIndexHtml(template, c));
   writeFileSync(join(dist, 'share.html'), renderShareHtml(template));
+  writeFileSync(join(dist, 'errand.html'), renderErrandHtml(template));
   mkdirSync(join(dist, 'test'), { recursive: true });
   writeFileSync(join(dist, 'test.html'), renderTestHtml(template));
   writeFileSync(join(dist, 'quiz.html'), renderQuizHtml(template));

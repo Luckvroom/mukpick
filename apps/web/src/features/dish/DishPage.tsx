@@ -12,6 +12,7 @@ import { VOTE_PATH } from '../../domain/poll';
 import { swapPath, swapsByIngredient, swapWord } from '../../domain/swaps';
 import { useFridge } from '../fridge/useFridge';
 import { useFavorites } from '../favorites/useFavorites';
+import { SendErrand } from '../errand/SendErrand';
 import styles from './dish.module.css';
 
 function DishScreen() {
@@ -86,6 +87,7 @@ function DishScreen() {
           </p>
         );
       })()}
+      <SendErrand forWhat={dish.name} ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
       <OneTripLink place="dish" ingredients={allIngredientIds.filter((id) => !have.has(id)).map((id) => ing.get(id)).filter((i) => !!i)} />
       {/* 재료 쿠팡 링크 아래 고지가 이미 있으면 밀키트 상자에는 다시 붙이지 않는다 */}
       {!kitFirst && <KitBox dish={dish} place="dish" notice={!allIngredientIds.some((id) => !have.has(id) && ing.get(id)?.buyUrl)} />}

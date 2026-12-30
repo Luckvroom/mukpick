@@ -380,6 +380,13 @@ test('share page has preview tags but is kept out of search', () => {
   expect(html).toContain('<meta name="robots" content="noindex" />');
 });
 
+test('errand page has preview tags but is kept out of search', () => {
+  const html = readFileSync(join(run(), 'errand.html'), 'utf8');
+  expect(html).toContain('<meta property="og:title" content="장보기 부탁이 왔어요 | 먹픽" />');
+  expect(html).toContain('<meta name="robots" content="noindex" />');
+  expect(html).toContain(`${SITE_ORIGIN}/og/shopping.png`);
+});
+
 test('fridge type test page is searchable and links every type', () => {
   const html = readFileSync(join(run(), 'test.html'), 'utf8');
   expect(html).toContain('<title>냉장고 유형 테스트 · 내 냉장고는 무슨 유형? | 먹픽</title>');
