@@ -135,7 +135,11 @@ export function CoupangNotice() {
  * 나머지 재료는 쿠팡 안에서 검색해 담으면 되므로 먹픽과 쿠팡을 재료마다 오가지 않아도 된다.
  * 무엇을 하는지 버튼과 안내 글에 그대로 적는다(누르지 않으면 아무 데도 가지 않는다)
  */
-export function OneTripLink({ ingredients, place }: { ingredients: Ingredient[]; place: BuyPlace }) {
+export function OneTripLink({ ingredients, place, what = '없는 재료' }: {
+  ingredients: Ingredient[]; place: BuyPlace;
+  /** 안내 글에서 재료를 부르는 말(식단 장보기는 '살 재료') */
+  what?: string;
+}) {
   const seenIds = useBuySeen();
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
   const linked = ingredients.filter((i) => i.buyUrl);
@@ -157,7 +161,7 @@ export function OneTripLink({ ingredients, place }: { ingredients: Ingredient[];
         <p className={styles.oneTripHint} role="status">
           {copied === 'ok' ? <><strong>{names}</strong> · 쿠팡 검색창에서 하나씩 찾아 장바구니에 담으세요.</>
             : copied === 'fail' ? <strong>{names}</strong>
-            : <>없는 재료 {ingredients.length}개 이름을 복사하고 {first.name}부터 열어요. 나머지는 쿠팡에서 검색해 담으면 돼요.</>}
+            : <>{what} {ingredients.length}개 이름을 복사하고 {first.name}부터 열어요. 나머지는 쿠팡에서 검색해 담으면 돼요.</>}
         </p>
       </div>
       <a className={styles.oneTripBtn} href={first.buyUrl ?? undefined} target="_blank" rel="sponsored noopener noreferrer"

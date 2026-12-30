@@ -1,4 +1,7 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { defaultCatalogDeps } from '../../data/catalog';
+import { cloneCat } from '../../test/catalog';
 import { Route, Routes } from 'react-router-dom';
 import { COUPANG_NOTICE } from '../../domain/buyLink';
 import { findPlan } from '../../domain/plans';
@@ -29,4 +32,22 @@ test('shows seven dinners, the calorie total and the shopping list', async () =>
 test('an unknown plan says so', async () => {
   show('없는-식단');
   expect(await screen.findByRole('heading', { level: 1, name: '찾는 식단이 없어요' })).toBeInTheDocument();
+});
+
+test('the whole shopping list goes to coupang in one trip', async () => {
+  const user = userEvent.setup();
+  const c = cloneCat();
+  for (const i of c.ingredients) i.buyUrl = `https://link.coupang.com/a/${encodeURIComponent(i.name)}`;
+  await defaultCatalogDeps.cache.set(c);
+  const plan = findPlan(c, '자취-일주일-식단')!;
+  show(plan.slug);
+  const shop = await screen.findByRole('region', { name: '장보기 목록' });
+  const first = plan.shopping[0].ingredient;
+  const go = await within(shop).findByRole('link', { name: `재료 ${plan.shopping.length}개 목록 복사하고 쿠팡에서 ${first.name}부터 보기` });
+  expect(go).toHaveAttribute('href', first.buyUrl);
+  expect(within(shop).getByText(new RegExp(`살 재료 ${plan.shopping.length}개 이름을 복사하고`))).toBeInTheDocument();
+  // 버튼이 긴 목록보다 먼저 보인다
+  expect(go.compareDocumentPosition(within(shop).getByRole('list')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await user.click(go);
+  expect(await navigator.clipboard.readText()).toBe(plan.shopping.map((x) => x.ingredient.name).join(', '));
 });

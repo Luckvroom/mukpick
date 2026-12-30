@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useCatalog } from '../../data/catalog';
 import { useSession } from '../../data/session';
 import { findPlan, planPath, weekPlans } from '../../domain/plans';
-import { BuyLink, CoupangNotice, KitLink, NextBuyBar } from '../buy/BuyLink';
+import { BuyLink, CoupangNotice, KitLink, NextBuyBar, OneTripLink } from '../buy/BuyLink';
 import { ShopMore } from '../buy/ShopMore';
 import { useFridge } from '../fridge/useFridge';
 import styles from './plan.module.css';
@@ -55,6 +55,8 @@ function PlanScreen() {
             ? `냉장고에 있는 ${plan.shopping.length - toBuy.length}가지는 빼고 ${toBuy.length}가지만 사면 돼요.`
             : '기본 양념(소금, 간장, 기름 등)은 빼고 적었어요.'}
         </p>
+        {/* 재료마다 쿠팡을 오가지 않게: 살 재료 이름을 한 번에 복사하고 첫 재료부터 연다 */}
+        <OneTripLink place="plan" what="살 재료" ingredients={toBuy.map((x) => x.ingredient)} />
         <ul className={styles.shop}>
           {plan.shopping.map(({ ingredient, uses }) => {
             const owned = have.has(ingredient.id);
